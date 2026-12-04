@@ -4,11 +4,20 @@
 
 Management is disappointed with Jira's roadmap and "delivery plan" views. Before building an alternative, we need to know **what specifically falls short**. That tells us whether this project fixes the real problem, or would repeat the same failure with a different tool.
 
-This file has three parts:
+**What we know so far (Dec 4, 2026):**
+
+- Management builds out Jira *from* the planning spreadsheet. Jira holds only near-term work. The next three years are deliberately not entered, because budgets and SOW revisions shift course, and reworking many Jira items each time isn't practical.
+- With so many sprints, teams, and tasks, the whole picture is hard to see in Jira.
+- Jira's REST API is almost certainly not exposed, so any Jira data must come from **manual exports**.
+
+So the spreadsheet stays the source, and Jira at most **corroborates** the near term (see section 5).
+
+This file has four parts:
 
 1. Questions for management.
 2. Questions for the Jira admin about how Jira is set up.
 3. What Jira does and doesn't do well, from public sources (December 2026), plus hands-on checks to confirm it.
+4. Getting data out of Jira by manual export, for corroborating the spreadsheet (section 5).
 
 Record answers inline under each question, with the date and the source (who said it, or where it was observed).
 
@@ -70,7 +79,8 @@ These decide how this project could connect to Jira later, and whether existing 
 - [ ] **Coverage:** Which teams plan in Jira and which only in the spreadsheet?
 - [ ] **Hierarchy:** Is there a level above epic (initiative, theme) that management uses?
 - [ ] **Size:** About how many issues and projects would a full plan cover? (See plan limits below.)
-- [ ] **Export:** Can we get a CSV export of epics, fix versions, and sprints for a small slice, to compare against the spreadsheet?
+- [ ] **Export:** Can we get a CSV export of epics, fix versions, and sprints for a small slice, to compare against the spreadsheet? (Manual export only; the REST API is likely unavailable. See section 5.)
+- [ ] **Horizon:** How far ahead does Jira currently hold work: one sprint, a quarter, the current build?
 
 ## 3. What Jira does and doesn't do well (desk research)
 
@@ -109,6 +119,28 @@ Public sources, December 2026. Atlassian pages are marketing; vendor reviews hav
 - [ ] Check whether sprints can be shown on the Plans timeline in the organization's current version.
 - [ ] Try sharing the view with someone who has no Jira license.
 - [ ] Compare the Jira data for that feature with the spreadsheet. Do they agree?
+
+## 5. Getting data out of Jira (manual export only)
+
+The use is **corroboration**: does Jira's near-term picture agree with the spreadsheet? Jira never overrides the spreadsheet.
+
+- **How:** save an issue search (JQL filter) covering the near-term sprints, choose the columns, and export it as CSV.
+- **Fields to include:** issue key, summary, issue type, status, sprint, fix version(s), parent or epic, team or component, and any field holding a Feature ID or SOW reference.
+- **Expect flattening:** multi-value fields such as Sprint and Fix versions typically come out as repeated columns with the same header, so the importer must gather them. Hierarchies and rich text flatten too. Confirm against a real export before writing the importer.
+- **What a corroboration report would show:**
+  - near-term spreadsheet work with no Jira item;
+  - Jira items with no spreadsheet cell;
+  - work in a different sprint;
+  - a different build (fix version against the cell's `Build N.N` prefix).
+
+  These are questions to check, not errors: Jira may name or split work differently.
+- **Other exports**, such as sharing a plan or exporting an image or PDF, are for people to look at, not for import.
+
+Checks:
+
+- [ ] Get a redacted CSV export for one team and two or three sprints.
+- [ ] Note the exact column names, and how sprints and fix versions appear.
+- [ ] Check whether any Jira field already holds a reference back to the spreadsheet, such as a feature name or ID.
 
 ## Sources
 

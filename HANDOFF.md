@@ -16,6 +16,11 @@ Help planners and management see how sprint work adds up to builds: follow one f
 
 ## Decisions so far
 
+- **A roadmap view, not a work tracker:** visualize the plan to surface problems and show strengths and direction. Day-to-day tracking stays in Jira.
+- **Hybrid with Jira, spreadsheet first.** Management builds Jira from the spreadsheet, and Jira holds only near-term work, because budgets and SOW revisions make multi-year Jira entries impractical. The spreadsheet is the source. An optional import of a manual Jira CSV export can corroborate the near term; the REST API is likely unavailable.
+- **SOW traceability is exploratory.** Management would like to see which SOW sections a sprint works on. Links are many-to-many and either direct or supporting, kept in a separate mapping file at feature level. Not in phase 1 scope until explored with management.
+- **No dependencies in the real grid,** as far as known. Dependency warnings apply only when the data includes them.
+- **Matching between imports:** match on IDs (such as Jira keys) when present, otherwise on feature, build, and description, classified as moved, edited, added, or removed.
 - **Phased approach.**
   - **Phase 1:** read-only import of the spreadsheet (exported as CSV) into snapshots, with feature, build, and sprint views, a validation report, comparison between imports, and a move preview that isn't saved. The spreadsheet stays authoritative.
   - **Phase 2:** scenario workspaces with saved moves, then a deliberate one-time switch to the tool being authoritative. No two-way sync.
@@ -36,7 +41,7 @@ The fixtures are generated, internally consistent, and pass the validator with n
 
 ## Recommended next steps
 
-1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there.
+1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there. Include the SOW questions (granularity, due dates, who maintains the mapping), and ask for a redacted Jira CSV export of one team and a few sprints.
 2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
 3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 4).
 4. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 5).

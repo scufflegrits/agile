@@ -4,6 +4,8 @@
 
 Build a lightweight roadmap that connects management's build-level view to the sprint-level work underneath it. A user should be able to pick a **feature** and see every sprint that contributes to it, or pick a **build** and see all the work feeding it, with a visual path that makes timing, handoffs, and gaps easy to understand.
 
+It is a **roadmap view, not a work tracker.** The aim is to visualize the plan so that problems surface (gaps, slips, overloaded builds, inconsistencies) and its strengths and direction are easy to see. Day-to-day tracking of work stays where it is.
+
 The tool starts by **reading** the existing planning spreadsheet. The spreadsheet stays authoritative while the tool proves itself. The long-term goal is for the tool to **become the authoritative plan**, through a deliberate, one-time switch (see Phased approach). It runs as a local web page for now.
 
 The repository includes fictional sample data (see Sample files). Its feature themes are loosely inspired by public Visual Studio Code areas such as workspace setup, diagnostics, extensions, and remote development. The sample dates, labels, assignments, and future work are invented and are not statements about VS Code. Public project references are available from the [VS Code releases](https://github.com/microsoft/vscode/releases), [milestones](https://github.com/microsoft/vscode/milestones), and [release notes archive](https://code.visualstudio.com/updates/archive).
@@ -11,6 +13,8 @@ The repository includes fictional sample data (see Sample files). Its feature th
 ## Problem to solve
 
 Today, build/version plans and sprint plans live in separate documents. The sprint plan is a spreadsheet grid: one row per feature (with its project and team), one column per sprint, and each cell naming the build it serves, e.g. `Build 5.0 | Build the cog`. **Builds overlap.** In the same sprint, one team may work toward Build 5.0 while another researches Build 6.0. A feature's path, or everything feeding one build, is hard to follow across the grid. The impact of moving work is hard to see.
+
+**Why the spreadsheet is the source, with Jira alongside (a hybrid).** Management builds out Jira *from* the spreadsheet, not the other way round. Jira holds only near-term work. The next three years aren't entered there on purpose: budgets change, and a revised Statement of Work (SOW) can shift course, which would mean deleting or rewriting many Jira items each time. So the spreadsheet is the multi-year plan and this project's source. Jira can **corroborate** the near term: an optional import of a manual Jira export shows where the two disagree. Jira's REST API is almost certainly not available, so every Jira import is a manual export.
 
 Management is disappointed with Jira's roadmap and planning views. Desk research suggests one likely reason: Jira Plans shows releases but reportedly has no sprint row, so the build-to-sprint link this project centers on isn't visible. The specific complaints are still to be confirmed; see [`research-jira.md`](research-jira.md). This project should not compete with Jira on capacity planning, dependencies, or scenarios. Its edge is a simple feature-to-build view with explicit sprints, consistency checking across documents, and access without a Jira license.
 
@@ -30,6 +34,7 @@ The tool should answer:
 - **Views** of a snapshot: feature view, build view, sprint view, and the validation report. Views are page features, not copies of data.
 - **What changed since the last import:** compare two snapshots, e.g. "3 items moved out of Build 5.1" or "F-104 slipped two sprints".
 - **Move preview:** try moving one work item and see the changed path and warnings. The preview is not saved.
+- **Optional Jira corroboration:** import a manual Jira CSV export for the near-term sprints and compare it with the spreadsheet: work in one but not the other, a different sprint, or a different build (fix version). Matching is easiest if the spreadsheet's Feature IDs are Jira keys. Jira never overrides the spreadsheet.
 
 ### Phase 2: Scenarios, then becoming authoritative
 
@@ -63,7 +68,7 @@ Supporting views: what changed since the last import, the validation report, and
 
 - Scenario workspaces, saved edits, and becoming authoritative (phase 2).
 - The CodeMirror source pane and direct editing (phase 2).
-- Live synchronization with Jira, Azure DevOps, or other systems.
+- Live synchronization with Jira (its REST API is likely unavailable; manual exports only), Azure DevOps, or other systems.
 - Multi-user editing, permissions, and approval workflows.
 - Capacity planning, automated rescheduling, forecasting, portfolio analytics, and complex dependency graphs.
 
@@ -101,9 +106,13 @@ The grid carries no work item IDs, statuses, or dependencies:
 
 - **IDs:** the importer assigns them.
 - **Statuses:** derived on import from the import date, sprint dates, and build status.
-- **Dependencies:** absent unless the real spreadsheet records them somewhere.
+- **Dependencies:** the real spreadsheet isn't known to record any. Dependency rules and warnings apply only when the data includes them. The sample data does, to exercise them. Without them, the move preview warns about build target dates, and SOW dates if SOW mapping is added.
 
-To compare snapshots, work items are matched by feature, build, and description, so an item found in a different sprint counts as moved.
+**Matching items between imports.** Match on a stable ID whenever the data has one (a Jira key, or an ID column if the spreadsheet gains one). Otherwise match on feature, build, and description. Each item is then classified as:
+
+- **moved:** found in a different sprint;
+- **edited:** same feature, build, and sprint, but different text (paired by closest text), rather than counted as removed plus added;
+- **added** or **removed:** anything left unmatched.
 
 **Builds and sprints come from elsewhere.** The grid doesn't hold build target dates or sprint dates. Builds come from the management build document. Sprint dates come from the spreadsheet if it has them, or from an agreed calendar rule.
 
@@ -125,6 +134,19 @@ Future work is `Planned` when its build is Planned or In progress, and `Proposed
 - A feature works toward one build per sprint.
 - Statuses agree with dates.
 - Gaps in coverage and empty sprints are reported as warnings.
+
+## Exploration: SOW traceability
+
+*Exploratory, not in phase 1 scope.* Management would like to say "this sprint is working on SOW sections 3.2.1 and 5.4.3", or see it on the roadmap.
+
+- **Many-to-many links.** A piece of work can feed several SOW sections, and a section is fed by many pieces of work. Each link is either **direct** (the work delivers that section) or **supporting** (it feeds into one or more sections without delivering them).
+- **Keep the mapping out of the spreadsheet cells.** Use a small separate file, e.g. a `sow-map.md` table with columns SOW section, title, feature, build (optional), and link type (direct or supporting). Map at the feature level, optionally narrowed to a build, and let work items inherit. A revised SOW then means editing one file, not hundreds of cells. Add per-item links only if feature level proves too coarse.
+- **What it would show:**
+  - the SOW sections each sprint works on, e.g. "S-27.5: 3.2.1 (direct), 5.4.3 (supporting)";
+  - an SOW view: each section with the features, builds, and sprints feeding it, direct and supporting shown apart;
+  - coverage checks: sections with no work, and work linked to no section (a warning, since some work legitimately has none).
+- **Contract dates.** If SOW sections carry due dates, the validator and move preview can flag work landing after them: a second deadline beside build targets.
+- **Revisions.** Each snapshot records which version of the SOW map it used. A revised SOW shows up as a change, like any other.
 
 ## Visualization direction
 
@@ -195,25 +217,29 @@ Re-check licenses and maintenance status before adopting any of these.
 1. **Ask management and the Jira admin** the questions in [`research-jira.md`](research-jira.md). Their specific complaints become this plan's success criteria.
 2. **Update the real spreadsheet** as described under Changes to the real spreadsheet, near-term first. Get a redacted sample (even 20 rows) to confirm the grid shape, cell format, and how sprint dates are recorded.
 3. **Confirm the vocabulary and calendar:** sprint labels and dates, build version naming, and where the management build document keeps target dates and statuses.
+4. **Explore SOW traceability with management** (see Exploration: SOW traceability). Confirm section granularity, whether contract dates matter, and who would maintain the mapping, before adding it to scope.
 
 ### Phase 1
 
-4. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
-5. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
-6. **Snapshot comparison.** Show what changed between two imports, matching items by feature, build, and description.
-7. **Move preview.** Preview one move with warnings, without saving.
-8. **Static export** for sharing a snapshot.
-9. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
+5. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
+6. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
+7. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist.
+8. **Move preview.** Preview one move with warnings, without saving.
+9. **Static export** for sharing a snapshot.
+10. **Optional Jira corroboration.** Import a manual Jira CSV export and report near-term disagreements with the spreadsheet.
+11. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
 
 ### Phase 2
 
-10. **Scenario workspaces** with saved moves, undo of the last move, and comparison against the baseline.
-11. **Editing surface:** structured controls plus the CodeMirror source pane, and Tabulator if bulk edits are needed.
-12. **The switch to authoritative:** a one-time migration, then spreadsheet imports stop. Defer history, permissions, and approvals until the pilot shows they are needed.
+12. **Scenario workspaces** with saved moves, undo of the last move, and comparison against the baseline.
+13. **Editing surface:** structured controls plus the CodeMirror source pane, and Tabulator if bulk edits are needed.
+14. **The switch to authoritative:** a one-time migration, then spreadsheet imports stop. Defer history, permissions, and approvals until the pilot shows they are needed.
 
 ## Risks and decisions to resolve
 
-- **Matching items across imports.** Work items have no IDs in the grid, so snapshots are compared by feature, build, and description. Editing a description makes an item look removed and re-added. Consider fuzzy matching, or eventually a work item ID column in the spreadsheet.
+- **Matching items across imports.** Work items have no IDs in the grid, so without Jira keys or an ID column, matching relies on feature, build, and description. Descriptions are edited often during refinement. The "edited" pairing (closest text in the same feature, build, and sprint) reduces false removed-plus-added pairs but can mispair similar items; show the pairing so people can judge it.
+- **Jira corroboration noise.** Jira holds only the near term and may name or split work differently. Compare only near-term sprints, match on keys where possible, and present disagreements as questions to check, not errors.
+- **SOW mapping upkeep** (if adopted). A stale mapping is worse than none. Keep it at feature level in one file, and report sections with no work and work with no section.
 - **Spreadsheet text conventions.** Cells are assumed to be consistently `Build N.N | text`. Treat any deviation as a validation report, never guess.
 - **Sprint labels and dates.** Real labels like `27.1` may mean something other than the sample rule. Confirm before deriving dates. Always sort by start date, not label text (`27.10` sorts before `27.2` as text).
 - **Overlapping builds.** One feature's path may mix work for several builds. Timeline markers must carry build labels, and rules that assume builds happen one after another are warnings at most.
@@ -253,3 +279,5 @@ Statuses are a snapshot as of 2026-12-04: sprints 26.10 and 26.11 are Done, 26.1
 5. Do grid cells carry meaning through color or formatting, such as status? CSV export loses it.
 6. Is a feature the primary thing to follow, or should projects and teams also be selectable views?
 7. What would management need to see before accepting the tool as authoritative (the phase 2 gate)?
+8. Which fields can a manual Jira CSV export include (key, summary, status, sprint, fix version, parent or epic), and how far ahead does Jira currently hold work?
+9. SOW traceability: what section granularity (3.2 or 3.2.1), do sections have contract due dates, and who would maintain the mapping?

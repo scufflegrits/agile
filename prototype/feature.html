@@ -17,17 +17,17 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#4B5260;line-height:1.4}
 .card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:12px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #C3C8D0;border-radius:6px;padding:7px 8px;cursor:pointer}
 .sel{border:2px solid #1F4FBF;padding:6px 7px;background:#F5F8FF}
-.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#4B5260}
+.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#4B5260}
 .st{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;vertical-align:-1px;margin-right:5px;flex:none}
 .st-done{background:#1A1D23}
 .st-prog{background:linear-gradient(90deg,#1A1D23 50%,transparent 50%);border:1.5px solid #1A1D23}
 .st-plan{border:1.5px solid #1A1D23}
 .st-prop{border:1.5px dashed #4B5260}
-.tgt{margin-top:8px;font-size:11px;font-weight:600;color:#1A1D23;border-top:2px dashed #1A1D23;padding-top:4px}
+.tgt{margin-top:8px;font-size:12px;font-weight:600;color:#1A1D23;border-top:2px dashed #1A1D23;padding-top:4px}
 .btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #C3C8D0;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
 .tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#4B5260;text-decoration:none;border-bottom:2px solid transparent}
 .tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
-.badge{font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
+.badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
 .feat{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
 </style>
 </head>
@@ -49,20 +49,22 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
   <a class="tab" href="changes.html#validation">Validation <span class="badge">2</span></a>
 </nav>
 
+<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The change list, the problems and the tab badge counts are invented examples.</div>
+
 <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1600px; box-sizing: border-box">
 
   <aside style="flex: 1 1 240px; max-width: 280px; display: flex; flex-direction: column; gap: 12px">
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Find a feature
       <input type="search" placeholder="Name, ID, team…" style="font: inherit; font-size: 14px; font-weight: 400; padding: 10px 12px; border: 1px solid #C3C8D0; border-radius: 6px; min-height: 44px; box-sizing: border-box">
     </label>
-    <div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Planning</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Planning</div>
     <button class="feat" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><span class="id">F-103</span> Delivery health dashboard</span><span style="font-size: 12px; color: #4B5260">Insights · Builds 5.1, 7.0, 8.0</span></button>
     <button class="feat" type="button"><span><span class="id">F-104</span> Shared roadmap view</span><span style="font-size: 12px; color: #4B5260">Planning · Builds 5.2, 8.0</span></button>
-    <div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Platform</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Platform</div>
     <button class="feat" type="button"><span><span class="id">F-101</span> Team access controls</span><span style="font-size: 12px; color: #4B5260">Identity · Builds 5.0, 5.1</span></button>
     <button class="feat" type="button"><span><span class="id">F-102</span> Project setup wizard</span><span style="font-size: 12px; color: #4B5260">Onboarding · Builds 5.0, 6.1, 7.1</span></button>
     <button class="feat" type="button"><span><span class="id">F-107</span> Extension policy controls</span><span style="font-size: 12px; color: #4B5260">Extensions · Builds 6.1, 7.1, 8.1</span></button>
-    <div style="font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Workspace · Remote</div>
+    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #4B5260; margin-top: 8px">Workspace · Remote</div>
     <button class="feat" type="button"><span><span class="id">F-105</span> Workspace views</span><span style="font-size: 12px; color: #4B5260">Workspace · Builds 6.0, 7.1, 8.1</span></button>
     <button class="feat" type="button"><span><span class="id">F-106</span> Diagnostic workflow</span><span style="font-size: 12px; color: #4B5260">Diagnostics · Builds 6.0, 7.1</span></button>
     <button class="feat" type="button"><span><span class="id">F-108</span> Remote session resilience</span><span style="font-size: 12px; color: #4B5260">Remote · Builds 7.0, 8.0</span></button>
@@ -105,7 +107,6 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
       <span><span style="display: inline-block; width: 12px; height: 12px; background: #EEF3FC; border: 1px solid #B9CBF2; vertical-align: -2px; margin-right: 5px"></span>Today</span>
       <span><span style="display: inline-block; width: 12px; height: 12px; background: #E8EAEE; vertical-align: -2px; margin-right: 5px"></span>Sprints with no work, collapsed</span>
       <span style="flex: 1 1 0"></span>
-      <a href="#table">Show as table</a>
     </div>
 
     <div role="region" aria-label="Sprint timeline, lanes by build" tabindex="0" style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 8px">
@@ -195,7 +196,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
       </section>
     </div>
 
-    <section id="table" aria-label="Unscheduled work" style="background: #FFFFFF; border: 1px dashed #C3C8D0; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #4B5260">
+    <section aria-label="Unscheduled work" style="background: #FFFFFF; border: 1px dashed #C3C8D0; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #4B5260">
       <b style="color: #1A1D23">Unscheduled</b> · No unscheduled work for F-103. Work in the spreadsheet's Unscheduled column appears here.
     </section>
   </main>
