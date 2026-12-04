@@ -7,6 +7,7 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `validate.py` | Parses the build document and sprint plan (Markdown tables) and checks the integrity rules from `agile-roadmap.md`. Reports `file:line: level: [rule] message`. |
 | `generate-fixtures.py` | Source of truth for the fictional sample data. Checks it and writes `sample-build-plan.md`, `sample-sprint-plan.md`, and `sample-sprint-grid.csv` (the same work shaped like the real spreadsheet). The validator does not read the grid yet. |
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
+| `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
 | `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
 | `test_validate.py` | Tests for the validator. |
 
