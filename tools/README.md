@@ -8,6 +8,8 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `generate-fixtures.py` | Source of truth for the fictional sample data. Checks it and writes `sample-build-plan.md`, `sample-sprint-plan.md`, and `sample-sprint-grid.csv` (the same work shaped like the real spreadsheet). The validator does not read the grid yet. |
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
+| `inspect-grid.py` | Summarizes a sprint grid CSV: items and builds per row, sprints with more than one build in flight, and cells missing a `<build> \| ` prefix. A quick look-around aid, not the importer. |
+| `check-links.py` | Checks relative links and `#anchors` in the project's Markdown files (skipping `private/`). |
 | `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
 | `test_validate.py` | Tests for the validator. |
 
@@ -22,6 +24,11 @@ python3 -m unittest discover tools                 # run the tests
 
 python3 tools/generate-fixtures.py --force         # regenerate the fixtures in the project root
 python3 tools/make-broken-fixture.py               # then refresh the broken copy
+python3 tools/export-prototype.py                  # rebuild prototype/*.html from prototype/canvas/
+
+python3 tools/inspect-grid.py                      # summarize the sprint grid
+python3 tools/list-dependencies.py                 # review dependency pairs
+python3 tools/check-links.py                       # check links in the docs
 ```
 
 ## Validator rules

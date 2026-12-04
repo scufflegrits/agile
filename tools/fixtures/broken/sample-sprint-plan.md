@@ -13,7 +13,7 @@
 - **As of:** 2026-12-04. Statuses are a snapshot taken on this date.
 - **Status:** `Done` (sprint ended), `In progress` (sprint includes the as-of date), `Planned` (future work for a Planned or In progress build), `Proposed` (future work for a Proposed build, and all unscheduled work).
 - **Work items** each name a feature and the build they deliver toward. A blank sprint means the item is **unscheduled**. Rows are in sprint order; IDs are stable and need not be sequential.
-- **Spreadsheet view:** [`sample-sprint-grid.csv`](sample-sprint-grid.csv) shows the same work shaped like the planning spreadsheet.
+- **Spreadsheet view:** [`sample-sprint-grid.csv`](../../../sample-sprint-grid.csv) shows the same work shaped like the planning spreadsheet.
 - **Depends on** lists work item IDs that must finish in an earlier sprint.
 
 ## Sheet 1: Sprints
