@@ -1,0 +1,255 @@
+# Agile Roadmap Explorer — Project Plan
+
+## Project idea
+
+Build a lightweight roadmap that connects management's build-level view to the sprint-level work underneath it. A user should be able to pick a **feature** and see every sprint that contributes to it, or pick a **build** and see all the work feeding it, with a visual path that makes timing, handoffs, and gaps easy to understand.
+
+The tool starts by **reading** the existing planning spreadsheet. The spreadsheet stays authoritative while the tool proves itself. The long-term goal is for the tool to **become the authoritative plan**, through a deliberate, one-time switch (see Phased approach). It runs as a local web page for now.
+
+The repository includes fictional sample data (see Sample files). Its feature themes are loosely inspired by public Visual Studio Code areas such as workspace setup, diagnostics, extensions, and remote development. The sample dates, labels, assignments, and future work are invented and are not statements about VS Code. Public project references are available from the [VS Code releases](https://github.com/microsoft/vscode/releases), [milestones](https://github.com/microsoft/vscode/milestones), and [release notes archive](https://code.visualstudio.com/updates/archive).
+
+## Problem to solve
+
+Today, build/version plans and sprint plans live in separate documents. The sprint plan is a spreadsheet grid: one row per feature (with its project and team), one column per sprint, and each cell naming the build it serves, e.g. `Build 5.0 | Build the cog`. **Builds overlap.** In the same sprint, one team may work toward Build 5.0 while another researches Build 6.0. A feature's path, or everything feeding one build, is hard to follow across the grid. The impact of moving work is hard to see.
+
+Management is disappointed with Jira's roadmap and planning views. Desk research suggests one likely reason: Jira Plans shows releases but reportedly has no sprint row, so the build-to-sprint link this project centers on isn't visible. The specific complaints are still to be confirmed; see [`research-jira.md`](research-jira.md). This project should not compete with Jira on capacity planning, dependencies, or scenarios. Its edge is a simple feature-to-build view with explicit sprints, consistency checking across documents, and access without a Jira license.
+
+The tool should answer:
+
+- What is the planned path for this feature, and which builds does it serve?
+- What work, across all teams, feeds this build, and will it finish by the target date?
+- What changed since the last import?
+- Where is the plan inconsistent (unknown builds, work after a build's target date, typos)?
+- If a piece of work moved, how would the feature's path and the build change?
+
+## Phased approach
+
+### Phase 1: Read-only import (the spreadsheet is authoritative)
+
+- Import the spreadsheet (exported as CSV) into a **snapshot**: the normalized tables described under Data model, plus a record of the source file and import date. Each re-import creates a new snapshot. Nothing is ever written back to the spreadsheet.
+- **Views** of a snapshot: feature view, build view, sprint view, and the validation report. Views are page features, not copies of data.
+- **What changed since the last import:** compare two snapshots, e.g. "3 items moved out of Build 5.1" or "F-104 slipped two sprints".
+- **Move preview:** try moving one work item and see the changed path and warnings. The preview is not saved.
+
+### Phase 2: Scenarios, then becoming authoritative
+
+- **Scenario workspaces:** copies of a snapshot where moves are saved, like Jira's scenarios. Each is clearly labeled *scenario, not the plan*, and can be compared against its baseline snapshot.
+- **The switch to authoritative** is deliberate and one-time. One workspace is declared the plan, and spreadsheet imports stop. That's a migration, not ongoing two-way sync, which is the most fragile option and should be avoided.
+- **Editing the tool's own files:** a CodeMirror source pane and structured controls (see Technical approach).
+
+**Gate between phases:** go to phase 2 only when planners trust the phase 1 views, the importer handles the real spreadsheet without manual fixes, and management agrees the tool can hold the plan.
+
+## Proposed experience (phase 1)
+
+1. **Choose a feature or a build.** Pick from a short searchable list. The feature view shows its path across sprints. The build view shows all work feeding that build across every row.
+2. **Follow the path.** Show contributions on a sprint timeline, each labeled with its build (builds overlap, so color alone is not enough). Include a today marker, a compact status legend, the build's target date, and an Unscheduled area.
+3. **Preview a move.** Move one work item to another sprint and see the changed path and any warnings, such as missing the build's target date. Nothing is saved in phase 1.
+
+Supporting views: what changed since the last import, the validation report, and a table/list alternative for accessibility. Avoid growing it into a dashboard.
+
+## MVP scope (phase 1)
+
+### Include
+
+- **A grid importer:** CSV export of the sprint spreadsheet to a snapshot, splitting cells into build and description.
+- **Validation of every import,** with problems reported by sprint column and feature row (for example, unknown build or malformed cell).
+- **Feature view and build view** on a sprint timeline, with build labels, a today marker, a status legend, and an Unscheduled area.
+- **Snapshots** kept per import, plus a comparison of any two.
+- **A move preview** with warnings; not saved.
+- **A table/list view** as an accessible alternative.
+- **A local Python server.** For sharing, a static page that can be exported (see Technical approach).
+
+### Defer
+
+- Scenario workspaces, saved edits, and becoming authoritative (phase 2).
+- The CodeMirror source pane and direct editing (phase 2).
+- Live synchronization with Jira, Azure DevOps, or other systems.
+- Multi-user editing, permissions, and approval workflows.
+- Capacity planning, automated rescheduling, forecasting, portfolio analytics, and complex dependency graphs.
+
+## Changes to the real spreadsheet
+
+The spreadsheet already records the build per cell (`Build 5.0 | text`). One addition makes import reliable:
+
+- **Add a Feature ID column** to each row, as a dropdown (the spreadsheet's data validation feature) restricted to known IDs. If features already exist in Jira (for example as epics), use the **Jira keys** as Feature IDs rather than inventing a new scheme.
+- **Keep the build prefix exact.** Write `Build 5.0 | …` exactly as the build document names the build. The importer flags any variation.
+- **Use sprint IDs in column headers** if possible (`S-27.10` rather than `27.10`). Spreadsheet apps read `27.10` as the number 27.1, which collides with sprint 27.1.
+- **Start with the near term:** fill IDs for current and upcoming sprints first, not everything through 2030.
+- **Check with the sheet's owner** before changing a shared sheet, and add columns rather than restructuring.
+
+## Data model
+
+Keep entities separate and connect them with stable IDs. A feature may appear in multiple builds and sprints, and a sprint may contain work for many features and builds. A snapshot holds these tables as Markdown, which is also the fixture format.
+
+- **Build:** `id` (the version as written, e.g. `Build 5.0`), `name`, `final_sprint_id`, `target_date`, `status`, `goal`. *(Builds table)*
+- **Feature:** `id`, `name`, `project`, `owner_team`, `summary`. *(Features table)* Status is derived from builds and work, not stored.
+- **Build scope:** `build_id`, `feature_id`, `scope`. *(Build scope table)* One row per feature slice delivered in a build.
+- **Sprint:** `id`, `label`, `start_date`, `end_date`, `goal`. *(Sprints sheet)*
+- **Work item:** `id`, `sprint_id` (blank = unscheduled), `feature_id`, `build_id`, `description`, `status`, `depends_on`. *(Work items sheet)*
+- **Snapshot:** `source_file`, `imported_at`, `as_of`. Phase 1 addition.
+
+**Grid-to-model mapping.**
+
+| Grid | Model |
+|---|---|
+| Row's Feature ID, Project, Team | Feature `id`, `project`, `owner_team` |
+| Column header (`S-27.4`) | Sprint `id` |
+| Cell `Build 5.1 \| Define dashboard measures` | One work item: `build_id` = `Build 5.1`, `description` = the text |
+| Unscheduled column | Work items with no sprint |
+
+The grid carries no work item IDs, statuses, or dependencies:
+
+- **IDs:** the importer assigns them.
+- **Statuses:** derived on import from the import date, sprint dates, and build status.
+- **Dependencies:** absent unless the real spreadsheet records them somewhere.
+
+To compare snapshots, work items are matched by feature, build, and description, so an item found in a different sprint counts as moved.
+
+**Builds and sprints come from elsewhere.** The grid doesn't hold build target dates or sprint dates. Builds come from the management build document. Sprint dates come from the spreadsheet if it has them, or from an agreed calendar rule.
+
+**Status vocabulary.**
+
+- **Builds:** `Released`, `In progress`, `Planned`, or `Proposed`.
+- **Work items:** `Done`, `In progress`, `Planned`, or `Proposed`.
+
+Future work is `Planned` when its build is Planned or In progress, and `Proposed` otherwise.
+
+**Sample calendar rule.** Sprints are 4 weeks long and run back to back (Monday start, Friday end of week 4), anchored on 2026-01-05. The label `YY.N` uses the year of the sprint's start date: usually 13 sprints per year, but 14 in 2029. A build's target date is the end date of its final sprint. Build versions are unrelated to sprint labels. This is a stand-in until the real convention is confirmed.
+
+**Integrity rules** (enforced by [`tools/validate.py`](tools/README.md#validator-rules)):
+
+- IDs are unique, and every reference points to something that exists.
+- Every work item's feature is scoped in its build.
+- Scheduled work ends on or before its build's target date.
+- Dependencies point to earlier sprints, with no cycles.
+- A feature works toward one build per sprint.
+- Statuses agree with dates.
+- Gaps in coverage and empty sprints are reported as warnings.
+
+## Visualization direction
+
+- **Layout:** a horizontal time axis with sprints as columns.
+- **Feature view:** the selected feature is a highlighted path. Its builds and their target dates are shown above the sprints.
+- **Build view:** all rows' contributions to the selected build, grouped by feature or team, with the target date as a vertical line.
+- **Markers:** each contribution is a card or marker with a **text build label**, and status is never shown by color alone. Clicking one shows the sprint goal and the work.
+- **Today and Unscheduled:** mark today; work with no sprint goes in a visible Unscheduled area.
+- **Long range:** keep near-term detail useful, and show far-future work as lightweight proposed placeholders.
+- **Accessibility:** a keyboard-accessible table/list view. When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
+- **Legibility:** test early. 50+ sprint columns need zoom levels (build overview, sprint overview, feature detail).
+
+## Technical approach
+
+**A local web page with a small Python server.** Opening the HTML file directly from disk isn't enough:
+
+- Browsers block a page opened from disk from reading local data files, and from loading module scripts.
+- It can't save.
+- It can't run the Python validator.
+
+A standard-library Python server (`python3 tools/serve.py`), bound to your own machine only, will:
+
+- serve the page;
+- import the spreadsheet CSV into a snapshot, reusing the parsing and checks in `tools/validate.py` so they live in one place;
+- return snapshot data, validation reports, and comparisons to the page.
+
+The front end is plain HTML and JavaScript with no build step. The timeline is drawn in HTML/SVG.
+
+**Snapshots** are folders (for example `snapshots/2026-12-04T10-30/`). Each holds the normalized Markdown tables, a copy of the source CSV, and the import metadata. They are plain files that are easy to inspect, compare, and back up.
+
+**Sharing.**
+
+- The server can export a **static page** for a chosen snapshot, with the views and validation report baked in. It needs no server to run and works opened from disk.
+- When others need access, serve that static page with nginx or Caddy, **with access control**. It's real planning data.
+- Jira has no guest access, so a page like this can reach people without Jira licenses.
+- Hosting the interactive server for several users waits until multi-user editing is in scope.
+
+### Phase 2: editing and the CodeMirror source pane
+
+Once the tool's own files become the source of truth, **CodeMirror** sits beside the timeline as a secondary source pane, not the main view. Its jobs:
+
+- **Showing problems in place.** Validator reports appear as gutter markers on the offending rows.
+- **Tracing to source.** Click-to-jump between timeline items and source rows.
+- **Showing what changed.** A move made with a **structured control** (such as a sprint picker) is highlighted in the source, and CodeMirror's undo history reverses it.
+
+Raw table editing is tedious and error-prone, so structured controls make changes and CodeMirror shows them. Bundle CodeMirror 6 into a single vendored file so it works offline. If planners need bulk edits, add a **Tabulator** grid view first, before relying on raw text editing.
+
+#### Editor options considered (December 2026)
+
+The deciding requirement is **source fidelity**. Line numbers must match the validator's reports, and an edit must change only the affected cell, never reformat the file. Other requirements: reports shown on the offending line, offline use with no build step, and a free license.
+
+| Option | Decision | Reason |
+|---|---|---|
+| **CodeMirror 6** | **Chosen** for the source pane | Modular and lightweight; its lint extension maps directly onto the validator's reports. Needs a one-time bundle to vendor. |
+| **Ace** | Fallback | Ships prebuilt (one `<script>` tag, no bundling) and has built-in line annotations. Older, with a smaller community. |
+| Monaco | Rejected | Full IDE features the project doesn't need; about 5 MB and relies on background web workers. |
+| CodeJar, prism-code-editor | Rejected | Syntax highlighting only; no way to show reports on lines. |
+| Markdown visual editors (Milkdown, Tiptap, Toast UI Editor) | Rejected | They rewrite the whole file on save, which can reformat tables and shift lines. That breaks traceability, "highlight what changed", and clean diffs. Toast UI Editor's maintenance status is also unclear. |
+| **Tabulator** | **Held in reserve** | An MIT-licensed spreadsheet-style grid with no paid edition, loaded as a single prebuilt file. Use it as a table view if planners need bulk edits; the server rewrites only changed cells. |
+| Jspreadsheet CE, AG Grid Community | Alternatives to Tabulator | Free MIT editions, but their useful extras are in paid editions. |
+
+Re-check licenses and maintenance status before adopting any of these.
+
+## Implementation outline
+
+### Before building
+
+1. **Ask management and the Jira admin** the questions in [`research-jira.md`](research-jira.md). Their specific complaints become this plan's success criteria.
+2. **Update the real spreadsheet** as described under Changes to the real spreadsheet, near-term first. Get a redacted sample (even 20 rows) to confirm the grid shape, cell format, and how sprint dates are recorded.
+3. **Confirm the vocabulary and calendar:** sprint labels and dates, build version naming, and where the management build document keeps target dates and statuses.
+
+### Phase 1
+
+4. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
+5. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
+6. **Snapshot comparison.** Show what changed between two imports, matching items by feature, build, and description.
+7. **Move preview.** Preview one move with warnings, without saving.
+8. **Static export** for sharing a snapshot.
+9. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
+
+### Phase 2
+
+10. **Scenario workspaces** with saved moves, undo of the last move, and comparison against the baseline.
+11. **Editing surface:** structured controls plus the CodeMirror source pane, and Tabulator if bulk edits are needed.
+12. **The switch to authoritative:** a one-time migration, then spreadsheet imports stop. Defer history, permissions, and approvals until the pilot shows they are needed.
+
+## Risks and decisions to resolve
+
+- **Matching items across imports.** Work items have no IDs in the grid, so snapshots are compared by feature, build, and description. Editing a description makes an item look removed and re-added. Consider fuzzy matching, or eventually a work item ID column in the spreadsheet.
+- **Spreadsheet text conventions.** Cells are assumed to be consistently `Build N.N | text`. Treat any deviation as a validation report, never guess.
+- **Sprint labels and dates.** Real labels like `27.1` may mean something other than the sample rule. Confirm before deriving dates. Always sort by start date, not label text (`27.10` sorts before `27.2` as text).
+- **Overlapping builds.** One feature's path may mix work for several builds. Timeline markers must carry build labels, and rules that assume builds happen one after another are warnings at most.
+- **Missing data in the grid.** Statuses, dependencies, and build target dates aren't in the grid. Derive what can be derived, show what's unknown, and don't invent it.
+- **Two sources of truth during transition.** Phase 2 must not start a second place to edit while the spreadsheet is still authoritative. The switch must be explicit.
+- **Adoption.** Planners already have the spreadsheet open. The views must be clearly better at answering their questions, or they won't be used.
+- **Timeline meaning.** A line between markers can imply continuous work. Markers represent explicit planned contributions only.
+
+## Success criteria
+
+These are provisional; refine them with management's answers from `research-jira.md`.
+
+- A planner can pick a feature and see all its sprint contributions and the builds they serve, at a glance.
+- A manager can pick a build and see all work feeding it across teams, and whether it finishes by the target date.
+- After a re-import, anyone can see what changed since the last import.
+- Inconsistencies in the spreadsheet (unknown builds, malformed cells, work after a build's target) are reported with their row and sprint.
+- A planner can preview a move and understand its effect from a short summary.
+- Each item traces back to its spreadsheet row and sprint column.
+- A pilot user can use the views without learning any file format.
+
+## Sample files
+
+The fixtures are fictional, internally consistent, and generated by `tools/generate-fixtures.py`:
+
+- [`sample-build-plan.md`](sample-build-plan.md) stands in for the management build document. It holds 9 builds (Build 5.0 to Build 8.1), 9 features (F-101 to F-109, each with a project and owner team), and 21 build-scope rows.
+- [`sample-sprint-plan.md`](sample-sprint-plan.md) is the normalized form, what a snapshot looks like. It holds 51 sprints (S-26.10 to S-30.7) and 78 work items, including 3 unscheduled items and cross-feature dependencies. It also includes early research toward later builds, so six sprints have work for two builds at once.
+- [`sample-sprint-grid.csv`](sample-sprint-grid.csv) is the same work shaped like the real planning spreadsheet: one row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, and cells reading `Build 5.0 | description`. It is the test input for the phase 1 importer.
+
+Statuses are a snapshot as of 2026-12-04: sprints 26.10 and 26.11 are Done, 26.12 is In progress, and future work is Planned or Proposed according to its build. Replace the fixtures with a validated slice of real planning data before using the views for decisions.
+
+## Open questions
+
+1. What do management dislike about Jira's views, specifically? (See `research-jira.md`.)
+2. Do features already have Jira keys that the spreadsheet's Feature ID column should use?
+3. Where are sprint dates recorded in the real spreadsheet, and do labels like `27.1` follow the sample's calendar rule?
+4. Where does the management build document keep build target dates and statuses, and is its version naming exactly what the cells use?
+5. Do grid cells carry meaning through color or formatting, such as status? CSV export loses it.
+6. Is a feature the primary thing to follow, or should projects and teams also be selectable views?
+7. What would management need to see before accepting the tool as authoritative (the phase 2 gate)?

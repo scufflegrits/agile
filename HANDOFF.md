@@ -1,0 +1,56 @@
+# Agile Roadmap Explorer — Handoff
+
+## Goal
+
+Help planners and management see how sprint work adds up to builds: follow one feature's path, or see everything feeding one build, and find inconsistencies in the plan. The sources today are a management build/version document and a sprint spreadsheet grid. The tool starts by reading the spreadsheet and aims to become the authoritative plan later.
+
+## Current artifacts
+
+- [`agile-roadmap.md`](agile-roadmap.md): project plan, covering the phased approach, scope, spreadsheet changes, data model, technical approach, implementation outline, risks, and open questions.
+- [`research-jira.md`](research-jira.md): questions for management and the Jira admin, plus desk research on what Jira Plans does and doesn't do well.
+- [`sample-build-plan.md`](sample-build-plan.md): fictional build document with Builds, Features, and Build scope tables (9 builds, 9 features).
+- [`sample-sprint-plan.md`](sample-sprint-plan.md): fictional normalized sprint data, the snapshot format. It has a Sprints sheet (51 four-week sprints, S-26.10 to S-30.7) and a Work items sheet (78 items, 3 unscheduled, with dependencies; builds overlap in six sprints).
+- [`sample-sprint-grid.csv`](sample-sprint-grid.csv): the same work shaped like the real planning spreadsheet, and the test input for the phase 1 importer. One row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, with cells reading `Build 5.0 | description`. Open it in Excel or LibreOffice.
+- [`tools/`](tools/README.md): `validate.py` checks the Markdown files and reports problems by file and line. `generate-fixtures.py` is the source of truth for the sample data. `fixtures/broken/` is a deliberately broken copy for exercising error display. Tests: `python3 -m unittest discover tools`.
+
+## Decisions so far
+
+- **Phased approach.**
+  - **Phase 1:** read-only import of the spreadsheet (exported as CSV) into snapshots, with feature, build, and sprint views, a validation report, comparison between imports, and a move preview that isn't saved. The spreadsheet stays authoritative.
+  - **Phase 2:** scenario workspaces with saved moves, then a deliberate one-time switch to the tool being authoritative. No two-way sync.
+- **Spreadsheet change:** add only a **Feature ID** column (a dropdown; use Jira keys if features exist in Jira). The build already lives in each cell as `Build 5.0 | text`; keep that prefix exact. Start with near-term sprints.
+- **Builds** are identified by version as written in the spreadsheet (`Build 5.0`). Builds overlap across teams within a sprint; a feature works toward one build per sprint.
+- **Views:** a feature view and a **build view** ("everything feeding Build 5.1"). Every marker carries a text build label. Today marker, status legend, Unscheduled area, and a table/list alternative.
+- **Formats:** the grid CSV is the phase 1 input. Markdown tables are the snapshot and fixture format.
+- **Hosting:** a local standard-library Python server (opening the page from disk can't load data, save, or run the validator). For sharing, a static page exported per snapshot, behind nginx or Caddy with access control.
+- **CodeMirror moves to phase 2,** as a secondary source pane once the tool's files are the source of truth. Structured controls make changes. Tabulator is held in reserve for bulk edits. Markdown visual editors and Monaco are rejected (see the plan's editor table).
+- **Status vocabulary:** builds `Released / In progress / Planned / Proposed`; work `Done / In progress / Planned / Proposed`. Future work is Planned when its build is Planned or In progress, otherwise Proposed. In imports, statuses are derived from the import date and build status.
+- **Positioning against Jira:** don't compete on capacity, dependencies, or scenarios. The edge is a simple feature-to-build view with explicit sprints, consistency checks, and access without Jira licenses.
+
+## Sample data caveats
+
+The sample feature themes are loosely inspired by public Visual Studio Code areas such as workspace setup, diagnostics, extensions, and remote development. All sample feature names, IDs, sprint dates, assignments, build targets, and future work are invented. They are not VS Code commitments or a copy of its roadmap. The public references used for inspiration are the [VS Code releases](https://github.com/microsoft/vscode/releases), [milestones](https://github.com/microsoft/vscode/milestones), and [release notes archive](https://code.visualstudio.com/updates/archive).
+
+The fixtures are generated, internally consistent, and pass the validator with no reports. Statuses are a snapshot as of 2026-12-04, the last day of S-26.12. They exercise the views; they don't validate real planning conventions. The real source documents have not been provided yet.
+
+## Recommended next steps
+
+1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there.
+2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
+3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 4).
+4. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 5).
+5. **Snapshot comparison, move preview, and static export** (plan steps 6–8).
+6. **Pilot** with real data, then decide on phase 2.
+
+## Open questions
+
+See the plan's Open questions. The most important:
+
+- What specifically does management dislike about Jira's views?
+- Do features have Jira keys to use as Feature IDs?
+- Where do sprint dates, build target dates, and build statuses live in the real documents?
+- Does cell color or formatting carry meaning that CSV export would lose?
+
+## Out of scope for now
+
+Live integrations, multi-user collaboration, two-way sync, elaborate dependency graphs, capacity planning, automated rescheduling, portfolio analytics, and detailed long-range forecasts. Revisit these only after the pilot shows a concrete need.

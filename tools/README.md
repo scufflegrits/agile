@@ -1,0 +1,61 @@
+# Tools
+
+Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 (standard library).
+
+| Script | Purpose |
+|---|---|
+| `validate.py` | Parses the build document and sprint plan (Markdown tables) and checks the integrity rules from `agile-roadmap.md`. Reports `file:line: level: [rule] message`. |
+| `generate-fixtures.py` | Source of truth for the fictional sample data. Checks it and writes `sample-build-plan.md`, `sample-sprint-plan.md`, and `sample-sprint-grid.csv` (the same work shaped like the real spreadsheet). The validator does not read the grid yet. |
+| `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
+| `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
+| `test_validate.py` | Tests for the validator. |
+
+## Usage
+
+```sh
+python3 tools/validate.py                          # validate the project fixtures
+python3 tools/validate.py tools/fixtures/broken    # see every kind of report
+python3 tools/validate.py --today 2027-02-10       # check statuses against another date
+python3 tools/validate.py --strict                 # fail on warnings too
+python3 -m unittest discover tools                 # run the tests
+
+python3 tools/generate-fixtures.py --force         # regenerate the fixtures in the project root
+python3 tools/make-broken-fixture.py               # then refresh the broken copy
+```
+
+## Validator rules
+
+**Errors** mean the data is inconsistent: exit status 1.
+
+| Rule | Checks |
+|---|---|
+| `structure` | Required tables and columns exist; each row has as many cells as the header. |
+| `id-format`, `duplicate-id` | IDs look like `Build 5.0`, `F-101`, `S-27.1`, `W-001` and are unique. Each build/feature scope pair is listed once. |
+| `unknown-ref` | Sprints, features, builds, and dependencies refer to rows that exist. |
+| `date` | Dates are valid ISO dates; a sprint does not end before it starts. |
+| `sprint-label`, `sprint-overlap` | The label matches the ID, the label year matches the start year, numbering is consecutive within a year, and sprints don't overlap. |
+| `build-target` | A build's target date equals its final sprint's end date. |
+| `name-mismatch`, `feature-builds` | Build scope uses the Features table's name. The Features table's Builds column matches Build scope. |
+| `scope` | A work item's feature is scoped in its build. |
+| `work-after-build` | Scheduled work ends on or before its build's target date. |
+| `dependency`, `dependency-cycle` | No self-dependencies. Scheduled work depends only on work in earlier sprints. There are no cycles. |
+| `status` | Statuses come from the vocabulary in `agile-roadmap.md`. |
+| `status-date`, `status-build` | Nothing is Done or In progress before its sprint starts or without a sprint. A Released build has passed its target date, and all its work is Done. |
+
+**Warnings** flag things to review: exit status 0 unless `--strict`.
+
+| Rule | Checks |
+|---|---|
+| `cadence` | Sprints are 4 weeks (Monday–Friday) and start 28 days apart. This is the sample convention; real plans may differ. |
+| `sprint-order` | Rows are listed in date order. |
+| `build-order` | Build versions increase with target date. |
+| `work-before-prev-build` | Work finishes before the feature's previous build, so it may belong to that build. |
+| `status-date`, `status-build` | Statuses are stale for the as-of date, or work is more committed than its build (e.g. Planned work in a Proposed build). |
+| `coverage`, `empty-sprint` | Missing goals and descriptions; scope with no scheduled work; sprints with no work. |
+
+Statuses are checked against `--today`, else the sprint plan's `As of` date, else the current date. Rows with errors are still checked where possible. Reports that would only repeat an earlier problem are suppressed. For example, a sprint with an invalid date does not also trigger numbering or dependency-order errors.
+
+## Notes
+
+- The generator is the source of truth for the sample data. Make changes there and regenerate rather than editing the Markdown by hand, or the next `--force` run will overwrite your edits. Run `validate.py` afterwards. `test_validate.py` fails if `fixtures/broken/` is out of date.
+- Sprint dates follow the calendar rule in the generator (4-week sprints anchored on 2026-01-05). Statuses are computed against a fixed as-of date (2026-12-04).
