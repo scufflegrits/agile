@@ -12,10 +12,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "-o", "--output", type=Path, default=HERE / "index.html",
-        help="output HTML file (default: river/index.html)",
+        help="output HTML file (default: index.html beside this script)",
     )
     args = parser.parse_args()
-    fragment = (HERE / "river-map-fragment.html").read_text(encoding="utf-8")
+    fragment = (HERE / "fragment.html").read_text(encoding="utf-8")
     document = (
         "<!doctype html>\n"
         '<html lang="en">\n<head>\n'

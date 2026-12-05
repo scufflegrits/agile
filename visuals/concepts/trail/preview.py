@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="directory for screenshots")
-    parser.add_argument("--html", type=Path, default=HERE / "build-trail-map.html", help="standalone HTML to preview")
+    parser.add_argument("--html", type=Path, default=HERE / "index.html", help="standalone HTML to preview")
     parser.add_argument("--browser", help="path to Chromium (otherwise look on PATH)")
     args = parser.parse_args()
     browser_path = args.browser or shutil.which("chromium") or shutil.which("chromium-browser")

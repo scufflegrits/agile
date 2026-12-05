@@ -73,6 +73,7 @@ Supporting views: what changed since the last import, the validation report, a s
 - Live synchronization with Jira (its REST API is likely unavailable; manual exports only), Azure DevOps, or other systems.
 - Multi-user editing, permissions, and approval workflows.
 - Capacity planning, automated rescheduling, forecasting, portfolio analytics, and complex dependency graphs.
+- **A one-page build summary for managers:** a poster-style export of one build from a real snapshot, each feature drawn as a stream running sprint by sprint toward the build's target, alongside the static export. Inspired by the river and trail concepts in [`visuals/`](visuals/README.md). Revisit after the pilot (step 12), once real data shows whether builds have this shape; it must keep the views' rules (schedule facts only, no invented SOW links or dependencies).
 
 ## Changes to the real spreadsheet
 
@@ -281,7 +282,7 @@ Re-check licenses and maintenance status before adopting any of these.
 9. **Move preview.** Preview one move with warnings, without saving.
 10. **Static export** for sharing a snapshot. *Built:* `python3 tools/serve.py --export PAGE.html` (or the page's Export button) writes one self-contained page that works opened from disk.
 11. **Optional Jira corroboration.** Import a manual Jira CSV export and report near-term disagreements with the spreadsheet.
-12. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
+12. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2. Also decide whether the deferred one-page build summary is worth building.
 
 ### Phase 2
 

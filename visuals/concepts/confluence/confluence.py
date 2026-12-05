@@ -2,7 +2,7 @@
 """Build the illustrative confluence roadmap as SVG and standalone HTML.
 
 The example below is fictional. Edit the groups and sprint captions here, then
-run `python3 visuals/confluence.py` from the project root. No packages needed.
+run `python3 visuals/concepts/confluence/confluence.py` from the project root. No packages needed.
 """
 
 from html import escape
@@ -281,7 +281,7 @@ def main():
     html_svg = svg.replace('<svg ', '<svg class="poster" ', 1)
     (HERE / "confluence.svg").write_text(svg, encoding="utf-8")
     (HERE / "confluence.html").write_text(render_html(html_svg), encoding="utf-8")
-    print("Created visuals/confluence.svg and visuals/confluence.html")
+    print("Created visuals/concepts/confluence/confluence.svg and confluence.html")
 
 
 if __name__ == "__main__":

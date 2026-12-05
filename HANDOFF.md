@@ -12,6 +12,7 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - [`sample-sprint-plan.md`](sample-sprint-plan.md): fictional normalized sprint data, the snapshot format. It has a Sprints sheet (51 four-week sprints, S-26.10 to S-30.7) and a Work items sheet (78 items, 3 unscheduled, with dependencies; builds overlap in six sprints).
 - [`sample-sprint-grid.csv`](sample-sprint-grid.csv): the same work shaped like the real planning spreadsheet, and the test input for the phase 1 importer. One row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, with cells reading `Build 5.0 | description`. Open it in Excel or LibreOffice.
 - [`prototype/`](prototype/README.md): a non-functional mockup of the phase 1 page, with feature view, build view, and changes and validation. Open `prototype/feature.html` in a browser. `prototype/canvas/` holds the design canvas sources.
+- [`visuals/`](visuals/README.md): illustrative river, trail and metro concepts (the Confluence poster, two sketches of the sample Build 5.1) and reference images. Not part of the tool.
 - [`app/`](app/): the phase 1 read-only views (plain HTML/JS), served by `tools/serve.py`.
 - [`tools/`](tools/README.md): `validate.py` checks the Markdown files and reports problems by file and line. `generate-fixtures.py` is the source of truth for the sample data. `fixtures/broken/` is a deliberately broken copy for exercising error display. Tests: `python3 -m unittest discover tools`.
 

@@ -2,7 +2,7 @@
 """Capture desktop and narrow-screen previews of the confluence roadmap.
 
 Requires Playwright for Python and Chromium. Example:
-  python3 visuals/preview-confluence.py /tmp/confluence-preview
+  python3 visuals/concepts/confluence/preview.py /tmp/confluence-preview
 """
 
 import argparse
