@@ -138,7 +138,7 @@ This is from the design prototype; **it isn't in the working tool and isn't part
 
 This tells us whether the importer reads the real sheet and what, if anything, the spreadsheet must change. We expect the Feature ID column to be the only change; the dry run confirms it.
 
-**The dry run passes when** the planner confirms that the selected build matches the spreadsheet, accounts for every excluded cell in the sample, and flags any unresolved discrepancy. **The kickoff date is set after that.**
+**The kickoff date is set once** the planner has reconciled the selected build, accounted for every excluded cell in the sample, and resolved any discrepancy that affects the build's totals or target checks.
 
 **Step 2: the pilot.**
 - **Who:** one or two planners, plus the managers who review builds.
