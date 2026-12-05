@@ -33,6 +33,7 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - **Status vocabulary:** builds `Released / In progress / Planned / Proposed`. Work statuses describe the schedule, not progress: `Past / Current / Planned / Proposed`. Future work is Planned when its build is Planned or In progress, otherwise Proposed. `Done` and `In progress` only when a source reports progress (e.g. Jira).
 - **Roadmap emphasis (from the second prototype review):** open on the build view with an overview strip of all builds; a ranked list of plan signals above each view (rules in the plan; a gap of 6 or more sprints is the agreed default); targets on the time axis; wording that states schedule facts, never delivery forecasts. Build targets always fall on sprint ends (confirmed).
 - **After the third review:** "last work in the target sprint" is a schedule fact (slack = how many sprints the last work's sprint comes before the target sprint; 0 in the target sprint), not a signal; a move into the target sprint is. Signals are ranked (excluded cells and missing data first), checks that couldn't run say "not checked", and scoped-with-no-work is a neutral "to review" mark. **Desktop only**: phone and tablet layouts are out of scope.
+- **Prototype signed off (sixth review):** ready to guide the phase 1 build, feature and changes views, after one fix (the to-scale strips at 400% zoom, now done). Before building them, design the table/list view, the Unknown and "not checked" states, and the in-view notices; the sprint and SOW views can wait. The reviewer's "carry into implementation" rules are already in the plan's Plan signals and Visualization direction sections.
 - **Positioning against Jira:** don't compete on capacity, dependencies, or scenarios. The edge is a simple feature-to-build view with explicit sprints, consistency checks, and access without Jira licenses.
 
 ## Sample data caveats
@@ -45,10 +46,11 @@ The fixtures are generated, internally consistent, and pass the validator with n
 
 1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there. Include the SOW questions (granularity, due dates, who maintains the mapping), and ask for a redacted Jira CSV export of one team and a few sprints.
 2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
-3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 4).
-4. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 5).
-5. **Snapshot comparison, move preview, and static export** (plan steps 6–8).
-6. **Pilot** with real data, then decide on phase 2.
+3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 6).
+4. **Finish the signed-off prototype's missing designs** (plan step 5): the table/list view, the Unknown and "not checked" states, and the in-view notices.
+5. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 7).
+6. **Snapshot comparison, move preview, and static export** (plan steps 8–10).
+7. **Pilot** with real data, then decide on phase 2.
 
 ## Open questions
 

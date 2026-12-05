@@ -18,9 +18,9 @@ The feature and build screens use the real sample data. The changes, the problem
 
 Work statuses describe the schedule (Past, Current, Planned, Proposed), not progress, because the spreadsheet records none.
 
-**Desktop only:** the pages are designed for desktop browsers at about 1360px; phone and tablet layouts are out of scope. Browser zoom is supported: at 200% and 400% the picker stacks above the view and panels wrap (checked by `tools/check-reflow.py`).
+**Desktop only:** the pages are designed for desktop browsers at about 1360px; phone and tablet layouts are out of scope. Browser zoom is supported: at 200% and 400% the picker stacks above the view and panels wrap, and at 400% the to-scale strips label every other year and put gap labels below the strip (checked by `tools/check-reflow.py`).
 
-The design follows three reviews (kept privately); the plan's Plan signals and Visualization direction sections record the decisions. Check changes with `tools/screenshot-prototype.py`, `tools/check-focus.py` and `tools/check-reflow.py`.
+The design follows six reviews (kept privately); the sixth signed it off for building the phase 1 views; the plan's Plan signals and Visualization direction sections record the decisions. Check changes with `tools/screenshot-prototype.py`, `tools/check-focus.py` and `tools/check-reflow.py`.
 
 ## Files
 

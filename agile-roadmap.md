@@ -194,7 +194,7 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 - **Desktop only, zoom included.** The page is for desktop browsers; phone and tablet layouts are out of scope. Browser zoom is in scope (WCAG 1.4.4 and 1.4.10): at 200% and 400% the picker stacks above the view and panels wrap, while the timeline keeps its own sideways scroll. `tools/check-reflow.py` checks this.
 - **Layout:** a horizontal time axis with sprints as columns. The build view is the default.
 - **Contrast:** text meets 4.5:1 against its background, and marks people rely on (bars, card borders, focus outlines) meet 3:1 (WCAG 2.1 AA; see [`wcag-2.1-aa.md`](wcag-2.1-aa.md)).
-- **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold. It needs a text equivalent for screen readers.
+- **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold. It needs a text equivalent for screen readers. At 400% zoom the year axis labels every other year and gap labels shorten and sit below the strip, so no label is clipped or covers a marker (`tools/check-reflow.py` checks both).
 - **Targets on the time axis:** a labeled vertical marker at the target date, which is always a sprint end. Keep columns after the target, so work scheduled after it appears in context with a text warning ("Scheduled after target").
 - **Collapsed gaps:** runs of sprints with no work for the selection collapse into narrow columns, but the duration is prominent ("No F-103 work · 17 sprints"), they can expand, and they still show today, targets, and other builds' work that falls inside them.
 - **Feature view:** the selected feature is a highlighted path. Its builds and their target dates are shown above the sprints.
@@ -266,16 +266,22 @@ Re-check licenses and maintenance status before adopting any of these.
 2. **Update the real spreadsheet** as described under Changes to the real spreadsheet, near-term first. Get a redacted sample (even 20 rows) to confirm the grid shape, cell format, and how sprint dates are recorded.
 3. **Confirm the vocabulary and calendar:** sprint labels and dates, build version naming, and where the management build document keeps target dates and statuses.
 4. **Explore SOW traceability with management** (see Exploration: SOW traceability). Confirm section granularity, whether contract dates matter, and who would maintain the mapping, before adding it to scope.
+5. **Finish the three designs the prototype sign-off asked for** (review 6), before building the views:
+   - the keyboard-accessible table/list view, with the same dates, signals and source details as the timeline;
+   - the Unknown status and "not checked" states, so missing inputs never look like a clean schedule or a completed check;
+   - the in-view notice for an excluded cell or a "to review" item, under the schedule facts.
+
+   The sprint view and an SOW view can wait.
 
 ### Phase 1
 
-5. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
-6. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
-7. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist.
-8. **Move preview.** Preview one move with warnings, without saving.
-9. **Static export** for sharing a snapshot.
-10. **Optional Jira corroboration.** Import a manual Jira CSV export and report near-term disagreements with the spreadsheet.
-11. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
+6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
+7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
+8. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist.
+9. **Move preview.** Preview one move with warnings, without saving.
+10. **Static export** for sharing a snapshot.
+11. **Optional Jira corroboration.** Import a manual Jira CSV export and report near-term disagreements with the spreadsheet.
+12. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
 
 ### Phase 2
 

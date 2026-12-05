@@ -75,6 +75,10 @@ details>summary{cursor:pointer}
   .tl{grid-template-columns:120px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr))}
   .scroll{scroll-padding:0 24px 0 136px}
 }
+/* 400% zoom only (about 340px): label every other year and shorten gap labels, so nothing is clipped or covers a marker. */
+@media (max-width:500px){
+  .yr-minor{color:transparent}
+}
 </style>
 <script>
 /* Chromium leaves a partly visible element partly hidden when it gets focus; scroll the whole thing into view (respecting scroll-padding, so it clears the sticky lane). */
@@ -166,7 +170,7 @@ document.addEventListener('focusin', function (e) {
       <div class="ov">
         <span></span>
         <div class="ov-track" style="height: 18px; border-left: 0; overflow: hidden" aria-hidden="true">
-          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
+          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr yr-minor" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr yr-minor" style="left: 86.27%">2030</span>
         </div>
         <a class="ov-name" href="#" aria-label="Build 5.0: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress">Build 5.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-current="true" style="font-weight: 700" aria-label="Build 5.1: selected; work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned">Build 5.1 ◂</a><div class="ov-track" aria-hidden="true"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>

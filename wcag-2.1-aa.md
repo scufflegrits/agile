@@ -23,7 +23,7 @@ The **Web Content Accessibility Guidelines (WCAG)** are the W3C's standard for m
 | 4.1.2 Name, Role, Value | A | Controls expose a name, role, and state to assistive technology. | Cards have full accessible names (item, feature, build, sprint, status). |
 | 4.1.3 Status Messages | AA | Status updates are announced without moving focus. New in 2.1. | The move preview's warnings use `role="status"`. |
 | 1.4.4 Resize Text | AA | Text can be zoomed to 200% without loss of content or function. | Layout stacks and wraps at the 200% width; `tools/check-reflow.py` finds no spill or sideways page scroll. |
-| 1.4.10 Reflow | AA | At 320 CSS px wide (about 400% zoom on a 1280px screen), content reflows without scrolling in two directions, **except** content that needs a two-dimensional layout, such as data tables and timelines. New in 2.1. | "Desktop only" doesn't exempt zoom. At the 400% width (340px) the page reflows into one column; the timeline and scope table keep their own sideways scroll under the exception. Checked by `tools/check-reflow.py`. |
+| 1.4.10 Reflow | AA | At 320 CSS px wide (about 400% zoom on a 1280px screen), content reflows without scrolling in two directions, **except** content that needs a two-dimensional layout, such as data tables and timelines. New in 2.1. | "Desktop only" doesn't exempt zoom. At the 400% width (340px) the page reflows into one column; the timeline and scope table keep their own sideways scroll under the exception, and the to-scale strips keep every label readable without covering markers. Checked by `tools/check-reflow.py`. |
 
 ## Measuring contrast
 

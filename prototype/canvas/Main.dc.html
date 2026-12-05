@@ -68,12 +68,19 @@ details>summary{cursor:pointer}
   .side{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
   .side>label,.side>.grp{grid-column:1/-1}
   .yr-first{display:none}
+  .ov-track.has-lbl{margin-bottom:16px}
+  .span-lbl{top:21px;background:none;padding:0}
 }
 @media (max-width:700px){
   .sig{grid-template-columns:1fr}
   .ov{grid-template-columns:96px minmax(0,1fr)}
   .tl{grid-template-columns:120px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr)) 112px repeat(6,minmax(128px,1fr)) 104px minmax(128px,1fr) 112px}
   .scroll{scroll-padding:0 24px 0 136px}
+}
+/* 400% zoom only (about 340px): label every other year and shorten gap labels, so nothing is clipped or covers a marker. */
+@media (max-width:500px){
+  .yr-minor{color:transparent}
+  .lbl-long{display:none}
 }
 </style>
 <script>
@@ -159,7 +166,7 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Moved into the target sprint</span>
-        <span><span class="id">W-017</span>: S-27.5 → S-27.6 since the Nov 6 import, into Build 5.1's target sprint. F-103's sprints before target there: 1 → 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
+        <span><span class="id">W-017</span>: S-27.5 → S-27.6 since the Nov 6 import, into Build 5.1's target sprint. For F-103 in Build 5.1, sprints before target: 1 → 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
       </div>
       <div class="sig">
         <span class="sig-k">Long gaps</span>
@@ -185,12 +192,12 @@ document.addEventListener('focusin', function (e) {
       <div class="ov" aria-hidden="true">
         <span></span>
         <div class="ov-track" style="height: 18px; border-left: 0; overflow: hidden">
-          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
+          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr yr-minor" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr yr-minor" style="left: 86.27%">2030</span>
         </div>
         <span style="padding: 5px 0">Build 5.1</span>
-        <div class="ov-track"><span class="dot" style="left: 6.86%"></span><span class="dot" style="left: 14.71%"></span><span class="dot" style="left: 16.67%"></span><span class="dot" style="left: 18.63%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 19.61%; width: 33.33%"></span><span class="span-lbl" style="left: 36.27%">17 sprints, no F-103 work</span></div>
+        <div class="ov-track has-lbl"><span class="dot" style="left: 6.86%"></span><span class="dot" style="left: 14.71%"></span><span class="dot" style="left: 16.67%"></span><span class="dot" style="left: 18.63%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 19.61%; width: 33.33%"></span><span class="span-lbl" style="left: 36.27%">17 sprints<span class="lbl-long">, no F-103 work</span></span></div>
         <span style="padding: 5px 0">Build 7.0</span>
-        <div class="ov-track"><span class="dot dot-prop" style="left: 53.92%"></span><span class="dot dot-prop" style="left: 57.84%"></span><span class="dot dot-prop" style="left: 61.76%"></span><span class="dot dot-prop" style="left: 63.73%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 64.71%; width: 17.65%"></span><span class="span-lbl" style="left: 73.53%">9 sprints</span></div>
+        <div class="ov-track has-lbl"><span class="dot dot-prop" style="left: 53.92%"></span><span class="dot dot-prop" style="left: 57.84%"></span><span class="dot dot-prop" style="left: 61.76%"></span><span class="dot dot-prop" style="left: 63.73%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 64.71%; width: 17.65%"></span><span class="span-lbl" style="left: 73.53%">9 sprints</span></div>
         <span style="padding: 5px 0">Build 8.0</span>
         <div class="ov-track"><span class="dot dot-prop" style="left: 83.33%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
       </div>

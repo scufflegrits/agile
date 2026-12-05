@@ -10,7 +10,10 @@ loads a temporary copy in headless Chromium and reports:
 - elements whose content spills out of their box sideways (text painted over
   neighbours), outside the regions allowed to scroll in two dimensions: the
   timeline (.scroll) and the scope table. Screen-reader-only text (.sr) is
-  skipped, since it is clipped on purpose.
+  skipped, since it is clipped on purpose;
+- in the to-scale strips, visible year labels cut off by their strip, and
+  gap labels that cover an item dot, target tick or today line, or run
+  outside the strip.
 
 Exits 1 if anything is found. Needs `chromium` (or set CHROMIUM).
 
@@ -45,6 +48,23 @@ window.addEventListener('load', () => {
                  + ': ' + (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 50)
                  + ' (content ' + el.scrollWidth + 'px in ' + el.clientWidth + 'px)');
     }
+  }
+  // To-scale strips: a visible year label must fit inside its track, and a
+  // gap label must not cover any item dot, target tick or today line.
+  const box = el => el.getBoundingClientRect();
+  const hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  for (const y of document.querySelectorAll('.yr')) {
+    const cs = getComputedStyle(y);
+    if (cs.display === 'none' || cs.color === 'rgba(0, 0, 0, 0)') continue;
+    const t = box(y.parentElement), r = box(y);
+    if (r.right > t.right + 1) spill.push('.yr: year label "' + y.textContent.trim() + '" clipped by its strip (' + Math.round(r.right - t.right) + 'px cut off)');
+  }
+  for (const l of document.querySelectorAll('.span-lbl')) {
+    const r = box(l);
+    for (const m of l.parentElement.querySelectorAll('.dot, .tick, .now'))
+      if (hit(r, box(m))) { spill.push('.span-lbl: gap label "' + l.textContent.trim() + '" covers a ' + m.className.split(' ')[0]); break; }
+    const t = box(l.parentElement.parentElement);
+    if (r.left < t.left - 1 || r.right > t.right + 1) spill.push('.span-lbl: gap label "' + l.textContent.trim() + '" runs outside the strip');
   }
   parent.postMessage(JSON.stringify({viewport: innerWidth, page: doc.scrollWidth, spill: spill.slice(0, 12), more: Math.max(0, spill.length - 12)}), '*');
 });
