@@ -191,10 +191,10 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 
 ## Visualization direction
 
-- **Desktop only, zoom included.** The page is for desktop browsers; phone and tablet layouts are out of scope. Browser zoom is in scope (WCAG 1.4.4 and 1.4.10): at 200% and 400% the picker stacks above the view and panels wrap, while the timeline keeps its own sideways scroll. `tools/check-reflow.py` checks this.
+- **Desktop only.** The page is for desktop browsers; phone and tablet layouts are out of scope. **WCAG conformance is not a goal** (decided December 5, 2026), so browser zoom levels and accessibility criteria aren't requirements. The layout still stacks and wraps when zoomed, and `tools/check-reflow.py` keeps a quick check at 100% and 200%, as a layout sanity check rather than a conformance test.
 - **Layout:** a horizontal time axis with sprints as columns. The build view is the default.
-- **Contrast:** text meets 4.5:1 against its background, and marks people rely on (bars, card borders, focus outlines) meet 3:1 (WCAG 2.1 AA; see [`wcag-2.1-aa.md`](wcag-2.1-aa.md)).
-- **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold. It needs a text equivalent for screen readers. At 400% zoom the year axis labels every other year and gap labels shorten and sit below the strip, so no label is clipped or covers a marker (`tools/check-reflow.py` checks both).
+- **Contrast:** keep text and the marks people rely on (bars, card borders, focus outlines) clearly legible; the current palette is high-contrast.
+- **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold.
 - **Targets on the time axis:** a labeled vertical marker at the target date, which is always a sprint end. Keep columns after the target, so work scheduled after it appears in context with a text warning ("Scheduled after target").
 - **Collapsed gaps:** runs of sprints with no work for the selection collapse into narrow columns, but the duration is prominent ("No F-103 work · 17 sprints"), they can expand, and they still show today, targets, and other builds' work that falls inside them.
 - **Feature view:** the selected feature is a highlighted path. Its builds and their target dates are shown above the sprints.
@@ -204,7 +204,7 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 - **Long range:** keep near-term detail useful, and show far-future work as lightweight proposed placeholders.
 - **Changes:** lead with the planning consequence ("moved one sprint later; now in the target sprint"), then the detail.
 - **Other builds' work** in the same sprints is context, not a capacity warning, and says so.
-- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details, reached by a Timeline/List switch. It lists items by sprint (rows for collapsed gaps, today's sprint and the sprint after the target included), with sprints before target, signals and changes, other builds' work in every sprint (context only), and the source cell (`prototype/list.html`). Each item is a button that opens the same details and move preview as a timeline card, and a previewed move appears as a row in its new sprint. The feature view's list groups items by build, with long gaps as rows (`prototype/feature-list.html`). "Sprints before target" is a schedule position, not spare time; work after the target reads "1 sprint after target", never a negative number. Each card's accessible name includes its item, feature, build, sprint, and status. The timeline uses table semantics (column headers for sprints, row headers for lanes). Focused cards scroll fully into view, clear of the sticky lane labels (checked by `tools/check-focus.py`). When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
+- **List view:** a keyboard-accessible table/list view with the same dates, signals, and source details, reached by a Timeline/List switch. It lists items by sprint (rows for collapsed gaps, today's sprint and the sprint after the target included), with sprints before target, signals and changes, other builds' work in every sprint (context only), and the source cell (`prototype/list.html`). Each item is a button that opens the same details and move preview as a timeline card, and a previewed move appears as a row in its new sprint. The feature view's list groups items by build, with long gaps as rows (`prototype/feature-list.html`). "Sprints before target" is a schedule position, not spare time; work after the target reads "1 sprint after target", never a negative number. Each card's accessible name includes its item, feature, build, sprint, and status. The timeline uses table semantics (column headers for sprints, row headers for lanes). Focused cards scroll fully into view, clear of the sticky lane labels (checked by `tools/check-focus.py`). When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
 - **Legibility:** test early. 50+ sprint columns need zoom levels (build overview, sprint overview, feature detail).
 
 ## Technical approach
@@ -276,18 +276,18 @@ Re-check licenses and maintenance status before adopting any of these.
 ### Phase 1
 
 6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives. *Started:* `tools/import-grid.py` imports the sample grid into a snapshot that validates clean, reports unreadable cells by row and column, and has a broken grid fixture and tests. Still to do: the redacted real sample, and matching items between imports (step 8).
-7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
-8. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist.
+7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else. *Built:* `python3 tools/serve.py` imports the grid into `snapshots/<timestamp>/` and serves `app/` on 127.0.0.1, following the prototype. Still to do: confirm with planners that the views answer the core questions.
+8. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist. *Built:* `tools/compare.py` and the Changes page; each import is compared with the one before it, and a move into the target sprint is a plan signal. Still to do: matching on a stable ID once the data has one.
 9. **Move preview.** Preview one move with warnings, without saving.
-10. **Static export** for sharing a snapshot.
+10. **Static export** for sharing a snapshot. *Built:* `python3 tools/serve.py --export PAGE.html` (or the page's Export button) writes one self-contained page that works opened from disk.
 11. **Optional Jira corroboration.** Import a manual Jira CSV export and report near-term disagreements with the spreadsheet.
 12. **Pilot with real plans.** Planners verify the views against their understanding, and the importer is adjusted for exceptions found. Decide whether to pass the gate to phase 2.
 
 ### Phase 2
 
-12. **Scenario workspaces** with saved moves, undo of the last move, and comparison against the baseline.
-13. **Editing surface:** structured controls plus the CodeMirror source pane, and Tabulator if bulk edits are needed.
-14. **The switch to authoritative:** a one-time migration, then spreadsheet imports stop. Defer history, permissions, and approvals until the pilot shows they are needed.
+13. **Scenario workspaces** with saved moves, undo of the last move, and comparison against the baseline.
+14. **Editing surface:** structured controls plus the CodeMirror source pane, and Tabulator if bulk edits are needed.
+15. **The switch to authoritative:** a one-time migration, then spreadsheet imports stop. Defer history, permissions, and approvals until the pilot shows they are needed.
 
 ## Risks and decisions to resolve
 

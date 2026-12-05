@@ -257,6 +257,11 @@ def write_snapshot(path, grid_path, sprints, items, problems, as_of, imported_at
             "| Row | Column | Feature | Cell text | Problem | Possible build |", "|---|---|---|---|---|---|"]
     out += [f"| {p.row or ''} | {md(p.column or '')} | {p.feature} | {md(p.cell)} | {md(p.message)} | {p.possible} |"
             for p in excluded]
+    out += ["", "## Import problems", "",
+            "Problems that are not about one cell, such as a column header that isn't a sprint.", "",
+            "| Level | Row | Column | Rule | Problem |", "|---|---|---|---|---|"]
+    out += [f"| {p.level} | {p.row or ''} | {md(p.column or '')} | {p.rule} | {md(p.message)} |"
+            for p in problems if not p.cell]
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(out) + "\n")
 

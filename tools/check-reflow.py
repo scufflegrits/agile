@@ -2,8 +2,9 @@
 """Check that the prototype pages reflow under desktop browser zoom.
 
 Browser zoom shrinks the CSS viewport: a 1360 x 900 window at 200% behaves
-like 680 x 450, and at 400% like 340 x 225 (WCAG 1.4.4 Resize Text and 1.4.10
-Reflow). For each standalone page in prototype/ at those three sizes, this
+like 680 x 450. WCAG conformance isn't a project goal, so this is a layout
+sanity check, not a conformance test. For each standalone page in prototype/
+at 100% and 200%, this
 loads a temporary copy in headless Chromium and reports:
 
 - page-level horizontal scrolling (the document is wider than the viewport);
@@ -30,7 +31,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "prototype"))
 PAGES = ["build.html", "feature.html", "changes.html", "list.html", "feature-list.html", "states.html"]
-SIZES = [("100%", 1360, 900), ("200%", 680, 450), ("400%", 340, 225)]
+SIZES = [("100%", 1360, 900), ("200%", 680, 450)]
 
 PROBE = """
 <script>

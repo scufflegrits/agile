@@ -12,6 +12,7 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - [`sample-sprint-plan.md`](sample-sprint-plan.md): fictional normalized sprint data, the snapshot format. It has a Sprints sheet (51 four-week sprints, S-26.10 to S-30.7) and a Work items sheet (78 items, 3 unscheduled, with dependencies; builds overlap in six sprints).
 - [`sample-sprint-grid.csv`](sample-sprint-grid.csv): the same work shaped like the real planning spreadsheet, and the test input for the phase 1 importer. One row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, with cells reading `Build 5.0 | description`. Open it in Excel or LibreOffice.
 - [`prototype/`](prototype/README.md): a non-functional mockup of the phase 1 page, with feature view, build view, and changes and validation. Open `prototype/feature.html` in a browser. `prototype/canvas/` holds the design canvas sources.
+- [`app/`](app/): the phase 1 read-only views (plain HTML/JS), served by `tools/serve.py`.
 - [`tools/`](tools/README.md): `validate.py` checks the Markdown files and reports problems by file and line. `generate-fixtures.py` is the source of truth for the sample data. `fixtures/broken/` is a deliberately broken copy for exercising error display. Tests: `python3 -m unittest discover tools`.
 
 ## Decisions so far
@@ -33,6 +34,7 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - **Status vocabulary:** builds `Released / In progress / Planned / Proposed`. Work statuses describe the schedule, not progress: `Past / Current / Planned / Proposed`. Future work is Planned when its build is Planned or In progress, otherwise Proposed. `Done` and `In progress` only when a source reports progress (e.g. Jira).
 - **Roadmap emphasis (from the second prototype review):** open on the build view with an overview strip of all builds; a ranked list of plan signals above each view (rules in the plan; a gap of 6 or more sprints is the agreed default); targets on the time axis; wording that states schedule facts, never delivery forecasts. Build targets always fall on sprint ends (confirmed).
 - **After the third review:** "last work in the target sprint" is a schedule fact (slack = how many sprints the last work's sprint comes before the target sprint; 0 in the target sprint), not a signal; a move into the target sprint is. Signals are ranked (excluded cells and missing data first), checks that couldn't run say "not checked", and scoped-with-no-work is a neutral "to review" mark. **Desktop only**: phone and tablet layouts are out of scope.
+- **No WCAG conformance target (December 5, 2026).** Browser zoom (200%/400%) and accessibility criteria are not requirements; reviews shouldn't hold the work to them. Existing zoom-friendly layout stays; `check-reflow.py` checks only 100% and 200%, as a layout sanity check.
 - **Prototype signed off (sixth review):** ready to guide the phase 1 build, feature and changes views, after one fix (the to-scale strips at 400% zoom, now done). Before building them, design the table/list view, the Unknown and "not checked" states, and the in-view notices; the sprint and SOW views can wait. The reviewer's "carry into implementation" rules are already in the plan's Plan signals and Visualization direction sections.
 - **Positioning against Jira:** don't compete on capacity, dependencies, or scenarios. The edge is a simple feature-to-build view with explicit sprints, consistency checks, and access without Jira licenses.
 
@@ -48,8 +50,8 @@ The fixtures are generated, internally consistent, and pass the validator with n
 2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
 3. **Grid importer** (plan step 6): `tools/import-grid.py` is written and tested against the sample grid and a broken grid fixture; snapshots validate with `tools/validate.py --sprint`. Next: run it on the redacted real sample and adjust for what it finds (header names, cell format, sprint dates).
 4. **Review the drafted missing designs** (plan step 5): `prototype/list.html` and `prototype/states.html`. Review 7 found them ready with fixes, now made (the feature list, item buttons, other-build context in the list, "possibly Build 5.2"); review 8 found them ready with three small fixes (the "possible excluded cell" wording in every summary, the feature list's baseline gap beside the preview, row-group headers), now made. The prototype design is complete for phase 1.
-5. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 7).
-6. **Snapshot comparison, move preview, and static export** (plan steps 8–10).
+5. **Read-only views** (plan step 7): built. `python3 tools/serve.py` imports the grid and serves the build view, feature view, list views, and validation report at http://127.0.0.1:8000/. Next: show them to planners and confirm they answer the core questions.
+6. **Snapshot comparison and static export** (plan steps 8 and 10): built (Changes page; `serve.py --export`). **Move preview** (step 9) is next: preview one move with warnings, without saving.
 7. **Pilot** with real data, then decide on phase 2.
 
 ## Open questions

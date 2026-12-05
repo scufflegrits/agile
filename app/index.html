@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap Explorer</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <strong style="font-size: 16px">Roadmap Explorer</strong>
+  <span class="snap" id="snap">Loading…</span>
+  <span style="flex: 1 1 0"></span>
+  <a class="btn" id="export" href="/api/export" download style="display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none">Export static page</a>
+  <button class="btn" type="button" id="reimport">Re-import spreadsheet</button>
+</header>
+<nav class="tabs" aria-label="Views" id="tabs"></nav>
+<div id="status" role="status" class="sr"></div>
+<div id="root"><p class="msg">Loading the snapshot…</p></div>
+<script src="/app.js"></script>
+</body>
+</html>

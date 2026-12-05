@@ -1,5 +1,7 @@
 # WCAG 2.1 AA: a brief guide for this project
 
+> **Not a project target.** On December 5, 2026 the project dropped WCAG conformance as a goal. This guide is kept for reference only.
+
 The **Web Content Accessibility Guidelines (WCAG)** are the W3C's standard for making web content usable by people with disabilities: low vision, color blindness, motor impairments that rule out a mouse, screen reader users, and more. Version 2.1 was published in June 2018. **AA** is the conformance level most organizations, laws, and procurement rules ask for.
 
 ## How it's organized
