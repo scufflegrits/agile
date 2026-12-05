@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 990" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">The Confluence: an illustrative roadmap from source to sea</title>
+<desc id="map-desc">One team has three example product groups: Access, Insights, and Experience. Each stream contains four numbered sprints and a fifth HIP sprint. Example SOW requirements connect to work in sprint two. The streams converge at integration into one build and continue to delivery. All groups, SOW references, and activities are invented; no dates, completion status, or actual dependencies are implied.</desc>
+<defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#f9faf4"/></linearGradient>
+  <linearGradient id="gulf" x2="1" y2="0"><stop stop-color="#d2ebe6"/><stop offset="1" stop-color="#e4f2ed"/></linearGradient>
+  <style>
+    text{font-family:Lato,"DejaVu Sans",Arial,sans-serif;fill:#173b42}
+    .serif{font-family:Georgia,"DejaVu Serif",serif}
+    .eyebrow{font-size:12px;letter-spacing:2.2px;font-weight:700}
+    .muted{fill:#647c78}.small{font-size:13px}.micro{font-size:11px;letter-spacing:1.3px;font-weight:700}
+    .activity{font-size:16px;font-weight:700}.card-label{font-size:10.5px;letter-spacing:1.1px;font-weight:700}
+  </style>
+</defs>
+<rect width="1600" height="990" fill="#edece2"/>
+<rect x="14" y="14" width="1572" height="962" rx="7" fill="url(#paper)" stroke="#d9e1d6"/>
+<path d="M53 178 H1547" stroke="#dbe4d9"/>
+<text x="56" y="54" class="eyebrow" fill="#397d70">A ROADMAP STUDY  /  FROM SOURCE TO SEA</text>
+<text x="54" y="118" class="serif" font-size="58" font-weight="700" letter-spacing="-1.7">The Confluence<tspan fill="#ba8c4c">.</tspan></text>
+<text x="58" y="153" font-size="19" fill="#526d69">One team. Three product streams. One shared destination.</text>
+<g transform="translate(1260 48)">
+  <rect width="284" height="90" rx="8" fill="#f2f6ee" stroke="#d9e6d9"/>
+  <text x="18" y="25" class="micro" fill="#47786b">ILLUSTRATIVE CONCEPT</text>
+  <text x="18" y="51" font-size="16" font-weight="700">4 sprints + 1 HIP sprint</text>
+  <text x="18" y="72" class="small muted">Examples only · no dates or status</text>
+</g>
+<!-- Fine contour lines give the map a landscape without obscuring the data. -->
+<g fill="none" stroke="#d4e1d4" stroke-width="1" opacity=".56">
+  <path d="M34 271 C115 234 151 231 210 246 S264 270 296 257"/>
+  <path d="M34 260 C108 220 159 220 219 235 S270 253 299 246"/>
+  <path d="M34 249 C105 210 164 210 226 224 S272 239 302 235"/>
+  <path d="M46 454 C96 437 155 441 210 454 S248 463 263 459"/>
+  <path d="M46 465 C97 448 150 452 207 465 S245 474 261 470"/>
+  <path d="M46 476 C97 459 149 463 204 476 S244 485 259 481"/>
+  <path d="M46 643 C98 625 150 625 210 638 S246 646 260 643"/>
+  <path d="M46 654 C99 636 151 636 207 649 S245 657 259 654"/>
+  <path d="M46 665 C100 647 151 647 205 660 S242 668 258 665"/>
+  <path d="M1014 787 C1110 751 1170 757 1229 783 S1357 811 1491 762"/>
+  <path d="M1008 798 C1103 762 1169 768 1232 794 S1359 822 1498 773"/>
+  <path d="M1002 809 C1100 773 1168 779 1235 805 S1361 833 1506 784"/>
+</g>
+<text x="58" y="211" class="micro muted">REQUIREMENTS / SOURCES</text>
+<text x="264" y="211" class="micro muted">PARALLEL PRODUCT STREAMS  →</text>
+<text x="1188" y="211" class="micro muted">ONE INTEGRATED DESTINATION</text>
+<!-- Water and estuary are under the labels and route markers. -->
+<ellipse cx="1432" cy="535" rx="124" ry="94" fill="url(#gulf)"/>
+<g fill="none" stroke="#96c7be" opacity=".65">
+  <ellipse cx="1432" cy="535" rx="112" ry="81"/>
+  <ellipse cx="1432" cy="535" rx="98" ry="68"/>
+  <ellipse cx="1432" cy="535" rx="84" ry="55"/>
+</g>
+<path d="M 212 350 C 246 350, 278 335, 320 350 C 369 365, 425 365, 474 350 C 526 335, 576 335, 628 350 C 680 365, 730 365, 782 350 C 832 335, 886 335, 936 350 C 1035 364, 1044 535, 1158 535" fill="none" stroke="#c0e4da" stroke-width="34" stroke-linecap="round"/>
+<path d="M 212 350 C 246 350, 278 335, 320 350 C 369 365, 425 365, 474 350 C 526 335, 576 335, 628 350 C 680 365, 730 365, 782 350 C 832 335, 886 335, 936 350 C 1035 364, 1044 535, 1158 535" fill="none" stroke="#15776f" stroke-opacity=".38" stroke-width="11" stroke-linecap="round"/>
+<path d="M247 343 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M381 343 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M535 343 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M689 343 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M842 343 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M 212 535 C 246 535, 278 520, 320 535 C 369 550, 425 550, 474 535 C 526 520, 576 520, 628 535 C 680 550, 730 550, 782 535 C 832 520, 886 520, 936 535 C 1035 549, 1044 535, 1158 535" fill="none" stroke="#f3dcb5" stroke-width="34" stroke-linecap="round"/>
+<path d="M 212 535 C 246 535, 278 520, 320 535 C 369 550, 425 550, 474 535 C 526 520, 576 520, 628 535 C 680 550, 730 550, 782 535 C 832 520, 886 520, 936 535 C 1035 549, 1044 535, 1158 535" fill="none" stroke="#a46a1f" stroke-opacity=".38" stroke-width="11" stroke-linecap="round"/>
+<path d="M247 528 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M381 528 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M535 528 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M689 528 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M842 528 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M 212 720 C 246 720, 278 705, 320 720 C 369 735, 425 735, 474 720 C 526 705, 576 705, 628 720 C 680 735, 730 735, 782 720 C 832 705, 886 705, 936 720 C 1035 734, 1044 535, 1158 535" fill="none" stroke="#dfd4ec" stroke-width="34" stroke-linecap="round"/>
+<path d="M 212 720 C 246 720, 278 705, 320 720 C 369 735, 425 735, 474 720 C 526 705, 576 705, 628 720 C 680 735, 730 735, 782 720 C 832 705, 886 705, 936 720 C 1035 734, 1044 535, 1158 535" fill="none" stroke="#765693" stroke-opacity=".38" stroke-width="11" stroke-linecap="round"/>
+<path d="M247 713 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M381 713 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M535 713 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M689 713 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M842 713 q10 -3 20 0" fill="none" stroke="white" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<path d="M1150 535 C1211 535 1280 526 1350 535 C1391 540 1420 537 1445 535" fill="none" stroke="#afd7d2" stroke-width="43" stroke-linecap="round"/>
+<path d="M1150 535 C1211 535 1280 526 1350 535 C1391 540 1420 537 1445 535" fill="none" stroke="#337e7d" stroke-opacity=".65" stroke-width="14" stroke-linecap="round"/>
+<path d="M1203 530 C1242 528 1283 526 1321 529 M1231 542 C1264 539 1296 538 1325 541" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+<g>
+  <path d="M218 333 C238 333 226 220 260 220 H474 V247" fill="none" stroke="#15776f" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="474" cy="247" r="3.5" fill="#15776f"/>
+  <rect x="42" y="298" width="177" height="98" rx="10" fill="#edf7f2" stroke="#15776f" stroke-opacity=".22"/>
+  <rect x="42" y="298" width="5" height="98" rx="2.5" fill="#15776f"/>
+  <text x="57" y="320" class="card-label" style="fill:#15776f">GROUP A  /  PRODUCT</text>
+  <text x="57" y="344" font-size="19" font-weight="700">Access</text>
+  <text x="57" y="366" class="small muted">SOW EX-01</text>
+  <text x="57" y="384" font-size="12" class="muted">Permissions</text>
+</g>
+<g>
+  <line x1="320" y1="316" x2="320" y2="332" stroke="#15776f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="253" y="247" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="266" y="268" class="card-label" style="fill:#15776f">SPRINT 01 / PLAN</text>
+  <text x="266" y="290" class="activity">Map roles</text>
+
+
+  <circle cx="320" cy="350" r="16" fill="#15776f" stroke="#fffefb" stroke-width="3"/>
+  <text x="320" y="355" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">01</text>
+</g>
+<g>
+  <line x1="474" y1="316" x2="474" y2="332" stroke="#15776f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="407" y="247" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="420" y="268" class="card-label" style="fill:#15776f">SPRINT 02 / BUILD</text>
+  <text x="420" y="290" class="activity">Build access</text>
+  <text x="420" y="307" font-size="11" font-weight="700" style="fill:#15776f">SOW EX-01</text>
+
+  <circle cx="474" cy="350" r="16" fill="#15776f" stroke="#fffefb" stroke-width="3"/>
+  <text x="474" y="355" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">02</text>
+</g>
+<g>
+  <line x1="628" y1="316" x2="628" y2="332" stroke="#15776f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="561" y="247" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="574" y="268" class="card-label" style="fill:#15776f">SPRINT 03 / TEST</text>
+  <text x="574" y="290" class="activity">Test policies</text>
+
+
+  <circle cx="628" cy="350" r="16" fill="#15776f" stroke="#fffefb" stroke-width="3"/>
+  <text x="628" y="355" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">03</text>
+</g>
+<g>
+  <line x1="782" y1="316" x2="782" y2="332" stroke="#15776f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="715" y="247" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="728" y="268" class="card-label" style="fill:#15776f">SPRINT 04 / REVIEW</text>
+  <text x="728" y="290" class="activity">Review controls</text>
+
+
+  <circle cx="782" cy="350" r="16" fill="#15776f" stroke="#fffefb" stroke-width="3"/>
+  <text x="782" y="355" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">04</text>
+</g>
+<g>
+  <line x1="936" y1="316" x2="936" y2="332" stroke="#15776f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="869" y="247" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="882" y="268" class="card-label" style="fill:#15776f">HIP / SPRINT 05</text>
+  <text x="882" y="290" class="activity">Harden</text>
+  <text x="882" y="307" font-size="13" style="fill:#15776f">Innovate &amp; plan</text>
+  <circle cx="936" cy="350" r="23" fill="none" stroke="#15776f" stroke-width="2" opacity=".52"/>
+  <circle cx="936" cy="350" r="16" fill="#15776f" stroke="#fffefb" stroke-width="3"/>
+  <text x="936" y="355" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">H</text>
+</g>
+<g>
+  <path d="M218 518 C238 518 226 405 260 405 H474 V432" fill="none" stroke="#a46a1f" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="474" cy="432" r="3.5" fill="#a46a1f"/>
+  <rect x="42" y="483" width="177" height="98" rx="10" fill="#fbf4e7" stroke="#a46a1f" stroke-opacity=".22"/>
+  <rect x="42" y="483" width="5" height="98" rx="2.5" fill="#a46a1f"/>
+  <text x="57" y="505" class="card-label" style="fill:#a46a1f">GROUP B  /  PRODUCT</text>
+  <text x="57" y="529" font-size="19" font-weight="700">Insights</text>
+  <text x="57" y="551" class="small muted">SOW EX-02</text>
+  <text x="57" y="569" font-size="12" class="muted">Delivery signals</text>
+</g>
+<g>
+  <line x1="320" y1="501" x2="320" y2="517" stroke="#a46a1f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="253" y="432" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="266" y="453" class="card-label" style="fill:#a46a1f">SPRINT 01 / PLAN</text>
+  <text x="266" y="475" class="activity">Define signals</text>
+
+
+  <circle cx="320" cy="535" r="16" fill="#a46a1f" stroke="#fffefb" stroke-width="3"/>
+  <text x="320" y="540" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">01</text>
+</g>
+<g>
+  <line x1="474" y1="501" x2="474" y2="517" stroke="#a46a1f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="407" y="432" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="420" y="453" class="card-label" style="fill:#a46a1f">SPRINT 02 / BUILD</text>
+  <text x="420" y="475" class="activity">Build measures</text>
+  <text x="420" y="492" font-size="11" font-weight="700" style="fill:#a46a1f">SOW EX-02</text>
+
+  <circle cx="474" cy="535" r="16" fill="#a46a1f" stroke="#fffefb" stroke-width="3"/>
+  <text x="474" y="540" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">02</text>
+</g>
+<g>
+  <line x1="628" y1="501" x2="628" y2="517" stroke="#a46a1f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="561" y="432" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="574" y="453" class="card-label" style="fill:#a46a1f">SPRINT 03 / TEST</text>
+  <text x="574" y="475" class="activity">Test dashboard</text>
+
+
+  <circle cx="628" cy="535" r="16" fill="#a46a1f" stroke="#fffefb" stroke-width="3"/>
+  <text x="628" y="540" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">03</text>
+</g>
+<g>
+  <line x1="782" y1="501" x2="782" y2="517" stroke="#a46a1f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="715" y="432" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="728" y="453" class="card-label" style="fill:#a46a1f">SPRINT 04 / REVIEW</text>
+  <text x="728" y="475" class="activity">Review insights</text>
+
+
+  <circle cx="782" cy="535" r="16" fill="#a46a1f" stroke="#fffefb" stroke-width="3"/>
+  <text x="782" y="540" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">04</text>
+</g>
+<g>
+  <line x1="936" y1="501" x2="936" y2="517" stroke="#a46a1f" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="869" y="432" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="882" y="453" class="card-label" style="fill:#a46a1f">HIP / SPRINT 05</text>
+  <text x="882" y="475" class="activity">Harden</text>
+  <text x="882" y="492" font-size="13" style="fill:#a46a1f">Innovate &amp; plan</text>
+  <circle cx="936" cy="535" r="23" fill="none" stroke="#a46a1f" stroke-width="2" opacity=".52"/>
+  <circle cx="936" cy="535" r="16" fill="#a46a1f" stroke="#fffefb" stroke-width="3"/>
+  <text x="936" y="540" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">H</text>
+</g>
+<g>
+  <path d="M218 703 C238 703 226 590 260 590 H474 V617" fill="none" stroke="#765693" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <circle cx="474" cy="617" r="3.5" fill="#765693"/>
+  <rect x="42" y="668" width="177" height="98" rx="10" fill="#f5f0fa" stroke="#765693" stroke-opacity=".22"/>
+  <rect x="42" y="668" width="5" height="98" rx="2.5" fill="#765693"/>
+  <text x="57" y="690" class="card-label" style="fill:#765693">GROUP C  /  PRODUCT</text>
+  <text x="57" y="714" font-size="19" font-weight="700">Experience</text>
+  <text x="57" y="736" class="small muted">SOW EX-03</text>
+  <text x="57" y="754" font-size="12" class="muted">Usable workflow</text>
+</g>
+<g>
+  <line x1="320" y1="686" x2="320" y2="702" stroke="#765693" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="253" y="617" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="266" y="638" class="card-label" style="fill:#765693">SPRINT 01 / PLAN</text>
+  <text x="266" y="660" class="activity">Sketch journeys</text>
+
+
+  <circle cx="320" cy="720" r="16" fill="#765693" stroke="#fffefb" stroke-width="3"/>
+  <text x="320" y="725" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">01</text>
+</g>
+<g>
+  <line x1="474" y1="686" x2="474" y2="702" stroke="#765693" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="407" y="617" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="420" y="638" class="card-label" style="fill:#765693">SPRINT 02 / BUILD</text>
+  <text x="420" y="660" class="activity">Build screens</text>
+  <text x="420" y="677" font-size="11" font-weight="700" style="fill:#765693">SOW EX-03</text>
+
+  <circle cx="474" cy="720" r="16" fill="#765693" stroke="#fffefb" stroke-width="3"/>
+  <text x="474" y="725" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">02</text>
+</g>
+<g>
+  <line x1="628" y1="686" x2="628" y2="702" stroke="#765693" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="561" y="617" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="574" y="638" class="card-label" style="fill:#765693">SPRINT 03 / TEST</text>
+  <text x="574" y="660" class="activity">Test journeys</text>
+
+
+  <circle cx="628" cy="720" r="16" fill="#765693" stroke="#fffefb" stroke-width="3"/>
+  <text x="628" y="725" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">03</text>
+</g>
+<g>
+  <line x1="782" y1="686" x2="782" y2="702" stroke="#765693" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="715" y="617" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="728" y="638" class="card-label" style="fill:#765693">SPRINT 04 / REVIEW</text>
+  <text x="728" y="660" class="activity">Review input</text>
+
+
+  <circle cx="782" cy="720" r="16" fill="#765693" stroke="#fffefb" stroke-width="3"/>
+  <text x="782" y="725" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">04</text>
+</g>
+<g>
+  <line x1="936" y1="686" x2="936" y2="702" stroke="#765693" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="869" y="617" width="134" height="69" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="882" y="638" class="card-label" style="fill:#765693">HIP / SPRINT 05</text>
+  <text x="882" y="660" class="activity">Harden</text>
+  <text x="882" y="677" font-size="13" style="fill:#765693">Innovate &amp; plan</text>
+  <circle cx="936" cy="720" r="23" fill="none" stroke="#765693" stroke-width="2" opacity=".52"/>
+  <circle cx="936" cy="720" r="16" fill="#765693" stroke="#fffefb" stroke-width="3"/>
+  <text x="936" y="725" text-anchor="middle" fill="white" font-size="13" font-weight="700" style="fill:#fff">H</text>
+</g>
+<!-- The confluence and the gulf are separate milestones. -->
+<g>
+  <line x1="1158" y1="488" x2="1158" y2="515" stroke="#5d8d83" stroke-width="1.5"/>
+  <rect x="1079" y="425" width="158" height="63" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="1093" y="447" class="card-label" fill="#467f75">CONFLUENCE</text>
+  <text x="1093" y="471" font-size="16" font-weight="700">Integrated build</text>
+  <circle cx="1158" cy="535" r="21" fill="#fffefb" stroke="#286d69" stroke-width="3"/>
+  <path d="M1158 525 L1168 535 L1158 545 L1148 535 Z" fill="#286d69"/>
+</g>
+<g>
+  <line x1="1440" y1="488" x2="1440" y2="511" stroke="#5d8d83" stroke-width="1.5"/>
+  <rect x="1365" y="425" width="151" height="63" rx="8" fill="#fffefb" stroke="#d8e2d7"/>
+  <text x="1379" y="447" class="card-label" fill="#467f75">THE GULF</text>
+  <text x="1379" y="471" font-size="16" font-weight="700">Delivery</text>
+  <circle cx="1440" cy="535" r="22" fill="#183f49" stroke="#fffefb" stroke-width="3"/>
+  <path d="M1435 546 V524 M1436 525 H1448 L1444 530 L1448 535 H1436" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1290" y="644" text-anchor="middle" class="serif" font-style="italic" font-size="19" fill="#5b8179">One river, one build.</text>
+<path d="M53 824 H1547" stroke="#dbe4d9"/>
+<text x="58" y="861" class="micro muted">MAP KEY</text>
+<circle cx="170" cy="856" r="9" fill="#397d70"/><text x="188" y="861" class="small">Sprint / work</text>
+<circle cx="344" cy="856" r="12" fill="none" stroke="#397d70" stroke-width="2"/><circle cx="344" cy="856" r="7" fill="#397d70"/><text x="364" y="861" class="small">HIP sprint</text>
+<line x1="510" y1="856" x2="545" y2="856" stroke="#397d70" stroke-width="2" stroke-dasharray="5 5"/><text x="555" y="861" class="small">Example SOW trace</text>
+<path d="M771 848 L779 856 L771 864 L763 856 Z" fill="#286d69"/><text x="789" y="861" class="small">Integration</text>
+<text x="58" y="905" class="small muted">HIP = Hardening, Innovation &amp; Planning. Matching example SOW IDs connect each source to its linked sprint work.</text>
+<text x="58" y="930" class="small muted">Illustrative groups, requirements and activities. Routes show sequence and convergence; they do not claim progress or dependencies.</text>
+<text x="1544" y="936" text-anchor="end" class="micro" fill="#8ca29a">01 / CONFLUENCE</text>
+</svg>
