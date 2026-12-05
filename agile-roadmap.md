@@ -101,7 +101,7 @@ Keep entities separate and connect them with stable IDs. A feature may appear in
 |---|---|
 | Row's Feature ID, Project, Team | Feature `id`, `project`, `owner_team` |
 | Column header (`S-27.4`) | Sprint `id` |
-| Cell `Build 5.1 \| Define dashboard measures` | One work item: `build_id` = `Build 5.1`, `description` = the text |
+| Cell `Build 5.1 \| Define dashboard measures` | One work item: `build_id` = `Build 5.1`, `description` = the text. A cell may hold several items, one per line; the sample has one per cell. |
 | Unscheduled column | Work items with no sprint |
 
 The grid carries no work item IDs, statuses, or dependencies:
@@ -158,24 +158,41 @@ The grid carries no work item IDs, statuses, or dependencies:
 
 ## Plan signals
 
-A roadmap view should surface what deserves a look, ahead of individual work items. Each view starts with a short, ranked list of **plan signals**. Each signal states the rule that raised it and links to the items involved. Signals are **informational**, not risks: planners may have intended a gap or a late sprint, and the view must not call it a problem automatically.
+A roadmap view should surface what deserves a look, ahead of individual work items. Each view starts with a short **summary of schedule facts**, then a short, ranked list of **plan signals**. Each signal states the rule that raised it and links to the items involved. Signals are **informational**, not risks: planners may have intended a gap or a late sprint, and the view must not call it a problem automatically.
+
+**Schedule facts, always shown, never signals by themselves:**
+
+- target date and target sprint;
+- "N of N scheduled by target";
+- last scheduled work, and **slack**: the number of whole sprints between the sprint holding the last scheduled work and the target. 0 means the last work is in the target sprint. The spreadsheet can't say how long work takes, so slack is a schedule fact, not a buffer estimate;
+- changes since the compared import;
+- delivery outlook: always "unknown" from spreadsheet data.
+
+**Signals, in rank order:**
 
 | Signal | Rule |
 |---|---|
+| Excluded cells | Cells in this import couldn't be read (e.g. a misspelled build) and are missing until fixed. Marked on every build and feature they affect, so nothing looks more complete than it is. |
+| Missing data | A target date or sprint dates are unknown, so date checks for that build can't run. Data completeness, not a forecast. |
 | Work after target | Scheduled work ends after its build's target date. |
-| No slack before target | A build's last planned work is in its target sprint. |
-| Long gap | A feature has 6 or more sprints between planned work (a setting; 6 is the agreed default). |
-| Scoped, no work | A feature is scoped in a build but has no scheduled work for it. |
-| Excluded cells | Cells in this import couldn't be read (e.g. a misspelled build) and are missing from the views until fixed. Shown on every view they would affect, so a build never looks more complete than it is. |
-| Changed since last import | Items that moved, especially toward or past a target, or into the target sprint. |
-| Unscheduled | Work for the build with no sprint yet. |
+| Moved into or past the target sprint | Since the compared import, an item moved into its build's target sprint or later. |
+| Scoped, no work | A feature is scoped in a build but has no scheduled work for it. A neutral "to review" mark, distinct from an exclusion: the slice may be intentionally empty. |
+| Unscheduled | Work for the build or feature with no sprint yet. |
+| Long gap | 6 or more sprints in a row with no work for a feature, **between two of its scheduled items** (a setting; 6 is the agreed default). Sprints after its last item aren't counted. |
+| Other changes | Items moved, edited, added, or removed since the compared import that don't meet the rules above. Listed on the Changes screen, summarized as a count on the views. |
+
+"Last work in the target sprint" (slack 0) is deliberately **not** a signal: in the sample, every build ends that way, so it wouldn't distinguish anything. It is a schedule fact in the summary. A move that *reduces* slack to 0 is a signal (above). On the feature view, slack and last work are stated for that feature within each build ("F-103's last work here"), not for the whole build.
+
+**Checked, not checked.** Each view lists the checks that ran and found nothing, collapsed by default. A check that couldn't run because data is missing says "not checked", never "nothing found".
 
 Wording is careful about what the data can say. "6 of 6 scheduled by target" is a schedule fact; the spreadsheet can't tell whether the work will be finished, so the views never say "will make its target".
 
 ## Visualization direction
 
+- **Desktop only.** The page is for desktop browsers; phone and tablet layouts are out of scope.
 - **Layout:** a horizontal time axis with sprints as columns. The build view is the default.
-- **Overview strip:** all builds against time, each with its span of work and its target, above the detailed grid. It gives the direction at a glance and is the way into a build.
+- **Contrast:** text meets 4.5:1 against its background, and marks people rely on (bars, card borders, focus outlines) meet 3:1 (WCAG 2.1 AA).
+- **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold. It needs a text equivalent for screen readers.
 - **Targets on the time axis:** a labeled vertical marker at the target date, which is always a sprint end. Keep columns after the target, so work scheduled after it appears in context with a text warning ("Scheduled after target").
 - **Collapsed gaps:** runs of sprints with no work for the selection collapse into narrow columns, but the duration is prominent ("No F-103 work · 17 sprints"), they can expand, and they still show today, targets, and other builds' work that falls inside them.
 - **Feature view:** the selected feature is a highlighted path. Its builds and their target dates are shown above the sprints.
@@ -185,7 +202,7 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 - **Long range:** keep near-term detail useful, and show far-future work as lightweight proposed placeholders.
 - **Changes:** lead with the planning consequence ("moved one sprint later; now in the target sprint"), then the detail.
 - **Other builds' work** in the same sprints is context, not a capacity warning, and says so.
-- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details. Each card's accessible name includes its item, feature, build, sprint, and status. Focused cards scroll clear of the sticky lane labels. When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
+- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details. Each card's accessible name includes its item, feature, build, sprint, and status. The timeline uses table semantics (column headers for sprints, row headers for lanes). Focused cards scroll fully into view, clear of the sticky lane labels (checked by `tools/check-focus.py`). When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
 - **Legibility:** test early. 50+ sprint columns need zoom levels (build overview, sprint overview, feature detail).
 
 ## Technical approach

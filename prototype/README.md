@@ -10,15 +10,17 @@ Open [`build.html`](build.html) in a browser; the build view is the opening scre
 
 | Page | Shows |
 |---|---|
-| `build.html` | Build view for Build 5.1, the opening screen. An overview strip of all builds to scale, then plan signals, summary tiles (schedule facts, not a delivery forecast), and the timeline: lanes are the features feeding the build, the target is a dashed line at the end of its sprint, a column after the target gives late work a place, and a row shows other builds' work in the same sprints (including inside collapsed gaps). A scope table follows. |
-| `feature.html` | Feature view for F-103. A to-scale strip of its work, plan signals (long gaps, no slack before a target), build summaries, and the timeline: lanes are the builds it serves, empty sprints collapse into labelled gaps showing their length, and each lane marks its build's target. Below are the selected item's details (status source, spreadsheet row and column) and a move preview whose destination also appears on the timeline. |
-| `changes.html` | Past imports, what changed since the previous import (moved, edited, added, removed), each leading with its consequence for the plan, and problems found in this import, reported by spreadsheet row number and sprint column, with the views they affect. |
+| `build.html` | Build view for Build 5.1, the opening screen. A summary of schedule facts (target, scheduled by target, last scheduled work and slack, changes since the last import, unknown delivery outlook), then plan signals with collapsed "checks found nothing", a collapsed to-scale strip of all builds, and the timeline: lanes are the features feeding the build, the target is a dashed line at the end of its sprint, a column after the target gives late work a place, and a row shows other builds' work in the same sprints (including inside collapsed gaps). A scope table follows. |
+| `feature.html` | Feature view for F-103. Build summaries with each build's scope, plan signals (a move into a target sprint, long gaps between items), a to-scale strip of its work, and the timeline: lanes are the builds it serves, empty sprints collapse into labelled gaps showing their length, and each lane marks its build's target. Below are the selected item's details (status source, spreadsheet row and column) and a move preview whose destination also appears on the timeline. |
+| `changes.html` | An example import history: what changed since the previous import (moved, edited, added, removed), each leading with its consequence for the plan, and problems found in this import (an excluded cell, and a scoped slice with no work "to review"), with the builds and features they affect. |
 
-The feature and build screens use the real sample data. The changes, the problems, the plan signals that refer to them, the "1 cell excluded" marks, and the tab badge counts are invented examples, because the sample data has one import and validates clean.
+The feature and build screens use the real sample data. The changes, the problems, the plan signals and marks that refer to them ("1 cell excluded", "1 to review"), and the tab badge counts are invented examples, because the sample data has one import and validates clean. The Changes screen says it shows an example import history.
 
 Work statuses describe the schedule (Past, Current, Planned, Proposed), not progress, because the spreadsheet records none.
 
-The design follows two reviews (kept privately); the plan's Plan signals and Visualization direction sections record the decisions.
+**Desktop only:** the pages are designed for desktop browsers at about 1360px; phone and tablet layouts are out of scope.
+
+The design follows three reviews (kept privately); the plan's Plan signals and Visualization direction sections record the decisions. Check changes with `tools/screenshot-prototype.py` and `tools/check-focus.py`.
 
 ## Files
 
@@ -27,4 +29,4 @@ The design follows two reviews (kept privately); the plan's Plan signals and Vis
 
 ## Not drafted yet
 
-A sprint view, the table/list view, an SOW view, and full phone layouts. Narrow screens get a compact picker and a narrower lane label, but the timeline still scrolls sideways.
+A sprint view, the table/list view, and an SOW view.

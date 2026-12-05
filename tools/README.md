@@ -8,7 +8,8 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `generate-fixtures.py` | Source of truth for the fictional sample data. Checks it and writes `sample-build-plan.md`, `sample-sprint-plan.md`, and `sample-sprint-grid.csv` (the same work shaped like the real spreadsheet). The validator does not read the grid yet. |
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
-| `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop and phone width) for a quick visual check. |
+| `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop width) for a quick visual check. |
+| `check-focus.py` | Tabs through each prototype timeline in headless Chromium and reports any focused card or link that isn't fully visible (outside the scroll area or under the sticky lane). |
 | `inspect-grid.py` | Summarizes a sprint grid CSV: items and builds per row, sprints with more than one build in flight, and cells missing a `<build> \| ` prefix. A quick look-around aid, not the importer. |
 | `check-links.py` | Checks relative links and `#anchors` in the project's Markdown files (skipping `private/`). |
 | `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
@@ -27,6 +28,7 @@ python3 tools/generate-fixtures.py --force         # regenerate the fixtures in 
 python3 tools/make-broken-fixture.py               # then refresh the broken copy
 python3 tools/export-prototype.py                  # rebuild prototype/*.html from prototype/canvas/
 python3 tools/screenshot-prototype.py               # then look at them (needs chromium)
+python3 tools/check-focus.py                       # and check keyboard focus stays visible
 
 python3 tools/inspect-grid.py                      # summarize the sprint grid
 python3 tools/list-dependencies.py                 # review dependency pairs

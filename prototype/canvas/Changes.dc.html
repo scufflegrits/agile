@@ -14,7 +14,6 @@ body{margin:0}
 :focus-visible{outline:3px solid #1F4FBF;outline-offset:2px}
 .conseq{font-weight:600;color:#1A1D23}
 .ctx{font-size:12px;color:#3F4652}
-@media (max-width:760px){.row{grid-template-columns:1fr}}
 a{color:#1F4FBF}a:hover{color:#163A8F}
 .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:14px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
 .kind{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
@@ -57,13 +56,13 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
   <a class="tab" href="#validation">Validation <span class="badge">2</span></a>
 </nav>
 
-<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The change list, the problems and the tab badge counts are invented examples.</div>
+<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples. This screen shows an <b>example import history</b>, so it won't match the sample CSV, which validates clean.</div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1600px; box-sizing: border-box">
 
   <aside style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 8px">
     <div style="font-size: 13px; font-weight: 600">Imports</div>
-    <p style="margin: 0 0 4px; font-size: 12px; color: #3F4652; line-height: 1.5">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet.</p>
+    <p style="margin: 0 0 4px; font-size: 12px; color: #3F4652; line-height: 1.5">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet. These three imports are examples.</p>
     <button class="feat" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><b>Dec 4, 2026</b> 10:30 · current</span><span style="font-size: 12px; color: #3F4652">77 items read · 1 cell excluded · 2 problems</span></button>
     <button class="feat" type="button"><span><b>Nov 6, 2026</b> 09:12</span><span style="font-size: 12px; color: #3F4652">77 items · 0 problems</span></button>
     <button class="feat" type="button"><span><b>Oct 9, 2026</b> 14:05</span><span style="font-size: 12px; color: #3F4652">74 items · 1 problem</span></button>
@@ -91,7 +90,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
       </div>
       <div class="row">
         <span class="kind" style="color: #1F4FBF">Moved</span>
-        <span><span class="conseq">Three sprints earlier; Build 5.2 research now runs alongside Build 5.1 work in S-27.4.</span><br><span class="id">W-075</span> Interview stakeholders about how they read roadmaps today.<br><span class="ctx">F-104 · Build 5.2 · <b style="color: #1A1D23">S-27.7 → S-27.4</b> · overlap is context, not a capacity problem</span></span>
+        <span><span class="conseq">Two sprints earlier; Build 5.2 research now runs alongside Build 5.1 work in S-27.4.</span><br><span class="id">W-075</span> Interview stakeholders about how they read roadmaps today.<br><span class="ctx">F-104 · Build 5.2 · <b style="color: #1A1D23">S-27.6 → S-27.4</b> · overlap is context, not a capacity problem</span></span>
       </div>
       <div class="row">
         <span class="kind" style="color: #1F4FBF">Edited</span>
@@ -110,7 +109,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
     <section id="validation" aria-label="Validation" style="background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 8px">
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px">
         <h2 style="margin: 0; font-size: 17px">Problems in this import</h2>
-        <span style="font-size: 13px; color: #3F4652">1 error · 1 warning · each is also flagged on the views it affects</span>
+        <span style="font-size: 13px; color: #3F4652">1 error · 1 to review · each is also marked on the builds and features it affects</span>
         <span style="flex: 1 1 0"></span>
         <button class="btn" type="button">Download report</button>
       </div>
@@ -119,8 +118,8 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
         <span><b>Row 5 (F-104), column S-27.9:</b> build prefix not recognised.<br><span class="id">"Buld 5.2 | Add feature filters, detail panels, and a read-only share mode."</span><br><span style="color: #3F4652">Expected a build from the build document, e.g. "Build 5.2 | …". This item is left out of the views until the cell is fixed.</span><br><span class="ctx">Affects: <a href="Build.dc.html">Build 5.2</a> and <a href="Main.dc.html">F-104</a>, both marked “1 cell excluded”, so they don't look more complete than they are.</span></span>
       </div>
       <div class="row">
-        <span class="kind" style="color: #3F4652">Warning</span>
-        <span><b>Build 8.1 · F-105</b> (build document, Build scope table): scoped in the build document but has no work in any sprint.<br><span style="color: #3F4652">Scope: Team-level workspace view templates. Add the work to the spreadsheet, or remove F-105 from Build 8.1.</span></span>
+        <span class="kind" style="color: #1A1D23">◇ Review</span>
+        <span><b>Build 8.1 · F-105</b> (build document, Build scope table): scoped in Build 8.1, but this import has no scheduled work for it.<br><span style="color: #3F4652">Scope: Team-level workspace view templates. Review the scope or the schedule: add the work, or confirm the slice is meant to stay empty for now.</span><br><span class="ctx">Affects: <a href="Build.dc.html">Build 8.1</a> and <a href="Main.dc.html">F-105</a>, both marked “◇ 1 to review”. Not an exclusion: no cell was skipped.</span></span>
       </div>
     </section>
 

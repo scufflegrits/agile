@@ -10,18 +10,21 @@
 body{margin:0}
 a{color:#1F4FBF}a:hover{color:#163A8F}
 :focus-visible{outline:3px solid #1F4FBF;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tl{display:grid;grid-template-columns:200px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr)) 112px repeat(6,minmax(128px,1fr)) 104px minmax(128px,1fr) 112px}
-.scroll{overflow-x:auto;scroll-padding-left:208px}
+.r{display:contents}
+.scroll{overflow-x:auto;scroll-padding:0 24px 0 216px}
+.c,.hd{scroll-margin:0 16px}
 .fin{border-right:3px dashed #1A1D23}
 .hd{padding:8px 10px;border-bottom:1px solid #DADDE3;font-size:12px;line-height:1.35;color:#3F4652;background:#FFFFFF}
-.c{min-height:112px;padding:8px;border-left:1px solid #E6E8EC;border-bottom:1px solid #E6E8EC;box-sizing:border-box}
+.c{min-height:104px;padding:8px;border-left:1px solid #E6E8EC;border-bottom:1px solid #E6E8EC;box-sizing:border-box}
 .today{background:#EEF3FC}
 .gap{background:repeating-linear-gradient(135deg,#F4F5F7 0 6px,#ECEEF1 6px 12px)}
 .gap-hd{font-weight:600;color:#1A1D23}
 .lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#3F4652;line-height:1.4}
-.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:13px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #9AA1AD;border-radius:6px;padding:7px 8px;cursor:pointer}
+.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:13px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #7A8290;border-radius:6px;padding:7px 8px;cursor:pointer}
 .sel{border:3px solid #1F4FBF;padding:5px 6px;background:#F5F8FF}
-.ghost{border:2px dashed #8A3B08;background:#FDF6F0;padding:6px 7px}
+.ghost{border:2px dashed #8A3B08;background:#FDF6F0;padding:6px 7px;border-radius:6px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.35}
 .tgt-lbl{font-size:12px;font-weight:700;color:#1A1D23;margin-bottom:6px}
 .id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3F4652}
 .st{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;vertical-align:-2px;margin-right:5px;flex:none}
@@ -29,40 +32,42 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .st-cur{background:linear-gradient(90deg,#1A1D23 50%,transparent 50%);border:2px solid #1A1D23}
 .st-plan{border:2px solid #1A1D23}
 .st-prop{border:2px dashed #3F4652}
-.btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #9AA1AD;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
+.btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #7A8290;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
 .tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#3F4652;text-decoration:none;border-bottom:3px solid transparent}
 .tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
 .badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
 .panel{background:#FFFFFF;border:1px solid #DADDE3;border-radius:8px}
-.sig{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
+.sig{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
 .sig-k{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#1A1D23}
 .rule{font-size:12px;color:#3F4652}
+details>summary{cursor:pointer}
 .ov{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0 12px;font-size:12px}
 .ov-track{position:relative;height:22px;border-left:1px solid #E6E8EC}
 .dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;box-sizing:border-box;border:2px solid #1A1D23;background:#FFFFFF}
 .dot-prop{border-style:dashed;border-color:#3F4652}
 .tick{position:absolute;top:1px;height:20px;border-left:2px solid #1A1D23}
-.span-gap{position:absolute;top:9px;height:0;border-top:2px dotted #8A3B08}
-.span-lbl{position:absolute;top:-2px;font-size:11.5px;font-weight:600;color:#8A3B08;transform:translateX(-50%);background:#FFFFFF;padding:0 4px;white-space:nowrap}
-.yr{position:absolute;top:0;font-size:11.5px;color:#3F4652;border-left:1px solid #DADDE3;padding-left:4px;height:100%}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.now{position:absolute;top:0;height:100%;border-left:2px solid #1F4FBF}
+.span-gap{position:absolute;top:10px;height:0;border-top:2px dotted #8A3B08}
+.span-lbl{position:absolute;top:-1px;font-size:12px;font-weight:600;color:#8A3B08;transform:translateX(-50%);background:#FFFFFF;padding:0 4px;white-space:nowrap}
+.yr{position:absolute;top:0;font-size:12px;color:#3F4652;border-left:1px solid #DADDE3;padding-left:4px;height:100%}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
-.compact{display:none}
-@media (max-width:760px){
-  .picker-list{display:none !important}
-  .yr-first{display:none}
-  .compact{display:flex}
-  .tl{grid-template-columns:132px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr)) 112px repeat(6,minmax(128px,1fr)) 104px minmax(128px,1fr) 112px}
-  .scroll{scroll-padding-left:140px}
-  .ov{grid-template-columns:72px minmax(0,1fr)}
-  .sig{grid-template-columns:1fr}
-}
+.flag{font-weight:600;color:#8A3B08}
+.review{font-weight:600;color:#1A1D23}
+.edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
 </style>
+<script>
+/* Chromium leaves a partly visible element partly hidden when it gets focus; scroll the whole thing into view (respecting scroll-padding, so it clears the sticky lane). */
+document.addEventListener('focusin', function (e) {
+  var region = e.target.closest && e.target.closest('.scroll');
+  if (region && e.target !== region && !e.target.closest('.lane')) e.target.scrollIntoView({block: 'nearest', inline: 'nearest'});
+});
+</script>
 </head>
 <body>
 <div style="min-height: 100%; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #1A1D23">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
   <strong style="font-size: 16px; font-weight: 700">Roadmap Explorer</strong>
   <span style="font-size: 13px; color: #3F4652; padding: 6px 10px; border: 1px solid #DADDE3; border-radius: 6px">Snapshot: <b style="color: #1A1D23">sprint-grid.csv</b> · imported Dec 4, 2026, 10:30 · read-only</span>
   <span style="flex: 1 1 0"></span>
@@ -77,188 +82,193 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
   <a class="tab" href="changes.html#validation">Validation <span class="badge">2</span></a>
 </nav>
 
-<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The change list, the problems and the tab badge counts are invented examples.</div>
+<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples.</div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1600px; box-sizing: border-box">
+<div style="display: flex; gap: 24px; padding: 20px 24px 24px; max-width: 1600px; box-sizing: border-box">
 
-  <aside class="picker-list" style="flex: 1 1 220px; max-width: 280px; display: flex; flex-direction: column; gap: 12px">
+  <aside style="flex: 0 0 250px; display: flex; flex-direction: column; gap: 10px">
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Find a feature
-      <input type="search" placeholder="Name, ID, team…" style="font: inherit; font-size: 14px; font-weight: 400; padding: 10px 12px; border: 1px solid #9AA1AD; border-radius: 6px; min-height: 44px; box-sizing: border-box">
+      <input type="search" placeholder="Name, ID, team…" style="font: inherit; font-size: 14px; font-weight: 400; padding: 10px 12px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px; box-sizing: border-box">
     </label>
     <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Planning</div>
     <button class="pick" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><span class="id">F-103</span> Delivery health dashboard</span><span style="font-size: 12px; color: #3F4652">Insights · Builds 5.1, 7.0, 8.0</span></button>
-    <button class="pick" type="button"><span><span class="id">F-104</span> Shared roadmap view</span><span style="font-size: 12px; color: #3F4652">Planning · Builds 5.2, 8.0 · <b style="color: #8A3B08">1 cell excluded</b></span></button>
+    <button class="pick" type="button"><span><span class="id">F-104</span> Shared roadmap view</span><span style="font-size: 12px; color: #3F4652">Planning · Builds 5.2, 8.0 · <span class="flag">⚠ 1 cell excluded</span></span></button>
     <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Platform</div>
     <button class="pick" type="button"><span><span class="id">F-101</span> Team access controls</span><span style="font-size: 12px; color: #3F4652">Identity · Builds 5.0, 5.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-102</span> Project setup wizard</span><span style="font-size: 12px; color: #3F4652">Onboarding · Builds 5.0, 6.1, 7.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-107</span> Extension policy controls</span><span style="font-size: 12px; color: #3F4652">Extensions · Builds 6.1, 7.1, 8.1</span></button>
     <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Workspace · Remote</div>
-    <button class="pick" type="button"><span><span class="id">F-105</span> Workspace views</span><span style="font-size: 12px; color: #3F4652">Workspace · Builds 6.0, 7.1, 8.1</span></button>
+    <button class="pick" type="button"><span><span class="id">F-105</span> Workspace views</span><span style="font-size: 12px; color: #3F4652">Workspace · Builds 6.0, 7.1, 8.1 · <span class="review">◇ 1 to review</span></span></button>
     <button class="pick" type="button"><span><span class="id">F-106</span> Diagnostic workflow</span><span style="font-size: 12px; color: #3F4652">Diagnostics · Builds 6.0, 7.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-108</span> Remote session resilience</span><span style="font-size: 12px; color: #3F4652">Remote · Builds 7.0, 8.0</span></button>
     <button class="pick" type="button"><span><span class="id">F-109</span> Reviewable workspace automation</span><span style="font-size: 12px; color: #3F4652">Automation · Build 8.1</span></button>
   </aside>
 
-  <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-
-    <label class="compact" style="flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Feature
-      <select style="font: inherit; font-weight: 400; padding: 9px 10px; border: 1px solid #9AA1AD; border-radius: 6px; min-height: 44px"><option>F-103 · Delivery health dashboard</option></select>
-    </label>
+  <main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
 
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px">
       <div>
         <div class="id" style="font-size: 13px">F-103 · Planning project · Insights team</div>
-        <h1 style="margin: 4px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em">Delivery health dashboard</h1>
+        <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em">Delivery health dashboard</h1>
       </div>
-      <p style="margin: 0; font-size: 14px; color: #3F4652">9 work items across 3 builds · 0 unscheduled</p>
+      <p style="margin: 0; font-size: 14px; color: #3F4652">9 work items across 3 builds · 0 unscheduled · S-26.13 to S-29.13</p>
     </div>
-
-    <section aria-labelledby="scale-title" class="panel" style="padding: 14px 18px 12px">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 10px">
-        <h2 id="scale-title" style="margin: 0; font-size: 15px">F-103 to scale</h2>
-        <span class="rule">Each dot is a work item at its true position in time; ticks are build targets. The detailed timeline below collapses the gaps.</span>
-      </div>
-      <div class="ov">
-        <span></span>
-        <div class="ov-track" style="height: 18px; border-left: 0" aria-hidden="true">
-          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
-        </div>
-        <a href="build.html" style="color: #1A1D23; text-decoration: none; padding: 5px 0">Build 5.1</a>
-        <div class="ov-track" aria-label="Build 5.1: 4 items from Dec 2026 to Jun 2027, last in the target sprint; target Jun 18, 2027"><span class="dot" style="left: 6.86%"></span><span class="dot" style="left: 14.71%"></span><span class="dot" style="left: 16.67%"></span><span class="dot" style="left: 18.63%"></span><span class="tick" style="left: 19.61%"></span><span class="tick" style="left: 5.88%; border-left-color: #1F4FBF; top: 0; height: 100%"></span><span class="span-gap" style="left: 19.61%; width: 33.33%"></span><span class="span-lbl" style="left: 36.27%">17 sprints, no F-103 work</span></div>
-        <a href="build.html" style="color: #1A1D23; text-decoration: none; padding: 5px 0">Build 7.0</a>
-        <div class="ov-track" aria-label="Build 7.0, proposed: 4 items from Oct 2028 to Mar 2029, last in the target sprint; target Mar 23, 2029"><span class="dot dot-prop" style="left: 53.92%"></span><span class="dot dot-prop" style="left: 57.84%"></span><span class="dot dot-prop" style="left: 61.76%"></span><span class="dot dot-prop" style="left: 63.73%"></span><span class="tick" style="left: 64.71%"></span><span class="tick" style="left: 5.88%; border-left-color: #1F4FBF; top: 0; height: 100%"></span><span class="span-gap" style="left: 64.71%; width: 17.65%"></span><span class="span-lbl" style="left: 73.53%">9 sprints</span></div>
-        <a href="build.html" style="color: #1A1D23; text-decoration: none; padding: 5px 0">Build 8.0</a>
-        <div class="ov-track" aria-label="Build 8.0, proposed: 1 item in Dec 2029; target Jun 14, 2030"><span class="dot dot-prop" style="left: 83.33%"></span><span class="tick" style="left: 96.08%"></span><span class="tick" style="left: 5.88%; border-left-color: #1F4FBF; top: 0; height: 100%"></span></div>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; color: #3F4652">
-        <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #1A1D23; vertical-align: -2px; margin-right: 5px"></span>Planned</span>
-        <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px dashed #3F4652; vertical-align: -2px; margin-right: 5px"></span>Proposed</span>
-        <span><span style="display: inline-block; height: 12px; border-left: 2px solid #1A1D23; vertical-align: -2px; margin-right: 5px"></span>Build target</span>
-        <span><span style="display: inline-block; height: 12px; border-left: 2px solid #1F4FBF; vertical-align: -2px; margin-right: 5px"></span>Today</span>
-        <span><span style="display: inline-block; width: 18px; border-top: 2px dotted #8A3B08; vertical-align: middle; margin-right: 5px"></span>Long gap (6+ sprints)</span>
-      </div>
-    </section>
-
-    <section aria-labelledby="sig-title" class="panel">
-      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 14px 18px 10px">
-        <h2 id="sig-title" style="margin: 0; font-size: 15px">Plan signals · 3</h2>
-        <span class="rule">Things worth a look, with the rule that raised each. Not risks by themselves: planners may have intended them.</span>
-      </div>
-      <div class="sig">
-        <span class="sig-k">Long gaps</span>
-        <span><b>17 sprints</b> with no F-103 work between Build 5.1 and Build 7.0 (S-27.7 to S-28.10), and <b>9 sprints</b> before Build 8.0 work (S-29.4 to S-29.12).<br><span class="rule">Rule: 6 or more sprints in a row with no work for the feature (a setting).</span></span>
-      </div>
-      <div class="sig">
-        <span class="sig-k">No slack before target</span>
-        <span>Build 5.1's last F-103 work, <span class="id">W-017</span>, is in its target sprint S-27.6. Build 7.0's, <span class="id">W-046</span>, is in its target sprint S-29.3.<br><span class="rule">Rule: a build's last planned work is in its target sprint.</span></span>
-      </div>
-      <div class="sig">
-        <span class="sig-k">Changed since Nov 6</span>
-        <span><span class="id">W-017</span> moved one sprint later, <b>into Build 5.1's target sprint</b>. <a href="changes.html">See changes</a><br><span class="rule">Rule: items that moved toward or past a target, or into the target sprint, since the compared import.</span></span>
-      </div>
-      <div class="sig" style="color: #3F4652">
-        <span class="sig-k" style="color: #3F4652">Checked, nothing found</span>
-        <span>No work after a target · no unscheduled work · no F-103 cells excluded from this import.</span>
-      </div>
-    </section>
 
     <div class="tiles">
       <a href="build.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 5.1 <span style="font-weight: 400; color: #3F4652">Planning insights</span></div>
-        <div>Target Jun 18, 2027 · Planned</div>
-        <div style="color: #3F4652">4 items · 4 of 4 scheduled by target<br>Last work: S-27.6, the target sprint</div>
+        <div style="margin: 2px 0 4px">Milestone progress, blocker summaries, and risk signals.</div>
+        <div style="color: #3F4652">Target Jun 18, 2027 · Planned<br>4 items, all scheduled by target<br>F-103's last work here: S-27.6, the target sprint</div>
       </a>
       <a href="build.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 7.0 <span style="font-weight: 400; color: #3F4652">Remote development</span></div>
-        <div>Target Mar 23, 2029 · Proposed</div>
-        <div style="color: #3F4652">4 items · 4 of 4 scheduled by target<br>Last work: S-29.3, the target sprint</div>
+        <div style="margin: 2px 0 4px">Trend history and explainable risk factors.</div>
+        <div style="color: #3F4652">Target Mar 23, 2029 · Proposed<br>4 items, all scheduled by target<br>F-103's last work here: S-29.3, the target sprint</div>
       </a>
       <a href="build.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 8.0 <span style="font-weight: 400; color: #3F4652">Long-range planning</span></div>
-        <div>Target Jun 14, 2030 · Proposed</div>
-        <div style="color: #3F4652">1 item · 1 of 1 scheduled by target<br>Last work: S-29.13, 6 sprints before target</div>
+        <div style="margin: 2px 0 4px">Retire stale health indicators.</div>
+        <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>1 item, scheduled by target<br>F-103's last work here: S-29.13, 6 whole sprints before the target</div>
       </a>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 12px; color: #3F4652">
-      <span><span class="st st-past"></span>Past (sprint ended)</span>
+    <section aria-labelledby="sig-title" class="panel">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 18px 8px">
+        <h2 id="sig-title" style="margin: 0; font-size: 15px">Plan signals · 2</h2>
+        <span class="rule">Worth a look, most important first, each with the rule that raised it. Not risks by themselves.</span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Moved into the target sprint</span>
+        <span><span class="id">W-017</span> moved from S-27.5 to S-27.6 since the Nov 6 import, into Build 5.1's target sprint. <a href="changes.html">See all changes</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Long gaps</span>
+        <span><b>17 sprints</b> with no F-103 work between Build 5.1 and Build 7.0 work (S-27.7 to S-28.10), and <b>9 sprints</b> between Build 7.0 and Build 8.0 work (S-29.4 to S-29.12).<br><span class="rule">Rule: 6 or more sprints in a row with no work for the feature, between two of its scheduled items (a setting). Sprints after its last item aren't counted.</span></span>
+      </div>
+      <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
+        <summary>5 checks found nothing</summary>
+        <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
+          <li>No F-103 cells were excluded from this import.</li>
+          <li>No F-103 work scheduled after its build's target.</li>
+          <li>F-103 has scheduled work in every build it is scoped in (5.1, 7.0, 8.0).</li>
+          <li>No unscheduled F-103 work.</li>
+          <li>All target and sprint dates are known.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section aria-labelledby="scale-title" class="panel" style="padding: 12px 18px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 8px">
+        <h2 id="scale-title" style="margin: 0; font-size: 15px">F-103 to scale</h2>
+        <span class="rule">Each dot is a work item at its true position in time; black ticks are build targets, the blue line is today. The timeline below collapses the gaps.</span>
+      </div>
+      <div class="ov" aria-hidden="true">
+        <span></span>
+        <div class="ov-track" style="height: 18px; border-left: 0">
+          <span class="yr" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
+        </div>
+        <span style="padding: 5px 0">Build 5.1</span>
+        <div class="ov-track"><span class="dot" style="left: 6.86%"></span><span class="dot" style="left: 14.71%"></span><span class="dot" style="left: 16.67%"></span><span class="dot" style="left: 18.63%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 19.61%; width: 33.33%"></span><span class="span-lbl" style="left: 36.27%">17 sprints, no F-103 work</span></div>
+        <span style="padding: 5px 0">Build 7.0</span>
+        <div class="ov-track"><span class="dot dot-prop" style="left: 53.92%"></span><span class="dot dot-prop" style="left: 57.84%"></span><span class="dot dot-prop" style="left: 61.76%"></span><span class="dot dot-prop" style="left: 63.73%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 64.71%; width: 17.65%"></span><span class="span-lbl" style="left: 73.53%">9 sprints</span></div>
+        <span style="padding: 5px 0">Build 8.0</span>
+        <div class="ov-track"><span class="dot dot-prop" style="left: 83.33%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
+      </div>
+      <ul class="sr" aria-label="F-103 work in time order">
+        <li>Build 5.1, Planned, target Jun 18, 2027 (end of S-27.6): items in S-26.13, S-27.4, S-27.5 and S-27.6.</li>
+        <li>Long gap: 17 sprints with no F-103 work, S-27.7 to S-28.10.</li>
+        <li>Build 7.0, Proposed, target Mar 23, 2029 (end of S-29.3): items in S-28.11, S-28.13, S-29.2 and S-29.3.</li>
+        <li>Long gap: 9 sprints with no F-103 work, S-29.4 to S-29.12.</li>
+        <li>Build 8.0, Proposed, target Jun 14, 2030 (end of S-30.5): one item in S-29.13.</li>
+      </ul>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: #3F4652">
+      <span><span class="st st-past"></span>Past</span>
       <span><span class="st st-cur"></span>Current sprint</span>
       <span><span class="st st-plan"></span>Planned</span>
       <span><span class="st st-prop"></span>Proposed</span>
       <span><span style="display: inline-block; height: 12px; border-left: 3px dashed #1A1D23; vertical-align: -2px; margin-right: 5px"></span>Build target (end of sprint)</span>
       <span><span style="display: inline-block; width: 12px; height: 12px; background: #EEF3FC; border: 1px solid #B9CBF2; vertical-align: -2px; margin-right: 5px"></span>Today</span>
-      <span><span style="display: inline-block; width: 12px; height: 12px; background: #ECEEF1; vertical-align: -2px; margin-right: 5px"></span>Sprints with no F-103 work, collapsed</span>
-      <span style="flex-basis: 100%; height: 0"></span>
-      <span>Status comes from sprint dates and the build's status, not from progress.</span>
+      <span><span style="display: inline-block; width: 12px; height: 12px; background: #ECEEF1; border: 1px solid #DADDE3; vertical-align: -2px; margin-right: 5px"></span>No F-103 work, collapsed</span>
+      <span>Status is from the schedule, not progress.</span>
     </div>
 
     <div>
-      <div class="scroll panel" role="region" aria-label="Sprint timeline for F-103, lanes by build. Scroll sideways for later sprints." tabindex="0">
-        <div class="tl">
-          <div class="hd lane" style="font-weight: 600; color: #1A1D23">Build lane</div>
-          <div class="hd today"><b style="color: #1F4FBF">Today · Dec 4</b><br>S-26.12<br>Nov 9 – Dec 4</div>
-          <div class="hd"><b style="color: #1A1D23">S-26.13</b><br>Dec 7 – Jan 1</div>
-          <div class="hd gap"><span class="gap-hd">No F-103 work</span><br>3 sprints<br>27.1–27.3 <a href="#" aria-label="Expand sprints 27.1 to 27.3">Expand</a></div>
-          <div class="hd"><b style="color: #1A1D23">S-27.4</b><br>Mar 29 – Apr 23</div>
-          <div class="hd"><b style="color: #1A1D23">S-27.5</b><br>Apr 26 – May 21</div>
-          <div class="hd"><b style="color: #1A1D23">S-27.6</b><br>May 24 – Jun 18</div>
-          <div class="hd" style="background: #FDF6F0"><b style="color: #1A1D23">S-27.7</b><br>Jun 21 – Jul 16<br><span style="color: #8A3B08; font-weight: 600">Shown for the preview</span></div>
-          <div class="hd gap"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">16 more sprints</b> (17 with S-27.7)<br>27.8–28.10 <a href="#" aria-label="Expand sprints 27.8 to 28.10">Expand</a></div>
-          <div class="hd"><b style="color: #1A1D23">S-28.11</b><br>Oct 9 – Nov 3</div>
-          <div class="hd"><b style="color: #1A1D23">S-28.12</b><br>Nov 6 – Dec 1</div>
-          <div class="hd"><b style="color: #1A1D23">S-28.13</b><br>Dec 4 – Dec 29</div>
-          <div class="hd"><b style="color: #1A1D23">S-29.1</b><br>Jan 1 – Jan 26</div>
-          <div class="hd"><b style="color: #1A1D23">S-29.2</b><br>Jan 29 – Feb 23</div>
-          <div class="hd"><b style="color: #1A1D23">S-29.3</b><br>Feb 26 – Mar 23</div>
-          <div class="hd gap"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">9 sprints</b><br>29.4–29.12 <a href="#" aria-label="Expand sprints 29.4 to 29.12">Expand</a></div>
-          <div class="hd"><b style="color: #1A1D23">S-29.13</b><br>Dec 3 – Dec 28</div>
-          <div class="hd gap"><span class="gap-hd">No F-103 work</span><br>6 sprints<br>29.14–30.5 <a href="#" aria-label="Expand sprints 29.14 to 30.5">Expand</a></div>
+      <div class="scroll panel" role="region" aria-label="Sprint timeline for F-103. Scroll sideways for later sprints." tabindex="0">
+        <div class="tl" role="table" aria-label="F-103 work by build and sprint">
+          <div class="r" role="row">
+            <div class="hd lane" role="columnheader" style="font-weight: 600; color: #1A1D23">Build lane</div>
+            <div class="hd today" role="columnheader"><b style="color: #1F4FBF">Today · Dec 4</b><br>S-26.12<br>Nov 9 – Dec 4</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-26.13</b><br>Dec 7 – Jan 1</div>
+            <div class="hd gap" role="columnheader"><span class="gap-hd">No F-103 work</span><br>3 sprints<br>27.1–27.3 <a href="#" aria-label="Expand sprints 27.1 to 27.3">Expand</a></div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.4</b><br>Mar 29 – Apr 23</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.5</b><br>Apr 26 – May 21</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.6</b><br>May 24 – Jun 18</div>
+            <div class="hd" role="columnheader" style="background: #FDF6F0"><b style="color: #1A1D23">S-27.7</b><br>Jun 21 – Jul 16<br><span style="color: #8A3B08; font-weight: 600">Shown for the preview</span></div>
+            <div class="hd gap" role="columnheader"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">16 more sprints</b> (17 with S-27.7)<br>27.8–28.10 <a href="#" aria-label="Expand sprints 27.8 to 28.10">Expand</a></div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.11</b><br>Oct 9 – Nov 3</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.12</b><br>Nov 6 – Dec 1</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.13</b><br>Dec 4 – Dec 29</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.1</b><br>Jan 1 – Jan 26</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.2</b><br>Jan 29 – Feb 23</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.3</b><br>Feb 26 – Mar 23</div>
+            <div class="hd gap" role="columnheader"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">9 sprints</b><br>29.4–29.12 <a href="#" aria-label="Expand sprints 29.4 to 29.12">Expand</a></div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.13</b><br>Dec 3 – Dec 28</div>
+            <div class="hd gap" role="columnheader"><span class="gap-hd">After F-103's last item</span><br>6 sprints to the Build 8.0 target<br>29.14–30.5 <a href="#" aria-label="Expand sprints 29.14 to 30.5">Expand</a></div>
+          </div>
 
-          <div class="lane"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 5.1</a><br>Planning insights<br>Target Jun 18, 2027</div>
-          <div class="c today"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-074, F-103, Build 5.1, S-26.13, Planned: Inventory existing delivery health reports."><span class="id"><span class="st st-plan"></span>W-074 · Planned</span>Inventory existing delivery health reports.</button></div>
-          <div class="c gap"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-014, F-103, Build 5.1, S-27.4, Planned: Define dashboard measures and draft the summary layout."><span class="id"><span class="st st-plan"></span>W-014 · Planned</span>Define dashboard measures and draft the summary layout.</button></div>
-          <div class="c"><button class="card sel" type="button" aria-pressed="true" aria-label="W-015, F-103, Build 5.1, S-27.5, Planned, selected; previewing a move to S-27.7: Build milestone progress and blocker summaries."><span class="id"><span class="st st-plan"></span>W-015 · Planned</span>Build milestone progress and blocker summaries.<span style="font-size: 12px; color: #8A3B08; font-weight: 600">Preview: moving to S-27.7 →</span></button></div>
-          <div class="c fin"><div class="tgt-lbl">Build 5.1 target · Jun 18 ▸</div><button class="card" type="button" aria-label="W-017, F-103, Build 5.1, S-27.6, the target sprint, Planned: Add risk signals and complete dashboard review fixes. Moved one sprint later since Nov 6."><span class="id"><span class="st st-plan"></span>W-017 · Planned</span>Add risk signals and complete dashboard review fixes.<span style="font-size: 12px; color: #3F4652">Moved from S-27.5</span></button></div>
-          <div class="c" style="background: #FDF6F0"><div class="card ghost" role="note" aria-label="Preview only: W-015 in S-27.7, scheduled after Build 5.1's target"><span class="id">W-015 · preview</span>Build milestone progress and blocker summaries.<span style="font-size: 12px; color: #8A3B08; font-weight: 700">⚠ Scheduled after target</span></div></div>
-          <div class="c gap"></div>
-          <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"></div>
-          <div class="c gap"></div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 5.1</a><br>Planning insights<br>Target Jun 18, 2027</div>
+            <div class="c today" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-074, F-103, Build 5.1, S-26.13, Planned: Inventory existing delivery health reports."><span class="id"><span class="st st-plan"></span>W-074 · Planned</span>Inventory existing delivery health reports.</button></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-014, F-103, Build 5.1, S-27.4, Planned: Define dashboard measures and draft the summary layout."><span class="id"><span class="st st-plan"></span>W-014 · Planned</span>Define dashboard measures and draft the summary layout.</button></div>
+            <div class="c" role="cell"><button class="card sel" type="button" aria-pressed="true" aria-label="W-015, F-103, Build 5.1, S-27.5, Planned, selected; previewing a move to S-27.7: Build milestone progress and blocker summaries."><span class="id"><span class="st st-plan"></span>W-015 · Planned</span>Build milestone progress and blocker summaries.<span style="font-size: 12px; color: #8A3B08; font-weight: 600">Preview: moving to S-27.7 →</span></button></div>
+            <div class="c fin" role="cell"><div class="tgt-lbl">Build 5.1 target · Jun 18 ▸</div><button class="card" type="button" aria-label="W-017, F-103, Build 5.1, S-27.6, the target sprint, Planned: Add risk signals and complete dashboard review fixes. Moved from S-27.5 since Nov 6."><span class="id"><span class="st st-plan"></span>W-017 · Planned</span>Add risk signals and complete dashboard review fixes.<span style="font-size: 12px; color: #8A3B08; font-weight: 600">Moved from S-27.5</span></button></div>
+            <div class="c" role="cell" style="background: #FDF6F0"><div class="ghost" tabindex="0" role="note" aria-label="Preview only, not saved: W-015 in S-27.7, scheduled after Build 5.1's target of Jun 18, 2027"><span class="id">W-015 · preview</span>Build milestone progress and blocker summaries.<span style="font-size: 12px; color: #8A3B08; font-weight: 700">⚠ Scheduled after target</span></div></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+          </div>
 
-          <div class="lane"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 7.0</a><br>Remote development<br>Target Mar 23, 2029</div>
-          <div class="c today"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-040, F-103, Build 7.0, S-28.11, Proposed: Add trend history and configurable risk thresholds."><span class="id"><span class="st st-prop"></span>W-040 · Proposed</span>Add trend history and configurable risk thresholds.</button></div>
-          <div class="c"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-042, F-103, Build 7.0, S-28.13, Proposed: Add explainable risk factors and links to contributing work."><span class="id"><span class="st st-prop"></span>W-042 · Proposed</span>Add explainable risk factors and links to contributing work.</button></div>
-          <div class="c"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-044, F-103, Build 7.0, S-29.2, Proposed: Validate risk explanations with pilot teams."><span class="id"><span class="st st-prop"></span>W-044 · Proposed</span>Validate risk explanations with pilot teams.</button></div>
-          <div class="c fin"><div class="tgt-lbl">Build 7.0 target · Mar 23 ▸</div><button class="card" type="button" aria-label="W-046, F-103, Build 7.0, S-29.3, the target sprint, Proposed: Complete delivery health release readiness fixes."><span class="id"><span class="st st-prop"></span>W-046 · Proposed</span>Complete delivery health release readiness fixes.</button></div>
-          <div class="c gap"></div>
-          <div class="c"></div>
-          <div class="c gap"></div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 7.0</a><br>Remote development<br>Target Mar 23, 2029</div>
+            <div class="c today" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-040, F-103, Build 7.0, S-28.11, Proposed: Add trend history and configurable risk thresholds."><span class="id"><span class="st st-prop"></span>W-040 · Proposed</span>Add trend history and configurable risk thresholds.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-042, F-103, Build 7.0, S-28.13, Proposed: Add explainable risk factors and links to contributing work."><span class="id"><span class="st st-prop"></span>W-042 · Proposed</span>Add explainable risk factors and links to contributing work.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-044, F-103, Build 7.0, S-29.2, Proposed: Validate risk explanations with pilot teams."><span class="id"><span class="st st-prop"></span>W-044 · Proposed</span>Validate risk explanations with pilot teams.</button></div>
+            <div class="c fin" role="cell"><div class="tgt-lbl">Build 7.0 target · Mar 23 ▸</div><button class="card" type="button" aria-label="W-046, F-103, Build 7.0, S-29.3, the target sprint, Proposed: Complete delivery health release readiness fixes."><span class="id"><span class="st st-prop"></span>W-046 · Proposed</span>Complete delivery health release readiness fixes.</button></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+          </div>
 
-          <div class="lane"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 8.0</a><br>Long-range planning<br>Target Jun 14, 2030</div>
-          <div class="c today"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
-          <div class="c gap"></div>
-          <div class="c"><button class="card" type="button" aria-label="W-059, F-103, Build 8.0, S-29.13, Proposed: Review delivery health measures and retire stale indicators."><span class="id"><span class="st st-prop"></span>W-059 · Proposed</span>Review delivery health measures and retire stale indicators.</button></div>
-          <div class="c gap fin"><div class="tgt-lbl" style="background: #FFFFFF; padding: 2px 4px; border-radius: 4px">Build 8.0 target · Jun 14, 2030 (end of S-30.5) ▸</div></div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 8.0</a><br>Long-range planning<br>Target Jun 14, 2030</div>
+            <div class="c today" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div>
+            <div class="c gap" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-059, F-103, Build 8.0, S-29.13, Proposed: Review delivery health measures and retire stale indicators."><span class="id"><span class="st st-prop"></span>W-059 · Proposed</span>Review delivery health measures and retire stale indicators.</button></div>
+            <div class="c gap fin" role="cell"><div class="tgt-lbl" style="background: #FFFFFF; padding: 2px 4px; border-radius: 4px">Build 8.0 target · Jun 14, 2030 (end of S-30.5) ▸</div></div>
+          </div>
         </div>
       </div>
-      <div style="font-size: 12px; color: #3F4652; margin-top: 6px">Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys) for later sprints. <a href="#">Show as a list</a> (not drafted yet).</div>
+      <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). <a href="#">Show as a list</a> (not drafted yet).</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
     </div>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 16px">
-      <section aria-label="Selected work item" class="panel" style="flex: 1 1 340px; padding: 16px 18px; font-size: 13px; line-height: 1.55">
+    <div style="display: flex; gap: 16px">
+      <section aria-label="Selected work item" class="panel" style="flex: 1 1 0; padding: 16px 18px; font-size: 13px; line-height: 1.55">
         <div class="id"><span class="st st-plan"></span>W-015 · Planned</div>
         <h2 style="margin: 4px 0 10px; font-size: 17px">Build milestone progress and blocker summaries.</h2>
         <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px">
@@ -270,10 +280,10 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
         </div>
       </section>
 
-      <section aria-label="Preview a move" class="panel" style="flex: 1 1 340px; padding: 16px 18px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">
+      <section aria-label="Preview a move" class="panel" style="flex: 1 1 0; padding: 16px 18px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 15px">Preview a move</h2>
         <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">Move <span class="id">W-015</span> to
-          <select style="font: inherit; padding: 9px 10px; border: 1px solid #9AA1AD; border-radius: 6px; min-height: 44px"><option>S-27.7 · Jun 21 – Jul 16, 2027</option></select>
+          <select style="font: inherit; padding: 9px 10px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px"><option>S-27.7 · Jun 21 – Jul 16, 2027</option></select>
         </label>
         <div role="status" style="border: 1px solid #E3B48F; background: #FDF6F0; border-radius: 6px; padding: 10px 12px; color: #1A1D23">
           <b style="color: #8A3B08">2 warnings</b> · shown on the timeline above
@@ -289,7 +299,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
       </section>
     </div>
 
-    <section aria-label="Unscheduled work" style="background: #FFFFFF; border: 1px dashed #9AA1AD; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3F4652">
+    <section aria-label="Unscheduled work" style="background: #FFFFFF; border: 1px dashed #7A8290; border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #3F4652">
       <b style="color: #1A1D23">Unscheduled</b> · No unscheduled work for F-103. Work in the spreadsheet's Unscheduled column appears here.
     </section>
   </main>

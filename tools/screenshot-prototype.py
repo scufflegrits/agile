@@ -2,7 +2,7 @@
 """Screenshot the standalone prototype pages with headless Chromium.
 
 Captures prototype/build.html, feature.html and changes.html at desktop width
-(1360px) and the build view at phone width (375px), for a quick visual check
+(1360px), for a quick visual check
 after running export-prototype.py. Needs `chromium` (or set CHROMIUM to the
 browser's path). Screenshots go to OUT_DIR (default: a new temp directory),
 which is printed at the end.
@@ -21,7 +21,6 @@ SHOTS = [  # (page, width, height, output name)
     ("build.html", 1360, 2000, "build.png"),
     ("feature.html", 1360, 2000, "feature.png"),
     ("changes.html", 1360, 1200, "changes.png"),
-    ("build.html", 375, 1600, "build-375.png"),
 ]
 
 
