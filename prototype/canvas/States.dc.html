@@ -135,7 +135,7 @@ document.addEventListener('focusin', function (e) {
       <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em">Marks and missing data</h1>
       <p class="ex-note" style="margin-top: 6px">How the build and feature views look when an import is incomplete or needs a review. Each example shows the top of the affected view, then an excerpt of its timeline. Examples 1 to 3 use the invented problems listed on the <a href="Changes.dc.html#validation">Validation</a> screen; example 4 is invented for this page only.</p>
       <ol style="margin: 10px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.8">
-        <li><a href="#excluded">Build 5.2: a cell excluded from the import</a> <span class="flag">⚠</span></li>
+        <li><a href="#excluded">Build 5.2: a cell excluded from the import, a possible match</a> <span class="flag">⚠</span></li>
         <li><a href="#excluded-feature">F-104: the same excluded cell, on the feature view</a> <span class="flag">⚠</span></li>
         <li><a href="#review">Build 8.1: a scoped feature with no work, to review</a> ◇</li>
         <li><a href="#unknown">Build 6.1: target date and status missing, so “Unknown” and “not checked”</a></li>
@@ -143,7 +143,7 @@ document.addEventListener('focusin', function (e) {
     </div>
 
     <section id="excluded" class="ex" aria-labelledby="ex1">
-      <div class="ex-hd"><h2 id="ex1">1 · Build 5.2: a cell excluded from the import</h2><span class="flag">⚠ 1 cell excluded</span></div>
+      <div class="ex-hd"><h2 id="ex1">1 · Build 5.2: a cell excluded from the import</h2><span class="flag">⚠ 1 possible excluded cell</span></div>
       <p class="ex-note">The notice sits directly under the schedule facts, because those facts may be incomplete. The cell's row and sprint are certain; its build isn't, because the build name is what couldn't be read. So the view says it <b>possibly</b> belongs here, from the close match “Buld 5.2”, and never assigns it. The timeline keeps a dashed placeholder where the cell sits; it is not an item and isn't counted. When no build name is close, the cell appears only on its feature's view and in Validation, as “1 cell couldn't be matched to a build”.</p>
       <div>
         <div class="id" style="font-size: 13px">Build 5.2 · Planned · target sprint S-27.10</div>
@@ -169,7 +169,7 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Excluded cells</span>
-        <span>1 F-104 cell in S-27.9, possibly for Build 5.2; details in the notice above.<br><span class="rule">Rule: cells in this import that couldn't be read are missing from the view until fixed.</span></span>
+        <span>1 F-104 cell in S-27.9; a possible match, see the notice above.<br><span class="rule">Rule: cells in this import that couldn't be read are missing from the view until fixed.</span></span>
       </div>
       <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
         <summary>4 checks: no findings, on the 4 items that could be read</summary>
