@@ -116,7 +116,7 @@ This is from the design prototype; **it isn't in the working tool and isn't part
 
 | Capability | Works on the real data once we have |
 |---|---|
-| Any import at all | The spreadsheet as CSV **with a Feature ID column** (decision 2): the importer leaves out rows without one. For the dry run, IDs can be added to the redacted copy. Plus the **sprint calendar** (decision 3): cells in a sprint with no dates are left out. |
+| Any import at all | The spreadsheet as CSV **with a Feature ID column** (decision 2): the importer leaves out rows without one. For the dry run, IDs can be added to the redacted copy. Plus the **build list and sprint calendar** (decision 3): cells naming an unlisted build, or in a sprint with no dates, are left out. |
 | Build and feature views, list, item details | Nothing more |
 | Scheduled by target, sprints before target, work after target | Build **target dates and final sprints** (decision 3) |
 | What changed since the last import | **Two or more imports**; item matching depends on wording |
@@ -136,7 +136,9 @@ This is from the design prototype; **it isn't in the working tool and isn't part
 - picks one build and checks the tool's view of it against the spreadsheet, item by item;
 - reviews every cell the import left out, and why.
 
-This tells us whether the importer reads the real sheet and what, if anything, the spreadsheet must change. We expect the Feature ID column to be the only change; the dry run confirms it. **The kickoff date is set once this check passes.**
+This tells us whether the importer reads the real sheet and what, if anything, the spreadsheet must change. We expect the Feature ID column to be the only change; the dry run confirms it.
+
+**The dry run passes when** the planner confirms that the selected build matches the spreadsheet, accounts for every excluded cell in the sample, and flags any unresolved discrepancy. **The kickoff date is set after that.**
 
 **Step 2: the pilot.**
 - **Who:** one or two planners, plus the managers who review builds.
@@ -152,7 +154,7 @@ This tells us whether the importer reads the real sheet and what, if anything, t
 
 | Task | Who | What we record |
 |---|---|---|
-| Reconcile one build: is all its work scheduled by the target, and is anything missing compared with the spreadsheet? | A manager | Time taken; any mismatch with the spreadsheet |
+| Reconcile one build: is all its work scheduled by the target, and is anything missing compared with the spreadsheet? | A manager | Time taken; any mismatch with the spreadsheet. **Once, the same question answered today's way** (spreadsheet and Jira): the time taken, and what the manager could verify in each workflow. |
 | Follow one feature across its builds and describe its path | A planner | Time taken; any mismatch |
 | After the second import, explain one change and what it means for its build | Either | Whether the explanation was right |
 
@@ -166,7 +168,7 @@ Across the pilot we also note whether an answer from the tool was **used in a re
 |---|---|---|
 | 1 | **Approval of the pilot**, starting with the dry run, and **a redacted copy of the real spreadsheet** (even 20 rows), exported as CSV | The dry run is the first step. The copy confirms the layout, the cell wording and how sprints are labelled. Until then, everything has been tested on invented data only. |
 | 2 | **Feature IDs:** agreement from the sheet's owner to add a Feature ID column, starting with near-term rows | Every row needs one to be imported, and it keeps each feature identifiable across imports. For the dry run we can add IDs to the redacted copy. If features already exist in Jira, we'd use their Jira keys. |
-| 3 | **The sprint calendar** (each sprint's dates) and **where build target dates and statuses are kept**, with who maintains them | Cells in sprints with no dates can't be placed on the timeline. Without build targets, the checks against them show "not checked". |
+| 3 | **The build list and sprint calendar:** each build's ID and name, with its target date, final sprint and status where available; each sprint's dates; and who maintains them | The importer recognizes the build named in each spreadsheet cell from the build list; cells naming an unlisted build are left out. Cells in sprints with no dates can't be placed on the timeline. Without build targets, the checks against them show "not checked". |
 | 4 | **Pilot participants**, including the planner for the dry run | One or two planners, plus the reviewing managers. The start date follows the dry run. |
 | 5 | **30 minutes on what you need from a roadmap** (questions in the appendix) | Your specific complaints about today's views shape the pilot's tasks. |
 
