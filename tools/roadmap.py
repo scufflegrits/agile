@@ -89,6 +89,16 @@ def load(snapshot_path, build_path, previous_path=None):
         builds.append({"id": r["Build"], "name": r["Name"], "status": r["Status"] or None,
                        "target_date": target, "target_sprint": final, "goal": r["Goal"]})
 
+    # An excluded cell is linked to a build two ways, kept apart: "possible" (a
+    # misspelt name close to a build; never assigned) and "named" (the build is
+    # readable, but the cell was excluded for another reason, such as a row with
+    # no Feature ID or a sprint with no dates).
+    known = {b["id"] for b in builds}
+    for e in excluded:
+        prefix = e["cell"].split("|", 1)[0].strip() if "|" in e["cell"] else ""
+        e["named_build"] = prefix if prefix in known else ""
+        e["sprint"] = e["column"] if e["column"] in rank else None
+
     issues, _, _ = validate.validate(build_path, snapshot_path, today=as_of)
 
     changes = None
@@ -154,6 +164,7 @@ def build_view(b, items, scope, excluded, rank, as_of, changes=None):
     scoped = [s["feature"] for s in scope if s["build"] == b["id"]]
     with_work = {i["feature"] for i in scheduled}
     possible = [e for e in excluded if e["possible_build"] == b["id"]]
+    named = [e for e in excluded if e["named_build"] == b["id"]]
     missing = [k for k, v in (("target date", b["target_date"]), ("target sprint", target), ("status", b["status"]))
                if not v]
     facts = {
@@ -179,7 +190,7 @@ def build_view(b, items, scope, excluded, rank, as_of, changes=None):
         else:
             checks.append({"check": key, "state": "ok"})
 
-    check("excluded", possible, signal={"cells": possible})
+    check("excluded", possible + named, signal={"cells": possible, "named": named})
     check("missing-data", missing, signal={"missing": missing})
     after = [i["id"] for i in scheduled if target and rank[i["sprint"]] > rank[target]]
     check("after-target", after, needs="the target sprint" if not target else None, signal={"items": after})
@@ -195,7 +206,7 @@ def build_view(b, items, scope, excluded, rank, as_of, changes=None):
     check("long-gap", gaps, signal={"gaps": gaps})
     signals.sort(key=lambda s: s["kind"] == "other-changes")  # other changes rank last
     return dict(b, facts=facts, signals=signals, checks=checks, scoped=scoped,
-                marks={"possible_excluded": len(possible), "to_review": len(no_work)})
+                marks={"possible_excluded": len(possible), "named_excluded": len(named), "to_review": len(no_work)})
 
 
 def feature_view(f, items, scope, excluded, builds, rank, changes=None):
@@ -203,8 +214,18 @@ def feature_view(f, items, scope, excluded, builds, rank, changes=None):
     mine = [i for i in items if i["feature"] == f["id"]]
     scheduled = [i for i in mine if i["sprint"] in rank]
     target = {b["id"]: b["target_sprint"] for b in builds}
+    info = {b["id"]: b for b in builds}
+
+    def position(bid):
+        # Time order: by target sprint, or by the feature's first work there when
+        # the target is unknown; builds with neither go last.
+        if target.get(bid) in rank:
+            return (0, rank[target[bid]], bid)
+        first = [rank[i["sprint"]] for i in scheduled if i["build"] == bid]
+        return (0, max(first), bid) if first else (1, 0, bid)
+
     in_builds = sorted({s["build"] for s in scope if s["feature"] == f["id"]} | {i["build"] for i in mine},
-                       key=lambda b: (target.get(b) is None, rank.get(target.get(b), 0), b))
+                       key=position)
     per_build = []
     for bid in in_builds:
         bi = [i for i in mine if i["build"] == bid]
@@ -227,8 +248,24 @@ def feature_view(f, items, scope, excluded, builds, rank, changes=None):
             signals.append(dict(signal or {}, kind=key))
 
     check("excluded", cells, {"cells": cells})
+    missing = []
+    for bid in in_builds:
+        b = info.get(bid, {})
+        gaps_in = [k for k, v in (("target date", b.get("target_date")), ("target sprint", target.get(bid)),
+                                  ("status", b.get("status"))) if not v]
+        if gaps_in:
+            missing.append({"build": bid, "missing": gaps_in})
+    check("missing-data", missing, {"builds": missing})
+    # Late work is checked build by build: known late work is still reported,
+    # and builds with no target sprint are named as not checked.
     after = [i["id"] for i in scheduled if target.get(i["build"]) and rank[i["sprint"]] > rank[target[i["build"]]]]
-    check("after-target", after, {"items": after})
+    unknown = [bid for bid in in_builds if not target.get(bid)]
+    if unknown:
+        check("after-target", [], needs="the target sprint for " + ", ".join(unknown))
+        if after:
+            signals.append({"kind": "after-target", "items": after})
+    else:
+        check("after-target", after, {"items": after})
     mine_changes = [c for c in changes or [] if c["feature"] == f["id"]]
     change_checks(check, mine_changes, changes)
     no_work = [p["build"] for p in per_build if p["items"] == p["unscheduled"]]

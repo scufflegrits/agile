@@ -14,6 +14,7 @@ const day = iso => { const [y, m, d] = iso.split("-").map(Number); return {y, m,
 const fmtDate = iso => { if (!iso) return "unknown"; const t = day(iso); return `${MONTHS[t.m - 1]} ${t.d}, ${t.y}`; };
 const fmtShort = iso => { const t = day(iso); return `${MONTHS[t.m - 1]} ${t.d}`; };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + "s")}`;
+const orList = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " or " + xs[xs.length - 1];
 const hash = (...parts) => "#" + parts.map(encodeURIComponent).join("/");
 
 // ---- Lookups -------------------------------------------------------------
@@ -111,7 +112,7 @@ function renderTop(r) {
   const tab = (v, label, href) => `<a class="tab" href="${href}"${r.view === v ? ' aria-current="page"' : ""}>${label}</a>`;
   $("#tabs").innerHTML = tab("build", "Build", hash("build", r.view === "build" ? r.id : defaultBuild()))
     + tab("feature", "Feature", r.view === "feature" ? hash("feature", r.id) : "#feature")
-    + tab("changes", `Changes${d.compared && d.compared.changes.length ? ` <span class="badge badge-n">${d.compared.changes.length}</span>` : ""}`, "#changes")
+    + tab("changes", `Changes${d.compared && d.compared.changes.length ? ` <span class="badge badge-n">${d.compared.changes.length + S.unpaired.size}</span>` : ""}`, "#changes")
     + tab("validation", `Validation${problems ? ` <span class="badge">${problems}</span>` : ""}`, "#validation");
 }
 
@@ -120,6 +121,7 @@ function buildPicker(current) {
   return `<label>Find a build<input type="search" placeholder="Version or name…" data-filter></label>` +
     S.data.builds.map(b => {
       const marks = [b.marks.possible_excluded ? `<span class="flag">⚠ ${plural(b.marks.possible_excluded, "possible excluded cell")}</span>` : "",
+                     b.marks.named_excluded ? `<span class="flag">⚠ ${plural(b.marks.named_excluded, "excluded cell")}</span>` : "",
                      b.marks.to_review ? `<span class="review">◇ ${b.marks.to_review} to review</span>` : ""].filter(Boolean);
       return `<a class="pick" href="${hash("build", b.id)}"${b.id === current ? ' aria-current="page"' : ""} data-name="${esc(b.id + " " + b.name)}">
         <span><b>${esc(b.id)}</b> ${esc(b.name)}</span>
@@ -174,8 +176,10 @@ const itemRef = id => { const i = IDX.item[id]; return `<button type="button" cl
 
 function signalBody(s, owner) {
   switch (s.kind) {
-    case "excluded": return `${plural(s.cells.length, "cell")} (${s.cells.map(c => `row ${c.row}, ${esc(c.column)}`).join("; ")})${owner === "build" ? ", a possible match" : ""}; see the notice above.`;
-    case "missing-data": return `No ${esc(s.missing.join(" or "))} in the build document, so checks that need ${s.missing.length === 1 ? "it" : "them"} couldn't run. Add ${s.missing.length === 1 ? "it" : "them"} and re-import.`;
+    case "excluded": return [s.cells.length ? `${plural(s.cells.length, "cell")} (${s.cells.map(c => `row ${c.row}, ${esc(c.column)}`).join("; ")})${owner === "build" ? ", a possible match" : ""}` : "",
+                             (s.named || []).length ? `${plural(s.named.length, "cell")} naming ${esc(S.route.id)} (${s.named.map(c => `row ${c.row}, ${esc(c.column)}`).join("; ")})` : ""].filter(Boolean).join("; ") + "; see the notice above.";
+    case "missing-data": if (s.builds) return s.builds.map(m => `<a href="${hash("build", m.build)}">${esc(m.build)}</a>: no ${esc(orList(m.missing))} in the build document, so checks that need ${m.missing.length === 1 ? "it" : "them"} couldn't run for it.`).join("<br>") + " Add them and re-import.";
+      return `No ${esc(orList(s.missing))} in the build document, so checks that need ${s.missing.length === 1 ? "it" : "them"} couldn't run. Add ${s.missing.length === 1 ? "it" : "them"} and re-import.`;
     case "after-target": return s.items.map(itemRef).join("<br>");
     case "scoped-no-work": return owner === "build" ? s.features.map(f => `<a href="${hash("feature", f)}">${esc(f)}</a> ${esc(featureName(f))}`).join(", ") + "; see the notice above."
                                                     : s.builds.map(b => `<a href="${hash("build", b)}">${esc(b)}</a>`).join(", ") + ": scoped, with no scheduled work.";
@@ -211,7 +215,7 @@ function card(i) {
   const sel = S.selected === i.id;
   const after = afterTarget(i);
   return `<button class="card" type="button" data-item="${esc(i.id)}" aria-pressed="${sel}" aria-label="${esc(`${i.id}, ${i.feature}, ${i.build}, ${i.sprint || "unscheduled"}, ${i.status}${after ? ", after target" : ""}: ${i.description}`)}">
-    <span class="id">${statusMark(i.status)}${esc(i.id)} · ${esc(i.status)}</span>${esc(i.description)}${after ? `<span class="flag" style="font-size:12px">⚠ Scheduled after target</span>` : ""}</button>`;
+    <span class="id">${statusMark(i.status)}${esc(i.id)} · ${esc(i.status)}</span><span class="blabel">${esc(i.build)}</span>${esc(i.description)}${after ? `<span class="flag" style="font-size:12px">⚠ Scheduled after target</span>` : ""}</button>`;
 }
 function itemSteps(i) {
   const t = (IDX.build[i.build] || {}).target_sprint;
@@ -233,6 +237,32 @@ function detailPanel() {
       <dt>Status</dt><dd>${esc(STATUS_WHY[i.status] || i.status)} From the schedule, not from progress.</dd>
       <dt>Source</dt><dd>Spreadsheet <b>row ${esc(i.row)}</b> (${esc(i.feature)}), column <b>${esc(i.column)}</b><br><span class="id">"${esc(i.cell)}"</span></dd>
     </dl></section>`;
+}
+
+// ---- Excluded cells on the schedule -------------------------------------
+// An excluded cell's row and sprint are certain; its build may not be. It keeps a
+// dashed placeholder where it would have been, never counted as an item.
+function exclAssoc(e) {
+  return e.possible_build ? `possibly ${e.possible_build}` : e.named_build ? `names ${e.named_build}` : "no build matched";
+}
+const exclReason = e => e.problem.replace(/; cell excluded.*$/, "").replace(/ \((possibly [^)]*|no close match)\)/, "");
+function placeholder(e) {
+  return `<a class="ph" href="#validation" aria-label="${esc(`Excluded cell, not counted: row ${e.row}, ${e.column}, ${exclAssoc(e)}: ${e.cell}. Opens Validation.`)}">
+    <span class="flag">⚠ Excluded cell · not counted</span><span class="id">“${esc(e.cell)}”</span><span class="rule">${esc(exclAssoc(e))} · ${esc(exclReason(e))}</span></a>`;
+}
+function exclRow(e, cols) {
+  // A list row for an excluded cell: the same columns as an item row.
+  return `<td class="it">${placeholder(e)}</td>${cols.feature ? `<td>${e.feature ? `<a href="${hash("feature", e.feature)}">${esc(e.feature)}</a>` : "—"}</td>` : ""}<td>—</td><td>—</td>
+    <td><span class="flag">Excluded, not counted</span> · <a href="#validation">Validation</a></td>`;
+}
+const changeOf = id => S.data.compared ? S.data.compared.changes.find(c => c.id === id && c.kind !== "removed") : null;
+function rowSignals(i) {
+  const out = [];
+  if (afterTarget(i)) out.push('<span class="flag">Scheduled after target</span>');
+  const c = changeOf(i.id);
+  if (c) out.push(c.affects_target ? `<span class="flag">⚠ Moved into target sprint</span> (from ${esc(c.from_sprint || "Unscheduled")})`
+    : c.kind === "moved" ? `Moved from ${esc(c.from_sprint || "Unscheduled")}` : c.kind === "edited" ? "Edited since the last import" : "Added since the last import");
+  return out.join("<br>") || "—";
 }
 
 // ---- Timeline columns ----------------------------------------------------
@@ -291,9 +321,11 @@ function buildView(b, list) {
   if (!b) return `<p class="msg">No builds in this snapshot.</p>`;
   const f = b.facts, items = S.data.items.filter(i => i.build === b.id);
   const possible = S.data.excluded.filter(e => e.possible_build === b.id);
+  const named = S.data.excluded.filter(e => e.named_build === b.id);
+  const phs = possible.concat(named).filter(e => e.sprint);
   const noWork = (b.signals.find(s => s.kind === "scoped-no-work") || {}).features || [];
   const sched = f.scheduled_by_target == null ? `<div class="v">Unknown</div>${f.items - f.unscheduled} items scheduled; no target to compare`
-    : `<div class="v">${f.scheduled_by_target} of ${plural(f.items, "item")}</div>${plural(f.features, "feature")} · ${f.unscheduled} unscheduled${possible.length ? `<br><span class="flag">+ ${plural(possible.length, "excluded cell")}, possibly for ${esc(b.id)}, not counted</span>` : ""}`;
+    : `<div class="v">${f.scheduled_by_target} of ${plural(f.items, "item")}</div>${plural(f.features, "feature")} · ${f.unscheduled} unscheduled${possible.length ? `<br><span class="flag">+ ${plural(possible.length, "excluded cell")}, possibly for ${esc(b.id)}, not counted</span>` : ""}${named.length ? `<br><span class="flag">+ ${plural(named.length, "excluded cell")} naming ${esc(b.id)}, not counted</span>` : ""}`;
   let out = `<div><div class="id" style="font-size:13px">${esc(b.id)} · ${esc(b.status || "status unknown")} · target sprint ${esc(b.target_sprint || "unknown")}</div>
     <h1 style="font-size:26px;margin-top:2px">${esc(b.id)} · ${esc(b.name)}</h1>${b.goal ? `<p style="margin:4px 0 0;font-size:14px;color:#3F4652">${esc(b.goal)}</p>` : ""}</div>
     <section class="panel" aria-label="${esc(b.id)} at a glance"><div class="facts">
@@ -303,20 +335,24 @@ function buildView(b, list) {
       <div class="fact"><div class="k">Changes since the compared import</div>${changesFact(f.changes, b.id)}</div>
     </div>
     ${possible.length ? `<div class="notice notice-x"><span class="ic flag" aria-hidden="true">⚠</span><span><b>${plural(possible.length, "cell")} excluded from this import may belong to ${esc(b.id)}.</b> ${possible.map(e => `Row ${e.row}${e.feature ? ` (${esc(e.feature)})` : ""}, column ${esc(e.column)}: <span class="id">“${esc(e.cell)}”</span>`).join("; ")}. The build name isn't recognised; it is shown here because it closely matches ${esc(b.id)}: a possible match, not an assignment. Not counted in the facts above or in the checks. Fix the cell in the spreadsheet and re-import. <a href="#validation">See it in Validation</a></span></div>` : ""}
-    ${noWork.length ? `<div class="notice notice-r"><span class="ic" aria-hidden="true">◇</span><span><b>${noWork.length} to review: ${noWork.map(x => `${esc(x)} ${esc(featureName(x))}`).join(", ")} ${noWork.length === 1 ? "is" : "are"} scoped in ${esc(b.id)}, but this import has no scheduled work for ${noWork.length === 1 ? "it" : "them"}.</b> Review the scope or the schedule: add the work, or confirm the slice is meant to stay empty for now. Not an exclusion: no cell was skipped.</span></div>` : ""}
+    ${named.length ? `<div class="notice notice-x"><span class="ic flag" aria-hidden="true">⚠</span><span><b>${plural(named.length, "cell")} excluded from this import ${named.length === 1 ? "names" : "name"} ${esc(b.id)}.</b> ${named.map(e => `Row ${e.row}${e.feature ? ` (${esc(e.feature)})` : ""}, column ${esc(e.column)}: ${esc(exclReason(e))}`).join("; ")}. The build name is readable, but ${named.length === 1 ? "the cell was" : "the cells were"} left out for the reason given${named.some(e => !e.feature) ? "; cells in a row with no Feature ID aren't assigned to any feature" : ""}. Not counted in the facts above or in the checks. Fix the spreadsheet and re-import. <a href="#validation">See ${named.length === 1 ? "it" : "them"} in Validation</a></span></div>` : ""}
+    ${noWork.length ? `<div class="notice notice-r"><span class="ic" aria-hidden="true">◇</span><span><b>${noWork.length} to review: ${noWork.map(x => `${esc(x)} ${esc(featureName(x))}`).join(", ")} ${noWork.length === 1 ? "is" : "are"} scoped in ${esc(b.id)}, but this import has no scheduled work for ${noWork.length === 1 ? "it" : "them"}.</b> Review the scope or the schedule: add the work, or confirm the slice is meant to stay empty for now. ${possible.length || named.length ? `Some cells for ${esc(b.id)} were excluded (see above), so the spreadsheet may hold this work where it couldn't be read.` : "Not an exclusion: no cell for this build was skipped."}</span></div>` : ""}
     ${factsSource()}</section>
     ${signalsPanel(b, "build")}
     ${overview(b.id)}
-    <div class="bar-row">${switchNav("build", b.id, list, b.id)}${list ? "<span>Other builds' work is context only, not a capacity measure.</span>" : legend()}</div>`;
-  const lanesFeat = [...new Set(items.map(i => i.feature).concat(b.scoped))].sort();
-  const cols = columns(items, [b.target_sprint].filter(Boolean), "b:" + b.id);
+    <div class="bar-row">${switchNav("build", b.id, list, b.id)}${list ? "<span>Status is from the schedule, not progress. Other builds' work is context only, not a capacity measure.</span>" : legend()}</div>`;
+  const lanesFeat = [...new Set(items.map(i => i.feature).concat(b.scoped, phs.filter(e => e.feature).map(e => e.feature)))].sort();
+  const cols = columns(items.concat(phs), [b.target_sprint].filter(Boolean), "b:" + b.id);
   const tRank = b.target_sprint in IDX.rank ? IDX.rank[b.target_sprint] : null;
   const targetOf = sid => sid === b.target_sprint ? [b.id] : [];
   if (!cols.length) out += `<p class="unsched">No scheduled work for ${esc(b.id)} in this snapshot.</p>`;
-  else if (list) out += buildList(b, items, cols, tRank);
+  else if (list) out += buildList(b, items, cols, tRank, phs);
   else {
     const rows = lanesFeat.map(fid => `<div class="r" role="row"><div class="lane" role="rowheader"><a href="${hash("feature", fid)}" style="font-weight:700;font-size:13px">${esc(fid)}</a> ${esc(featureName(fid))}<br>${esc((IDX.feature[fid] || {}).team || "")} team${noWork.includes(fid) ? `<br><span class="review">◇ Scoped, no scheduled work</span>` : ""}</div>
-      ${cols.map(c => `<div class="${cellClass(c, !c.gap && c.r === tRank ? "fin" : (tRank != null && !c.gap && c.r > tRank ? "after" : ""))}" role="cell">${c.gap ? "" : items.filter(i => i.feature === fid && IDX.rank[i.sprint] === c.r).map(card).join("")}</div>`).join("")}</div>`);
+      ${cols.map(c => `<div class="${cellClass(c, !c.gap && c.r === tRank ? "fin" : (tRank != null && !c.gap && c.r > tRank ? "after" : ""))}" role="cell">${c.gap ? "" : items.filter(i => i.feature === fid && IDX.rank[i.sprint] === c.r).map(card).join("") + phs.filter(e => e.feature === fid && IDX.rank[e.sprint] === c.r).map(placeholder).join("")}</div>`).join("")}</div>`);
+    const orphans = phs.filter(e => !e.feature);
+    if (orphans.length) rows.push(`<div class="r" role="row"><div class="lane" role="rowheader"><b class="flag">Excluded cells</b><br>Row has no Feature ID; not assigned to a feature</div>
+      ${cols.map(c => `<div class="${cellClass(c, !c.gap && c.r === tRank ? "fin" : "")}" role="cell">${c.gap ? "" : orphans.filter(e => IDX.rank[e.sprint] === c.r).map(placeholder).join("")}</div>`).join("")}</div>`);
     const ctx = `<div class="r" role="row"><div class="lane lane-ctx" role="rowheader">Other builds' work in these sprints<br><span style="font-size:12px">Context only, not a capacity measure</span></div>
       ${cols.map(c => `<div class="${cellClass(c, (!c.gap && c.r === tRank ? "fin " : "") + "ctx-cell")}" role="cell">${otherBuilds(b.id, colRanks(c))}</div>`).join("")}</div>`;
     out += timeline(b.id, cols, {title: "Feature lane", rows}, ctx, targetOf, tRank);
@@ -336,22 +372,23 @@ function otherBuilds(bid, ranks, plain) {
     : `<a href="${hash("build", k)}">${esc(k)} · ${plural(by[k].n, "item")}</a><br>${[...by[k]].sort().join(", ")}`).join(plain ? "; " : "<br>");
 }
 
-function buildList(b, items, cols, tRank) {
+function buildList(b, items, cols, tRank, phs) {
   const sp = S.data.sprints;
   const rows = cols.map(c => {
     if (c.gap) return `<tr class="quiet"><th scope="row">${esc(sp[c.from].id)} to ${esc(sp[c.to].id)}<span class="sub">${esc(fmtShort(sp[c.from].start))} – ${esc(fmtShort(sp[c.to].end))}<br>${plural(c.n, "sprint")}</span></th><td colspan="5">No ${esc(b.id)} work. <button type="button" class="linkbtn" data-expand="${c.from}">Expand</button></td><td>${otherBuilds(b.id, colRanks(c), true)}</td><td class="src">—</td></tr>`;
-    const s = sp[c.r], here = items.filter(i => IDX.rank[i.sprint] === c.r).sort((x, y) => x.feature.localeCompare(y.feature));
+    const s = sp[c.r], here = items.filter(i => IDX.rank[i.sprint] === c.r).sort((x, y) => x.feature.localeCompare(y.feature))
+      .concat(phs.filter(e => IDX.rank[e.sprint] === c.r).map(e => ({excl: e})));
     const sub = `${esc(fmtShort(s.start))} – ${esc(fmtShort(s.end))}${s.id === S.data.today.sprint ? "<br>today" : ""}${c.r === tRank ? "<br><b>target sprint</b>" : ""}${tRank != null && c.r > tRank ? "<br>after target" : ""}`;
 
     if (!here.length) return `<tr class="quiet${c.r === tRank ? " tgt" : ""}"><th scope="row">${esc(s.id)}<span class="sub">${sub}</span></th><td colspan="5">No ${esc(b.id)} work.</td><td>${otherBuilds(b.id, [c.r], true)}</td><td class="src">—</td></tr>`;
     return here.map((i, k) => `<tr class="${[c.r === tRank && k === here.length - 1 ? "tgt" : "", S.selected === i.id ? "on" : ""].join(" ").trim()}">${k === 0 ? `<th scope="row" rowspan="${here.length}"${c.r === tRank ? ' class="tgt-span"' : ""}>${esc(s.id)}<span class="sub">${sub}</span></th>` : ""}
-      <td class="it">${itemButton(i)}</td><td><a href="${hash("feature", i.feature)}">${esc(i.feature)}</a></td><td>${statusMark(i.status)}${esc(i.status)}</td>
-      <td>${esc(stepsText(itemSteps(i)).replace(" · 0 sprints before target", "").replace("in the target sprint", "0, in the target sprint"))}</td><td>${afterTarget(i) ? '<span class="flag">Scheduled after target</span>' : "—"}</td>
-      ${k === 0 ? `<td rowspan="${here.length}"${c.r === tRank ? ' class="tgt-span"' : ""}>${otherBuilds(b.id, [c.r], true)}</td>` : ""}<td class="src">Row ${esc(i.row)} · ${esc(i.column)}</td></tr>`).join("");
+      ${i.excl ? exclRow(i.excl, {feature: true}) : `<td class="it">${itemButton(i)}</td><td><a href="${hash("feature", i.feature)}">${esc(i.feature)}</a></td><td>${statusMark(i.status)}${esc(i.status)}</td>
+      <td>${esc(stepsText(itemSteps(i)).replace(" · 0 sprints before target", "").replace("in the target sprint", "0, in the target sprint"))}</td><td>${rowSignals(i)}</td>`}
+      ${k === 0 ? `<td rowspan="${here.length}"${c.r === tRank ? ' class="tgt-span"' : ""}>${otherBuilds(b.id, [c.r], true)}</td>` : ""}<td class="src">Row ${esc(i.excl ? i.excl.row : i.row)} · ${esc(i.excl ? i.excl.column : i.column)}</td></tr>`).join("");
   }).join("");
   return `<div class="scroll panel" role="region" tabindex="0" aria-label="${esc(b.id)} work as a list. Scroll sideways for more columns." style="scroll-padding:0 16px">
     <table class="lt"><caption class="sr">${esc(b.id)} work by sprint, in time order, with other builds' work in each sprint as context</caption>
-    <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals</th><th scope="col">Other builds' work</th><th scope="col">Source cell</th></tr></thead>
+    <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals and changes</th><th scope="col">Other builds' work</th><th scope="col">Source cell</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
     <p class="rule" style="margin:-8px 0 0">“Sprints before target” counts sprint steps from an item's sprint to its build's target sprint: a schedule position, not an estimate of spare time. “Source cell” is the spreadsheet row and sprint column the item was read from. Select an item to see its details.</p>`;
 }
@@ -380,15 +417,15 @@ function overview(current) {
   const t0 = Date.parse(sp[0].start), t1 = Date.parse(sp[sp.length - 1].end), pct = iso => ((Date.parse(iso) - t0) / (t1 - t0) * 100).toFixed(2) + "%";
   const now = pct(S.data.today.date);
   const years = []; for (let y = day(sp[0].start).y + 1; y <= day(sp[sp.length - 1].end).y; y++) years.push(y);
-  const marked = S.data.builds.filter(b => b.marks.possible_excluded || b.marks.to_review);
+  const marked = S.data.builds.filter(b => b.marks.possible_excluded || b.marks.named_excluded || b.marks.to_review);
   const rows = S.data.builds.map(b => {
     const f = b.facts, first = IDX.sprint[f.first_sprint], last = IDX.sprint[f.last_sprint];
     const bar = first && last ? `<span class="bar${b.id === current ? " bar-sel" : b.status === "Proposed" ? " bar-prop" : ""}" style="left:${pct(first.start)};width:calc(${pct(last.end)} - ${pct(first.start)})"></span>` : "";
-    const label = `${b.id}: ${first ? `work ${fmtShort(first.start)} ${day(first.start).y} to ${fmtShort(last.end)} ${day(last.end).y}` : "no scheduled work"}; target ${b.target_date ? fmtDate(b.target_date) : "unknown"}; ${b.status || "status unknown"}${b.marks.possible_excluded ? "; possibly " + plural(b.marks.possible_excluded, "excluded cell") : ""}${b.marks.to_review ? `; ${b.marks.to_review} to review` : ""}`;
-    return `<a class="ov-name" href="${hash("build", b.id)}"${b.id === current ? ' aria-current="page"' : ""} aria-label="${esc(label)}">${esc(b.id)}${b.marks.possible_excluded ? ' <span class="flag">⚠</span>' : ""}${b.marks.to_review ? " ◇" : ""}</a>
+    const label = `${b.id}: ${first ? `work ${fmtShort(first.start)} ${day(first.start).y} to ${fmtShort(last.end)} ${day(last.end).y}` : "no scheduled work"}; target ${b.target_date ? fmtDate(b.target_date) : "unknown"}; ${b.status || "status unknown"}${b.marks.possible_excluded ? "; possibly " + plural(b.marks.possible_excluded, "excluded cell") : ""}${b.marks.named_excluded ? "; " + plural(b.marks.named_excluded, "excluded cell") : ""}${b.marks.to_review ? `; ${b.marks.to_review} to review` : ""}`;
+    return `<a class="ov-name" href="${hash("build", b.id)}"${b.id === current ? ' aria-current="page"' : ""} aria-label="${esc(label)}">${esc(b.id)}${b.marks.possible_excluded || b.marks.named_excluded ? ' <span class="flag">⚠</span>' : ""}${b.marks.to_review ? " ◇" : ""}</a>
       <div class="ov-track" aria-hidden="true">${bar}${b.target_date ? `<span class="tick" style="left:${pct(b.target_date)}"></span>` : ""}<span class="now" style="left:${now}"></span></div>`;
   }).join("");
-  return `<details class="panel" style="padding:10px 18px"><summary style="font-size:14px"><b>All builds, to scale</b> <span class="rule">· ${plural(S.data.builds.length, "build")}${marked.map(b => ` · ${b.marks.possible_excluded ? `<span class="flag">${esc(b.id)}: ${plural(b.marks.possible_excluded, "possible excluded cell")}</span>` : `${esc(b.id)}: ${b.marks.to_review} to review`}`).join("")}</span></summary>
+  return `<details class="panel" style="padding:10px 18px"><summary style="font-size:14px"><b>All builds, to scale</b> <span class="rule">· ${plural(S.data.builds.length, "build")}${marked.map(b => ` · ${b.marks.possible_excluded ? `<span class="flag">${esc(b.id)}: ${plural(b.marks.possible_excluded, "possible excluded cell")}</span>` : b.marks.named_excluded ? `<span class="flag">${esc(b.id)}: ${plural(b.marks.named_excluded, "excluded cell")}</span>` : `${esc(b.id)}: ${b.marks.to_review} to review`}`).join("")}</span></summary>
     <p class="rule" style="margin:8px 0 10px">Each bar runs from a build's first to its last scheduled work; there may be gaps inside it. The black tick is the target (always a sprint end); the blue line is today. Select a build name to open it.</p>
     <div class="ov"><span></span><div class="ov-track" style="height:18px;border-left:0;overflow:hidden" aria-hidden="true">${years.map((y, k) => `<span class="yr${k % 2 ? " yr-minor" : ""}" style="left:${pct(`${y}-01-01`)}">${y}</span>`).join("")}</div>${rows}</div></details>`;
 }
@@ -398,6 +435,9 @@ function featureView(f, list) {
   if (!f) return `<p class="msg">No features in this snapshot.</p>`;
   const items = S.data.items.filter(i => i.feature === f.id);
   const cells = S.data.excluded.filter(e => e.feature === f.id);
+  const phs = cells.filter(e => e.sprint);
+  const fBuilds = f.builds.map(p => p.build);
+  const laneOf = e => [e.possible_build, e.named_build].find(x => x && fBuilds.includes(x)) || "";
   const noWork = f.builds.filter(p => p.items === p.unscheduled).map(p => p.build);
   let out = `<div><div class="id" style="font-size:13px">${esc(f.id)} · ${esc(f.project)} project · ${esc(f.team)} team</div>
     <h1 style="font-size:26px;margin-top:2px">${esc(f.name)}</h1>
@@ -410,38 +450,47 @@ function featureView(f, list) {
         ${p.scheduled_by_target == null ? `${plural(p.items, "item")}; no target to compare` : `${plural(p.items, "item")}: ${p.scheduled_by_target} scheduled by target${p.unscheduled ? `, ${p.unscheduled} unscheduled` : ""}`}${x ? ` <span class="flag">+ ${plural(x, "excluded cell")}, possibly for this build</span>` : ""}<br>
         ${p.last_sprint ? `${esc(f.id)}'s last work here: ${esc(p.last_sprint)}, ${stepsText(p.last_steps)}` : '<span class="review">◇ No scheduled work here</span>'}</div></a>`; }).join("")}</div>
     ${cells.length ? `<div class="notice notice-x"><span class="ic flag" aria-hidden="true">⚠</span><span><b>${plural(cells.length, "cell")} for ${esc(f.id)} excluded from this import.</b> ${cells.map(e => `Row ${e.row}, column ${esc(e.column)}: <span class="id">“${esc(e.cell)}”</span>${e.possible_build ? ` (possibly ${esc(e.possible_build)})` : " (no build could be matched)"}`).join("; ")}. Not counted in the tiles above or in the checks until fixed. <a href="#validation">See it in Validation</a></span></div>` : ""}
-    ${noWork.length ? `<div class="notice notice-r"><span class="ic" aria-hidden="true">◇</span><span><b>${noWork.length} to review: ${esc(f.id)} is scoped in ${esc(noWork.join(", "))}, with no scheduled work there.</b> Review the scope or the schedule. Not an exclusion: no cell was skipped.</span></div>` : ""}
+    ${noWork.length ? `<div class="notice notice-r"><span class="ic" aria-hidden="true">◇</span><span><b>${noWork.length} to review: ${esc(f.id)} is scoped in ${esc(noWork.join(", "))}, with no scheduled work there.</b> Review the scope or the schedule. ${cells.length ? `Some ${esc(f.id)} cells were excluded (see above), so the spreadsheet may hold this work where it couldn't be read.` : "Not an exclusion: no cell for this feature was skipped."}</span></div>` : ""}
     ${factsSource()}</section>
     ${signalsPanel(f, "feature")}
-    <div class="bar-row">${switchNav("feature", f.id, list, f.id)}${list ? "" : legend()}</div>`;
+    <div class="bar-row">${switchNav("feature", f.id, list, f.id)}${list ? "<span>Status is from the schedule, not progress.</span>" : legend()}</div>`;
   const targets = f.builds.map(p => (IDX.build[p.build] || {}).target_sprint).filter(Boolean);
-  const cols = columns(items, targets, "f:" + f.id);
+  const cols = columns(items.concat(phs), targets, "f:" + f.id);
   const targetOf = sid => f.builds.map(p => p.build).filter(bid => (IDX.build[bid] || {}).target_sprint === sid);
   if (!cols.length) out += `<p class="unsched">No scheduled work for ${esc(f.id)} in this snapshot.</p>`;
-  else if (list) out += featureList(f, items);
+  else if (list) out += featureList(f, items, phs, laneOf);
   else {
     const rows = f.builds.map(p => { const b = IDX.build[p.build] || {}, tr = b.target_sprint in IDX.rank ? IDX.rank[b.target_sprint] : null;
       return `<div class="r" role="row"><div class="lane" role="rowheader"><a href="${hash("build", p.build)}" style="font-weight:700;font-size:13px">${esc(p.build)}</a> ${esc(b.name || "")}<br>Target ${b.target_date ? esc(fmtDate(b.target_date)) : "unknown"}</div>
-        ${cols.map(c => `<div class="${cellClass(c, !c.gap && c.r === tr ? "fin" : "")}" role="cell">${c.gap ? "" : items.filter(i => i.build === p.build && IDX.rank[i.sprint] === c.r).map(card).join("")}</div>`).join("")}</div>`; });
+        ${cols.map(c => `<div class="${cellClass(c, !c.gap && c.r === tr ? "fin" : "")}" role="cell">${c.gap ? "" : items.filter(i => i.build === p.build && IDX.rank[i.sprint] === c.r).map(card).join("") + phs.filter(e => laneOf(e) === p.build && IDX.rank[e.sprint] === c.r).map(placeholder).join("")}</div>`).join("")}</div>`; });
+    const orphans = phs.filter(e => !laneOf(e));
+    if (orphans.length) rows.push(`<div class="r" role="row"><div class="lane" role="rowheader"><b class="flag">Excluded cells</b><br>Build not recognised</div>
+      ${cols.map(c => `<div class="${cellClass(c)}" role="cell">${c.gap ? "" : orphans.filter(e => IDX.rank[e.sprint] === c.r).map(placeholder).join("")}</div>`).join("")}</div>`);
     out += timeline(f.id, cols, {title: "Build lane", rows}, "", targetOf, null);
   }
   return out + detailPanel() + unscheduledArea(items.filter(i => !i.sprint), f.id);
 }
 
-function featureList(f, items) {
+function featureList(f, items, phs, laneOf) {
   const gaps = (f.signals.find(s => s.kind === "long-gap") || {}).gaps || [];
   const body = f.builds.map(p => {
-    const b = IDX.build[p.build] || {}, mine = items.filter(i => i.build === p.build).sort((x, y) => (IDX.rank[x.sprint] ?? 1e9) - (IDX.rank[y.sprint] ?? 1e9));
+    const b = IDX.build[p.build] || {}, mine = items.filter(i => i.build === p.build)
+      .concat(phs.filter(e => laneOf(e) === p.build).map(e => ({excl: e, sprint: e.sprint})))
+      .sort((x, y) => (IDX.rank[x.sprint] ?? 1e9) - (IDX.rank[y.sprint] ?? 1e9));
     const gap = gaps.find(g => g.after_builds.includes(p.build));
     return `<tbody><tr class="grp"><th scope="rowgroup" colspan="6">${esc(p.build)} ${esc(b.name || "")}<span class="sub">${esc(b.status || "status unknown")} · target ${b.target_date ? esc(fmtDate(b.target_date)) : "unknown"}${b.target_sprint ? ` (end of ${esc(b.target_sprint)})` : ""} · ${plural(p.items, "item")}</span></th></tr>
       ${mine.map(i => `<tr${i.sprint === b.target_sprint ? ' class="tgt"' : ""}><th scope="row">${esc(i.sprint || "Unscheduled")}<span class="sub">${i.sprint ? esc(sprintDates(i.sprint)) : "no sprint yet"}</span></th>
-        <td class="it">${itemButton(i)}</td><td>${statusMark(i.status)}${esc(i.status)}</td><td>${i.sprint ? esc(stepsText(itemSteps(i)).replace(" · 0 sprints before target", "").replace("in the target sprint", "0, in the target sprint")) : "—"}</td>
-        <td>${afterTarget(i) ? '<span class="flag">Scheduled after target</span>' : "—"}</td><td class="src">Row ${esc(i.row)} · ${esc(i.column)}</td></tr>`).join("")}</tbody>
+        ${i.excl ? exclRow(i.excl, {}) : `<td class="it">${itemButton(i)}</td><td>${statusMark(i.status)}${esc(i.status)}</td><td>${i.sprint ? esc(stepsText(itemSteps(i)).replace(" · 0 sprints before target", "").replace("in the target sprint", "0, in the target sprint")) : "—"}</td>
+        <td>${rowSignals(i)}</td>`}<td class="src">Row ${esc(i.excl ? i.excl.row : i.row)} · ${esc(i.excl ? i.excl.column : i.column)}</td></tr>`).join("")}</tbody>
       ${gap ? `<tbody><tr class="quiet"><th scope="row">${esc(gap.from)} to ${esc(gap.to)}<span class="sub">${plural(gap.length, "sprint")}</span></th><td colspan="5"><b class="flag">Long gap:</b> ${plural(gap.length, "sprint")} with no ${esc(f.id)} work, between ${esc(gap.after_builds.join(", "))} and ${esc(gap.before_builds.join(", "))} work.</td></tr></tbody>` : ""}`;
-  }).join("");
+  }).join("") + (() => {
+    const orphans = phs.filter(e => !laneOf(e));
+    return orphans.length ? `<tbody><tr class="grp"><th scope="rowgroup" colspan="6">Excluded cells<span class="sub">Build not recognised · not counted</span></th></tr>
+      ${orphans.map(e => `<tr><th scope="row">${esc(e.sprint)}<span class="sub">${esc(sprintDates(e.sprint))}</span></th>${exclRow(e, {})}<td class="src">Row ${esc(e.row)} · ${esc(e.column)}</td></tr>`).join("")}</tbody>` : "";
+  })();
   return `<div class="scroll panel" role="region" tabindex="0" aria-label="${esc(f.id)} work as a list. Scroll sideways for more columns." style="scroll-padding:0 16px">
     <table class="lt"><caption class="sr">${esc(f.id)} work grouped by build, in time order</caption>
-    <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals</th><th scope="col">Source cell</th></tr></thead>${body}</table></div>`;
+    <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals and changes</th><th scope="col">Source cell</th></tr></thead>${body}</table></div>`;
 }
 
 // ---- Changes -------------------------------------------------------------
@@ -493,7 +542,7 @@ function changesView(r) {
   const d = S.data, snaps = S.snapshots, cur = d.snapshot.id;
   const imports = `<section class="panel detail" aria-labelledby="imp-h"><h2 id="imp-h" style="font-size:15px">Imports</h2>
     <p class="rule" style="margin:4px 0 8px">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet.</p>
-    <ul style="margin:0;padding-left:18px;line-height:1.7">${snaps.map(s => `<li>${esc(s.imported_at)}${s.id === cur ? " · <b>shown</b>" : ""}${d.compared && s.id === d.compared.id ? " · compared with" : ""} · ${esc(s.source_file)}</li>`).join("")}</ul>
+    <ul style="margin:0;padding-left:18px;line-height:1.7">${snaps.map(s => `<li>${esc(s.imported_at)}${s.id === cur ? " · <b>shown</b>" : ""}${d.compared && s.id === d.compared.id ? (S.compare == null && !STATIC ? " · <b>compared with: the previous import (default)</b>" : " · <b>compared with</b>") : ""} · ${esc(s.source_file)}${s.items != null ? ` · ${plural(s.items, "item")} read · ${plural(s.excluded, "cell")} excluded` : ""}</li>`).join("")}</ul>
     ${STATIC ? `<p class="rule" style="margin:8px 0 0">A static export: the comparison was chosen when it was exported.</p>` : `<label style="display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-weight:600">Compare with
       <select id="cmpsel" class="btn" style="min-height:36px;padding:4px 8px">${snaps.filter(s => s.id < cur).map(s => `<option value="${esc(s.id)}"${d.compared && s.id === d.compared.id ? " selected" : ""}>${esc(s.imported_at)} import</option>`).join("")}<option value=""${d.compared ? "" : " selected"}>Nothing (no comparison)</option></select></label>`}</section>`;
   if (!d.compared) return `<div class="layout"><main class="view"><h1 style="font-size:26px">Changes</h1>${imports}

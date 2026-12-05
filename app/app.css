@@ -90,7 +90,7 @@ details>summary{cursor:pointer}
 .lt .tgt td,.lt .tgt th,.lt .tgt-span{border-bottom:3px dashed #1A1D23}
 .lt .grp th{font-size:14px;padding-top:14px;border-bottom:1px solid #DADDE3;white-space:normal}
 .lt .on td{background:#F5F8FF}
-.lt .it{min-width:210px}
+.lt .it{min-width:210px;max-width:440px}
 .lt .src{white-space:nowrap;font-size:12px;color:#3F4652}
 .itm{display:inline;font:inherit;text-align:left;background:none;border:0;padding:0;color:#1A1D23;cursor:pointer;text-decoration:underline;text-decoration-color:#7A8290;text-underline-offset:3px}
 .itm .id{color:#1F4FBF}
@@ -103,6 +103,9 @@ details>summary{cursor:pointer}
 .tile .t{font-weight:700;font-size:15px}
 .unsched{background:#FFFFFF;border:1px dashed #7A8290;border-radius:8px;padding:12px 16px;font-size:13px;color:#3F4652}
 .msg{padding:24px;font-size:14px}
+.ph{display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.35;color:#1A1D23;text-decoration:none;background:#FDF3EC;border:2px dashed #8A3B08;border-radius:6px;padding:6px 8px;overflow-wrap:anywhere}
+.blabel{font-size:12px;font-weight:600;color:#3F4652}
+.card,.itm,.detail,.lt .it,.sig,.notice,.chg,.unsched{overflow-wrap:anywhere}
 .badge-n{background:#E8EEFB;color:#163A8F}
 .chg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.55;margin:0}
 .chg-k{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}

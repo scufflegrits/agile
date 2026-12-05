@@ -42,6 +42,7 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 APP = os.path.join(ROOT, "app")
 STATIC = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/app.css": ("app.css", "text/css")}
+RE_COUNTS = re.compile(r"^- \*\*Items:\*\* (\d+) read; (\d+) cell", re.M)
 RE_ID = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}$")
 
 
@@ -127,9 +128,13 @@ class Store:
         out = []
         for sid in reversed(self.ids()):
             with open(os.path.join(self.folder, sid, "snapshot.md"), encoding="utf-8") as fh:
-                meta = dict(roadmap.RE_META.findall(fh.read()))
+                text = fh.read()
+            meta = dict(roadmap.RE_META.findall(text))
+            counts = RE_COUNTS.search(text)
             out.append({"id": sid, "source_file": meta.get("Source file", ""),
-                        "imported_at": meta.get("Imported at", ""), "as_of": meta.get("As of", "")})
+                        "imported_at": meta.get("Imported at", ""), "as_of": meta.get("As of", ""),
+                        "items": int(counts.group(1)) if counts else None,
+                        "excluded": int(counts.group(2)) if counts else None})
         return out
 
 

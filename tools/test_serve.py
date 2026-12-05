@@ -79,7 +79,11 @@ class RoadmapData(unittest.TestCase):
     def test_broken_grid_marks(self):
         d = snapshot_data(BROKEN_GRID)
         builds = {b["id"]: b for b in d["builds"]}
-        self.assertEqual(builds["Build 5.2"]["marks"], {"possible_excluded": 1, "to_review": 0})
+        self.assertEqual(builds["Build 5.2"]["marks"], {"possible_excluded": 1, "named_excluded": 0, "to_review": 0})
+        # Cells whose build is readable but were excluded for another reason (row 10 has
+        # no Feature ID; S-31.1 has no dates) are linked to that build, not to a feature.
+        self.assertEqual(builds["Build 8.1"]["marks"], {"possible_excluded": 0, "named_excluded": 7, "to_review": 1})
+        self.assertEqual(builds["Build 7.1"]["marks"]["named_excluded"], 1)  # "Build 7.1 |" with no description
         self.assertEqual(builds["Build 5.2"]["signals"][0]["kind"], "excluded")
         self.assertEqual(builds["Build 8.1"]["marks"]["to_review"], 1)  # F-109's row lost its ID
         # The possible build is a hint, never an assignment: not counted in the facts.
@@ -178,6 +182,39 @@ class Comparison(unittest.TestCase):
         pairs = {c["old_description"]: c["description"] for c in compare.compare(old, new, rank, {})}
         self.assertEqual(pairs, {"Draft the layout": "Draft the summary layout",
                                  "Interview users": "Interview more users"})
+
+
+class MissingTarget(unittest.TestCase):
+    """Build 5.1 with no target date, final sprint or status in the build document."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        build = os.path.join(cls.tmp, "build.md")
+        with open(os.path.join(ROOT, "sample-build-plan.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        old = "| Build 5.1 | Planning insights | S-27.6 | 2027-06-18 | Planned |"
+        assert old in text
+        with open(build, "w", encoding="utf-8") as fh:
+            fh.write(text.replace(old, "| Build 5.1 | Planning insights |  |  |  |"))
+        store = serve.Store(os.path.join(cls.tmp, "s"), os.path.join(ROOT, "sample-sprint-grid.csv"), build,
+                            os.path.join(ROOT, "sample-sprint-plan.md"), AS_OF)
+        store.import_grid()
+        cls.d = store.data()
+        cls.f = next(f for f in cls.d["features"] if f["id"] == "F-103")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_feature_names_missing_data_and_leaves_check_open(self):
+        self.assertEqual(self.f["signals"][0], {"kind": "missing-data", "builds": [
+            {"build": "Build 5.1", "missing": ["target date", "target sprint", "status"]}]})
+        after = [c for c in self.f["checks"] if c["check"] == "after-target"]
+        self.assertEqual(after, [{"check": "after-target", "state": "not-checked", "needs": "the target sprint for Build 5.1"}])
+
+    def test_feature_builds_stay_in_time_order(self):
+        self.assertEqual([p["build"] for p in self.f["builds"]], ["Build 5.1", "Build 7.0", "Build 8.0"])
 
 
 class Server(unittest.TestCase):
