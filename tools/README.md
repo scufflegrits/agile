@@ -1,6 +1,6 @@
 # Tools
 
-Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 (standard library).
+The Roadmap Explorer's importer, validator and local server, plus helper scripts for the fixtures and the prototype. They need only Python 3 (standard library); the prototype checks also need `chromium`.
 
 | Script | Purpose |
 |---|---|
@@ -13,6 +13,7 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `make-changed-fixture.py` | Builds `fixtures/changed/`: the sample grid at a later import, with one move into a target sprint, one other move, one edit, one addition and one removal, for the comparison and the Changes page. |
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
+| `shoot-pages.mjs` | Screenshots pages after running a little JavaScript on each (a click, opening a section, scrolling), from a JSON list of shots. Drives headless Chromium over the DevTools protocol with Node's built-in WebSocket; no packages needed (Node 22+). Used for the briefing's images in `briefings/images/`. |
 | `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop width) for a quick visual check. |
 | `check-focus.py` | Tabs through every sideways-scrolling region of the prototype pages (the timelines and the list) in headless Chromium and reports any focused card or link that isn't fully visible (outside the scroll area or under the sticky lane). |
 | `check-reflow.py` | Loads each prototype page at the 100% and 200% browser-zoom widths (1360 and 680px) as a layout sanity check (not a WCAG test: conformance isn't a project goal) in headless Chromium and reports sideways page scrolling and content spilling out of its box, outside the timeline and scope table. In the to-scale strips it also reports clipped year labels and gap labels that cover a marker. |
@@ -42,6 +43,7 @@ python3 tools/make-broken-fixture.py               # then refresh the broken cop
 python3 tools/export-prototype.py                  # rebuild prototype/*.html from prototype/canvas/
 python3 tools/screenshot-prototype.py               # then look at them (needs chromium)
 python3 tools/check-focus.py                       # and check keyboard focus stays visible
+node tools/shoot-pages.mjs SHOTS.json OUT_DIR       # screenshots after clicks; see the script's header for the JSON
 python3 tools/check-reflow.py                      # and check the layout holds at 200% zoom
 
 python3 tools/inspect-grid.py                      # summarize the sprint grid

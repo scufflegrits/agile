@@ -11,9 +11,10 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - [`sample-build-plan.md`](sample-build-plan.md): fictional build document with Builds, Features, and Build scope tables (9 builds, 9 features).
 - [`sample-sprint-plan.md`](sample-sprint-plan.md): fictional normalized sprint data, the snapshot format. It has a Sprints sheet (51 four-week sprints, S-26.10 to S-30.7) and a Work items sheet (78 items, 3 unscheduled, with dependencies; builds overlap in six sprints).
 - [`sample-sprint-grid.csv`](sample-sprint-grid.csv): the same work shaped like the real planning spreadsheet, and the test input for the phase 1 importer. One row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, with cells reading `Build 5.0 | description`. Open it in Excel or LibreOffice.
-- [`prototype/`](prototype/README.md): a non-functional mockup of the phase 1 page, with feature view, build view, and changes and validation. Open `prototype/feature.html` in a browser. `prototype/canvas/` holds the design canvas sources.
+- [`prototype/`](prototype/README.md): a non-functional mockup of the phase 1 page, with feature view, build view, and changes and validation. Open `prototype/build.html` in a browser. `prototype/canvas/` holds the design canvas sources.
 - [`visuals/`](visuals/README.md): illustrative river, trail and metro concepts (the Confluence poster, two sketches of the sample Build 5.1) and reference images. Not part of the tool.
-- [`app/`](app/): the phase 1 read-only views (plain HTML/JS), served by `tools/serve.py`.
+- [`app/`](app/): the phase 1 read-only views (plain HTML/JS), served by `tools/serve.py`: build and feature views with Timeline/List, Changes, Validation, and a static page export.
+- [`briefings/`](briefings/2026-12-pilot-review.md): the management briefing asking to start the pilot (December 2026), with screenshots from the sample data.
 - [`tools/`](tools/README.md): `validate.py` checks the Markdown files and reports problems by file and line. `generate-fixtures.py` is the source of truth for the sample data. `fixtures/broken/` is a deliberately broken copy for exercising error display. Tests: `python3 -m unittest discover tools`.
 
 ## Decisions so far
@@ -47,13 +48,13 @@ The fixtures are generated, internally consistent, and pass the validator with n
 
 ## Recommended next steps
 
-1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there. Include the SOW questions (granularity, due dates, who maintains the mapping), and ask for a redacted Jira CSV export of one team and a few sprints.
-2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
-3. **Grid importer** (plan step 6): `tools/import-grid.py` is written and tested against the sample grid and a broken grid fixture; snapshots validate with `tools/validate.py --sprint`. Next: run it on the redacted real sample and adjust for what it finds (header names, cell format, sprint dates).
-4. **Review the drafted missing designs** (plan step 5): `prototype/list.html` and `prototype/states.html`. Review 7 found them ready with fixes, now made (the feature list, item buttons, other-build context in the list, "possibly Build 5.2"); review 8 found them ready with three small fixes (the "possible excluded cell" wording in every summary, the feature list's baseline gap beside the preview, row-group headers), now made. The prototype design is complete for phase 1.
-5. **Read-only views** (plan step 7): built. `python3 tools/serve.py` imports the grid and serves the build view, feature view, list views, and validation report at http://127.0.0.1:8000/. Next: show them to planners and confirm they answer the core questions.
-6. **Snapshot comparison and static export** (plan steps 8 and 10): built (Changes page; `serve.py --export`). **Move preview** (step 9) is next: preview one move with warnings, without saving.
-7. **Pilot** with real data, then decide on phase 2.
+Built so far (plan steps 5–8 and 10): the signed-off prototype, the grid importer, the read-only views, snapshot comparison and the static export. Review 10 found the views ready with listed fixes, now made. Run them with `python3 tools/serve.py` (http://127.0.0.1:8000/).
+
+1. **Management review** of [`briefings/2026-12-pilot-review.md`](briefings/2026-12-pilot-review.md). It asks for five things: a redacted copy of the spreadsheet, agreement to a Feature ID column, where build target dates and statuses live, pilot participants, and answers to the questions in `research-jira.md` (record them there). Also ask the Jira admin the section 2 questions, and for a redacted Jira CSV export of one team and a few sprints.
+2. **Run the importer on the real sample** and adjust for what it finds (header names, cell format, sprint dates, colour-coded meaning lost in CSV).
+3. **Move preview** (plan step 9): preview one move with warnings, without saving. The briefing says it isn't built yet; build it before or during the pilot, as management prefers.
+4. **Optional Jira corroboration** (step 11), once a Jira export is available.
+5. **Pilot** with real data (step 12), then decide on phase 2 and on the deferred one-page build summary.
 
 ## Open questions
 

@@ -1,5 +1,7 @@
 # Page prototype (non-functional)
 
+The working views built from this design are in [`app/`](../app/), served by `tools/serve.py`. This prototype stays as the design reference.
+
 A static mockup of the phase 1 page (see `agile-roadmap.md`): read-only views of one spreadsheet import. Only the tabs work; they link the screens together. Nothing loads data.
 
 ## Open it
@@ -23,7 +25,7 @@ Work statuses describe the schedule (Past, Current, Planned, Proposed), not prog
 
 **Desktop only:** the pages are designed for desktop browsers at about 1360px; phone and tablet layouts are out of scope. The layout stacks and wraps when zoomed, but WCAG conformance and zoom levels are not requirements (decided December 5, 2026).
 
-The design follows six reviews (kept privately); the sixth signed it off for building the phase 1 views, and asked for the list view and the states page first; the plan's Plan signals and Visualization direction sections record the decisions. Check changes with `tools/screenshot-prototype.py`, `tools/check-focus.py` and `tools/check-reflow.py`.
+The design follows eight reviews (kept privately); the sixth signed it off for building the phase 1 views and asked for the list view and the states page first, which reviews 7 and 8 signed off; the plan's Plan signals and Visualization direction sections record the decisions. Check changes with `tools/screenshot-prototype.py`, `tools/check-focus.py` and `tools/check-reflow.py`.
 
 ## Files
 

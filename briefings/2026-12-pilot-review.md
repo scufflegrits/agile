@@ -5,7 +5,7 @@
 ## In brief
 
 - **What it is.** Roadmap Explorer is a read-only roadmap built from the planning spreadsheet. Pick a **build** to see all the work feeding it across teams, sprint by sprint, up to its target date. Pick a **feature** to follow its path across builds.
-- **Where it stands.** The first version works, on invented sample data:
+- **Where it stands.** The first version works, on invented sample data. [A tour of the tool](#a-tour-of-the-tool) walks through it screen by screen:
   - the build and feature views;
   - a list of points worth discussing;
   - what changed since the last import;
@@ -22,33 +22,106 @@
 
 Roadmap Explorer **reads** the spreadsheet and never writes to it. The spreadsheet stays the plan.
 
-## What you can see today
+## A tour of the tool
 
-All screens below use invented sample data.
+The screens below use **invented sample data** (9 builds, 9 features, about four years of sprints), so the numbers are illustrations. Each stop ends with **Needs from the real data**: what the real spreadsheet or build document must provide for it to work as shown. [What each capability depends on](#what-each-capability-depends-on) sums these up in one table.
 
-### A build: all the work feeding it
+### 1. All builds at a glance
+
+![All builds to scale](images/overview.png)
+
+The build view opens with the list of builds and, one click away, **all builds to scale**. Each bar runs from a build's first to its last scheduled work, with its target (black tick) and today (blue line). Overlapping builds, such as early research for a later build, show up immediately.
+
+*Needs from the real data:* each build's **target date** and status, from the management build document.
+
+### 2. One build: the facts, then what's worth a look
 
 ![The build view for Build 5.1](images/build-view.png)
 
-At the top are **schedule facts**: the target date, how much work is scheduled by the target, the last sprint with work, and changes since the previous import. Then come **plan signals**: things worth a look, most important first, each with the rule that raised it. The timeline shows each feature's work by sprint, with today's sprint and the target marked. Long stretches with no work for the build are folded away, and other builds' work in the same sprints is shown as context.
+- **Schedule facts:** the target, how much work is scheduled by it ("6 of 6 items"), the last sprint with work and how far it sits before the target, and changes since the previous import.
+- **Plan signals:** the points worth discussing, most important first, each with the rule that raised it. In this example, an item moved into the target sprint since the last import. Signals are prompts for a conversation, not verdicts.
+- **The timeline:** each feature's work by sprint, with today and the target marked. Long stretches with no work for this build fold away. Other builds' work in the same sprints is shown as context, not as a capacity warning.
 
-### A feature: its path across builds
+*Needs from the real data:* the build's **target date and final sprint**, and **sprint dates**. Without a target, the facts and checks say "Unknown" and "not checked" (stop 8).
+
+### 3. The same work as a list
+
+![Build 5.1 as a list](images/build-list.png)
+
+A **Timeline / List** switch shows the same work as a table, sprint by sprint, with how many sprints each item sits before the target, any signal or change on it, and the spreadsheet cell it came from. Some people find this easier to scan or to paste into notes.
+
+*Needs from the real data:* nothing beyond stop 2.
+
+### 4. Every item traces back to its spreadsheet cell
+
+![Details of one item](images/item-details.png)
+
+Selecting any item opens its details: its sprint and the sprint's goal, its feature and build, why it has its status, and the **exact spreadsheet row, column and cell text** it was read from. Anyone can check the tool against the spreadsheet.
+
+*Needs from the real data:* nothing special. Sprint goals appear if the calendar records them.
+
+### 5. One feature: its path across builds
 
 ![The feature view for F-103](images/feature-view.png)
 
-The same layout for one feature: the builds it serves, its last work in each, and signals such as long gaps (here, 17 sprints with no work between two builds).
+Pick a feature to see the builds it serves, its last work in each, and signals such as **long gaps**: here, 17 sprints with no work for this feature between two builds. That may be intended, but it's worth a word with the team.
 
-### What changed since the last import
+*Needs from the real data:* a **Feature ID column** in the spreadsheet (decision 2), so each row is identified reliably.
+
+### 6. What changed since the last import
 
 ![The Changes page](images/changes.png)
 
-Each re-import is kept, so the tool can say what moved, was reworded, added or removed. Each change leads with what it means for the plan, for example "One sprint later; now in Build 5.1's target sprint".
+Each import of the spreadsheet is kept, so the tool can say what **moved, was reworded, added or removed** between any two, leading with what it means for the plan ("One sprint later; now in Build 5.1's target sprint"). When a reworded item might really be two different items, the page says how it paired them and lets you split them.
 
-### Problems in the spreadsheet, shown where they matter
+*Needs from the real data:* **at least two imports**. Item-level matching relies on the feature, build and wording, because the spreadsheet has no IDs for individual work items. Frequent rewording makes the pairing less certain.
+
+### 7. Problems in the spreadsheet, shown where they matter
 
 ![A misspelt build name flagged on Build 5.2](images/problem-notice.png)
 
-A cell the tool can't read is **left out and flagged**, never guessed. Here "Buld 5.2" is reported with its row and sprint, marked as *possibly* Build 5.2, and not counted in the build's figures, so nothing looks more complete than it is.
+A cell the tool can't read is **left out and flagged, never guessed**. Here "Buld 5.2" is reported with its row and sprint, marked as *possibly* Build 5.2, and not counted in the build's figures.
+
+![A scoped feature with no work on Build 8.1](images/to-review.png)
+
+The same build view also flags a feature that the build document scopes into a build but that has **no work scheduled for it**. It is marked "to review", not as an error, since the gap may be intentional. Here the notice also points out cells naming Build 8.1 that couldn't be read, so the work may exist in the spreadsheet.
+
+![The Validation page](images/validation.png)
+
+The **Validation** page lists every problem in one place: cells left out, with their row, column, text and reason, and wider problems such as a column header that isn't a sprint.
+
+*Needs from the real data:* consistent cell wording ("Build 5.1 | description"). Every variation is reported, so the first real import may produce a list to tidy up.
+
+### 8. What the tool doesn't know, it says
+
+![Build 5.1 with its target missing](images/unknown.png)
+
+Here the build document has no target or status for Build 5.1. Instead of showing a clean schedule, the facts say **Unknown**, a "Missing data" signal names what's missing, and the checks that need it are listed as **not checked**, never as "nothing found".
+
+*Needs from the real data:* nothing. This is how gaps in the real documents will look.
+
+### 9. Sharing without Jira licenses
+
+**Export static page** saves the views for one import, with its comparison and problem report, as a single file that opens in any browser without the tool or a server. It can go to people without Jira licenses, through an access-controlled location, since it contains real planning data.
+
+### 10. Next: previewing a move (design, not built yet)
+
+![The move preview design from the prototype](images/move-preview-design.png)
+
+This is from the design prototype; **it isn't in the working tool yet**. Pick an item, choose another sprint, and see the consequences before anything changes, for example "scheduled after the target". Nothing is saved, and the spreadsheet stays the plan. It is next on the build list, before or during the pilot as you prefer.
+
+*Needs from the real data:* the build's **target dates** (stop 2). Dependency warnings would need dependency data, which the real spreadsheet isn't known to have.
+
+### What each capability depends on
+
+| Capability | Works on the real data once we have |
+|---|---|
+| Build and feature views, list, item details | The spreadsheet exported as CSV |
+| Feature paths that stay stable across imports | A **Feature ID column** (decision 2) |
+| Scheduled by target, sprints before target, work after target | Build **target dates and final sprints** (decision 3) and sprint dates |
+| What changed since the last import | **Two or more imports**; item matching depends on wording |
+| Problem report | Nothing extra; expect a first list to tidy up |
+| Move preview | To be built; build targets (decision 3) |
 
 ## What it deliberately doesn't do
 

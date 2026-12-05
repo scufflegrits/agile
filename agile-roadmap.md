@@ -94,7 +94,7 @@ Keep entities separate and connect them with stable IDs. A feature may appear in
 - **Build scope:** `build_id`, `feature_id`, `scope`. *(Build scope table)* One row per feature slice delivered in a build.
 - **Sprint:** `id`, `label`, `start_date`, `end_date`, `goal`. *(Sprints sheet)*
 - **Work item:** `id`, `sprint_id` (blank = unscheduled), `feature_id`, `build_id`, `description`, `status`, `depends_on`. *(Work items sheet)* Imported items also keep their **source**: spreadsheet row number, column header, and the original cell text. The row number locates the cell even when a Feature ID is missing or duplicated.
-- **Snapshot:** `source_file`, `imported_at`, `as_of`. Phase 1 addition.
+- **Snapshot:** `source_file`, `imported_at`, `as_of`. Phase 1 addition. A snapshot also lists its **excluded cells** (row, column, feature, cell text, problem, possible build) and its **import problems** that aren't about one cell (such as a column header that isn't a sprint).
 
 **Grid-to-model mapping.**
 
@@ -224,7 +224,7 @@ A standard-library Python server (`python3 tools/serve.py`), bound to your own m
 
 The front end is plain HTML and JavaScript with no build step. The timeline is drawn in HTML/SVG.
 
-**Snapshots** are folders (for example `snapshots/2026-12-04T10-30/`). Each holds the normalized Markdown tables, a copy of the source CSV, and the import metadata. They are plain files that are easy to inspect, compare, and back up.
+**Snapshots** are folders (for example `snapshots/2026-12-04T10-30-00/`). Each holds `snapshot.md` (the normalized Markdown tables and the import metadata), a copy of the build document it was checked against, and a copy of the source CSV. The `snapshots/` folder is git-ignored, since it holds real planning data. They are plain files that are easy to inspect, compare, and back up.
 
 **Sharing.**
 
@@ -267,7 +267,7 @@ Re-check licenses and maintenance status before adopting any of these.
 2. **Update the real spreadsheet** as described under Changes to the real spreadsheet, near-term first. Get a redacted sample (even 20 rows) to confirm the grid shape, cell format, and how sprint dates are recorded.
 3. **Confirm the vocabulary and calendar:** sprint labels and dates, build version naming, and where the management build document keeps target dates and statuses.
 4. **Explore SOW traceability with management** (see Exploration: SOW traceability). Confirm section granularity, whether contract dates matter, and who would maintain the mapping, before adding it to scope.
-5. **Finish the three designs the prototype sign-off asked for** (review 6), before building the views. Drafted in `prototype/list.html` and `prototype/states.html`, awaiting review 7:
+5. **Finish the three designs the prototype sign-off asked for** (review 6), before building the views. *Done:* drafted in `prototype/list.html`, `prototype/feature-list.html` and `prototype/states.html`, and signed off in reviews 7 and 8:
    - the keyboard-accessible table/list view, with the same dates, signals and source details as the timeline;
    - the Unknown status and "not checked" states, so missing inputs never look like a clean schedule or a completed check;
    - the in-view notice for an excluded cell or a "to review" item, under the schedule facts.
@@ -276,8 +276,8 @@ Re-check licenses and maintenance status before adopting any of these.
 
 ### Phase 1
 
-6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives. *Started:* `tools/import-grid.py` imports the sample grid into a snapshot that validates clean, reports unreadable cells by row and column, and has a broken grid fixture and tests. Still to do: the redacted real sample, and matching items between imports (step 8).
-7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else. *Built:* `python3 tools/serve.py` imports the grid into `snapshots/<timestamp>/` and serves `app/` on 127.0.0.1, following the prototype. Still to do: confirm with planners that the views answer the core questions.
+6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives. *Built:* `tools/import-grid.py` imports the sample grid into a snapshot that validates clean, reports unreadable cells by row and column (and problems that aren't about one cell, such as a column header), and has a broken grid fixture and tests. Still to do: the redacted real sample.
+7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else. *Built:* `python3 tools/serve.py` imports the grid into `snapshots/<timestamp>/` and serves `app/` on 127.0.0.1, following the prototype. Review 10 found it ready with listed fixes, now made. Still to do: confirm with planners that the views answer the core questions (the pilot; see [`briefings/2026-12-pilot-review.md`](briefings/2026-12-pilot-review.md)).
 8. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist. *Built:* `tools/compare.py` and the Changes page; each import is compared with the one before it, and a move into the target sprint is a plan signal. Still to do: matching on a stable ID once the data has one.
 9. **Move preview.** Preview one move with warnings, without saving.
 10. **Static export** for sharing a snapshot. *Built:* `python3 tools/serve.py --export PAGE.html` (or the page's Export button) writes one self-contained page that works opened from disk.
