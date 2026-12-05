@@ -11,14 +11,14 @@
   - what changed since the last import;
   - a report of spreadsheet problems;
   - a shareable one-file export.
-- **What it needs next.** A short pilot with the **real spreadsheet**, to show whether the views answer your questions better than the spreadsheet and Jira do today.
-- **What we're asking for.** Five decisions, listed under [Decisions we need](#decisions-we-need): a redacted copy of the spreadsheet, agreement to one new column, where build targets live, who takes part, and 30 minutes of your time on what you need from a roadmap.
+- **What it needs next.** A short pilot with the **real spreadsheet**, to show whether the views answer your questions better than the spreadsheet and what the team keeps in Jira do today.
+- **What we're asking for now.** Approval of the pilot, starting with a **dry run** on a redacted copy of the spreadsheet: a planner checks one build in the tool against the spreadsheet and reviews what the import left out. The kickoff date is set once that check passes. The inputs are listed under [Decisions we need](#decisions-we-need).
 
 ## The problem it addresses
 
 - **Two documents.** Build plans and sprint plans live in separate documents. The sprint spreadsheet has one row per feature and one column per sprint, and each cell names the build it serves ("Build 5.1 | …").
 - **Builds overlap.** In the same sprint, one team works toward one build while another prepares the next. Following everything that feeds one build, or one feature's path, means reading across dozens of columns.
-- **Jira shows only part of the plan.** It holds the near-term work, on purpose: the multi-year plan stays in the spreadsheet because budgets and SOW revisions change it. Jira's roadmap views also don't show how sprint work adds up to a build.
+- **Jira holds only part of the plan.** The team keeps near-term work in Jira, on purpose: the multi-year plan stays in the spreadsheet because budgets and SOW revisions change it. So no Jira view can show the whole path to a build. Which Jira views you've used, and where they fall short, is one of the questions in the appendix.
 
 Roadmap Explorer **reads** the spreadsheet and never writes to it. The spreadsheet stays the plan.
 
@@ -66,7 +66,7 @@ Selecting any item opens its details: its sprint and the sprint's goal, its feat
 
 Pick a feature to see the builds it serves, its last work in each, and signals such as **long gaps**: here, 17 sprints with no work for this feature between two builds. That may be intended, but it's worth a word with the team.
 
-*Needs from the real data:* a **Feature ID column** in the spreadsheet (decision 2), so each row is identified reliably.
+*Needs from the real data:* nothing beyond the Feature ID column that every view needs (decision 2).
 
 ### 6. What changed since the last import
 
@@ -102,13 +102,13 @@ Here the build document has no target or status for Build 5.1. Instead of showin
 
 ### 9. Sharing without Jira licenses
 
-**Export static page** saves the views for one import, with its comparison and problem report, as a single file that opens in any browser without the tool or a server. It can go to people without Jira licenses, through an access-controlled location, since it contains real planning data.
+**Export static page** saves the views for one import, with its comparison and problem report, as a single file that opens in a desktop browser, from a local file, without the tool or a server. It can go to people without Jira licenses, through an access-controlled location, since it contains real planning data.
 
-### 10. Next: previewing a move (design, not built yet)
+### 10. A possible follow-on: previewing a move (design, not built)
 
 ![The move preview design from the prototype](images/move-preview-design.png)
 
-This is from the design prototype; **it isn't in the working tool yet**. Pick an item, choose another sprint, and see the consequences before anything changes, for example "scheduled after the target". Nothing is saved, and the spreadsheet stays the plan. It is next on the build list, before or during the pilot as you prefer.
+This is from the design prototype; **it isn't in the working tool and isn't part of this request**. Pick an item, choose another sprint, and see the consequences before anything changes, for example "scheduled after the target". Nothing is saved, and the spreadsheet stays the plan. It is shown so you can say whether it's worth building after the pilot.
 
 *Needs from the real data:* the build's **target dates** (stop 2). Dependency warnings would need dependency data, which the real spreadsheet isn't known to have.
 
@@ -116,54 +116,59 @@ This is from the design prototype; **it isn't in the working tool yet**. Pick an
 
 | Capability | Works on the real data once we have |
 |---|---|
-| Build and feature views, list, item details | The spreadsheet exported as CSV |
-| Feature paths that stay stable across imports | A **Feature ID column** (decision 2) |
-| Scheduled by target, sprints before target, work after target | Build **target dates and final sprints** (decision 3) and sprint dates |
+| Any import at all | The spreadsheet as CSV **with a Feature ID column** (decision 2): the importer leaves out rows without one. For the dry run, IDs can be added to the redacted copy. Plus the **sprint calendar** (decision 3): cells in a sprint with no dates are left out. |
+| Build and feature views, list, item details | Nothing more |
+| Scheduled by target, sprints before target, work after target | Build **target dates and final sprints** (decision 3) |
 | What changed since the last import | **Two or more imports**; item matching depends on wording |
 | Problem report | Nothing extra; expect a first list to tidy up |
-| Move preview | To be built; build targets (decision 3) |
+| Move preview (follow-on, not in this request) | To be built; build targets (decision 3) |
 
 ## What it deliberately doesn't do
 
 - **No delivery forecasts.** The spreadsheet records plans, not progress. The tool can say "6 of 6 items are scheduled by the target", never "will make its target".
 - **No capacity, dependency or what-if planning.** Jira already does these; we don't compete with it.
-- **No editing.** The spreadsheet stays authoritative. Previewing a single move ("what if this slips a sprint?") is planned but not yet built.
+- **No editing.** The spreadsheet stays authoritative. Previewing a single move ("what if this slips a sprint?") is a possible follow-on (stop 10), not part of this request.
 - **No guessing.** Missing target dates, unknown build names and unreadable cells are shown as unknown or excluded.
 
 ## The pilot we propose
 
-**Who:** one or two planners, plus the managers who review builds.
+**Step 1: a dry run, before any kickoff.** Import the redacted copy of the spreadsheet (decision 1), with Feature IDs added to the copy if the real sheet doesn't have them yet. A planner then:
+- picks one build and checks the tool's view of it against the spreadsheet, item by item;
+- reviews every cell the import left out, and why.
 
-**What:**
-- Import the real spreadsheet, near-term sprints first, at least twice during the pilot, so the change report can be tried.
-- Use the build and feature views in your usual planning conversations.
-- Planners check the views against what they know of the plan.
+This tells us whether the importer reads the real sheet and what, if anything, the spreadsheet must change. We expect the Feature ID column to be the only change; the dry run confirms it. **The kickoff date is set once this check passes.**
 
-**How long:** about one sprint (4 weeks). This is a proposal for you to adjust.
+**Step 2: the pilot.**
+- **Who:** one or two planners, plus the managers who review builds.
+- **What:** import the real spreadsheet, near-term sprints first, at least twice, so the change report can be tried. Use the build and feature views in your usual planning conversations.
+- **How long:** about one sprint (4 weeks). This is a proposal for you to adjust.
 
 **Data handling:**
 - The tool runs on one machine and is reachable only from that machine.
 - Imports stay on that machine.
 - Shared exports contain real planning data, so they go only to agreed people, through an access-controlled location.
 
-**How we'll judge it.** These are provisional; your answers to the questions in the appendix will sharpen them.
-- Can a manager pick a build and see all the work feeding it, and whether it is all scheduled by the target, faster than in the spreadsheet or Jira?
-- Can a planner follow one feature's path across builds at a glance?
-- Do the plan signals raise questions planners actually want to discuss, rather than noise?
-- After a re-import, can anyone see what changed?
-- Does the importer handle the real spreadsheet, with any problems reported by row and sprint?
+**How we'll judge it:** three tasks, done without coaching, with what we observe recorded.
 
-**After the pilot,** we decide together whether to continue. The options are to stop, to keep the read-only views, or later to move toward scenarios and making the tool the plan. Moving the plan out of the spreadsheet would be a separate, deliberate decision, not a side effect of the pilot.
+| Task | Who | What we record |
+|---|---|---|
+| Reconcile one build: is all its work scheduled by the target, and is anything missing compared with the spreadsheet? | A manager | Time taken; any mismatch with the spreadsheet |
+| Follow one feature across its builds and describe its path | A planner | Time taken; any mismatch |
+| After the second import, explain one change and what it means for its build | Either | Whether the explanation was right |
+
+Across the pilot we also note whether an answer from the tool was **used in a real planning conversation**, and which plan signals people found worth discussing and which were noise. Your answers to the questions in the appendix may add tasks or change them.
+
+**After the pilot,** we decide together whether to continue, based on those records. The options are to stop, to keep the read-only views, or later to move toward scenarios and making the tool the plan. Moving the plan out of the spreadsheet would be a separate, deliberate decision, not a side effect of the pilot.
 
 ## Decisions we need
 
 | # | Decision or input | Why it matters |
 |---|---|---|
-| 1 | **A redacted copy of the real spreadsheet** (even 20 rows), exported as CSV | Confirms the layout, the cell wording and how sprint dates are recorded. Until then, everything has been tested on invented data only. |
-| 2 | **Agreement to add a Feature ID column** to the spreadsheet, starting with near-term rows, from the sheet's owner | The only change the spreadsheet needs. It keeps each feature identifiable across imports. If features already exist in Jira, we'd use their Jira keys. |
-| 3 | **Where build target dates and statuses are kept**, and who maintains them | The tool compares work against each build's target. Without it, those checks show "not checked". |
-| 4 | **Pilot participants** and a start date | One or two planners, plus the reviewing managers. |
-| 5 | **30 minutes on what you need from a roadmap** (questions in the appendix) | Your specific complaints about today's views become the pilot's success measures. |
+| 1 | **Approval of the pilot**, starting with the dry run, and **a redacted copy of the real spreadsheet** (even 20 rows), exported as CSV | The dry run is the first step. The copy confirms the layout, the cell wording and how sprints are labelled. Until then, everything has been tested on invented data only. |
+| 2 | **Feature IDs:** agreement from the sheet's owner to add a Feature ID column, starting with near-term rows | Every row needs one to be imported, and it keeps each feature identifiable across imports. For the dry run we can add IDs to the redacted copy. If features already exist in Jira, we'd use their Jira keys. |
+| 3 | **The sprint calendar** (each sprint's dates) and **where build target dates and statuses are kept**, with who maintains them | Cells in sprints with no dates can't be placed on the timeline. Without build targets, the checks against them show "not checked". |
+| 4 | **Pilot participants**, including the planner for the dry run | One or two planners, plus the reviewing managers. The start date follows the dry run. |
+| 5 | **30 minutes on what you need from a roadmap** (questions in the appendix) | Your specific complaints about today's views shape the pilot's tasks. |
 
 ## Risks to watch
 
