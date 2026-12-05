@@ -121,17 +121,17 @@ document.addEventListener('focusin', function (e) {
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 5.1 <span style="font-weight: 400; color: #3F4652">Planning insights</span></div>
         <div style="margin: 2px 0 4px">Milestone progress, blocker summaries, and risk signals.</div>
-        <div style="color: #3F4652">Target Jun 18, 2027 · Planned<br>4 items, all scheduled by target<br>F-103's last work here: S-27.6, the target sprint</div>
+        <div style="color: #3F4652">Target Jun 18, 2027 · Planned<br>4 items, all scheduled by target<br>F-103's last work here: S-27.6, the target sprint (0 before)</div>
       </a>
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 7.0 <span style="font-weight: 400; color: #3F4652">Remote development</span></div>
         <div style="margin: 2px 0 4px">Trend history and explainable risk factors.</div>
-        <div style="color: #3F4652">Target Mar 23, 2029 · Proposed<br>4 items, all scheduled by target<br>F-103's last work here: S-29.3, the target sprint</div>
+        <div style="color: #3F4652">Target Mar 23, 2029 · Proposed<br>4 items, all scheduled by target<br>F-103's last work here: S-29.3, the target sprint (0 before)</div>
       </a>
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 8.0 <span style="font-weight: 400; color: #3F4652">Long-range planning</span></div>
         <div style="margin: 2px 0 4px">Retire stale health indicators.</div>
-        <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>1 item, scheduled by target<br>F-103's last work here: S-29.13, 6 whole sprints before the target</div>
+        <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>1 item, scheduled by target<br>F-103's last work here: S-29.13, 6 sprints before the target sprint</div>
       </a>
     </div>
 
@@ -142,14 +142,14 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Moved into the target sprint</span>
-        <span><span class="id">W-017</span> moved from S-27.5 to S-27.6 since the Nov 6 import, into Build 5.1's target sprint. <a href="Changes.dc.html">See all changes</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
+        <span><span class="id">W-017</span>: S-27.5 → S-27.6 since the Nov 6 import, into Build 5.1's target sprint; F-103's slack there went from 1 sprint to 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
       </div>
       <div class="sig">
         <span class="sig-k">Long gaps</span>
-        <span><b>17 sprints</b> with no F-103 work between Build 5.1 and Build 7.0 work (S-27.7 to S-28.10), and <b>9 sprints</b> between Build 7.0 and Build 8.0 work (S-29.4 to S-29.12).<br><span class="rule">Rule: 6 or more sprints in a row with no work for the feature, between two of its scheduled items (a setting). Sprints after its last item aren't counted.</span></span>
+        <span><a href="#gap-17"><b>17 sprints</b></a> with no F-103 work between Build 5.1 and Build 7.0 work (S-27.7 to S-28.10), and <a href="#gap-9"><b>9 sprints</b></a> between Build 7.0 and Build 8.0 work (S-29.4 to S-29.12).<br><span class="rule">Rule: 6 or more sprints in a row with no work for the feature, between two of its scheduled items (a setting). Sprints after its last item aren't counted.</span></span>
       </div>
       <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
-        <summary>5 checks found nothing</summary>
+        <summary>5 checks: no findings</summary>
         <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
           <li>No F-103 cells were excluded from this import.</li>
           <li>No F-103 work scheduled after its build's target.</li>
@@ -209,14 +209,14 @@ document.addEventListener('focusin', function (e) {
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.5</b><br>Apr 26 – May 21</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.6</b><br>May 24 – Jun 18</div>
             <div class="hd" role="columnheader" style="background: #FDF6F0"><b style="color: #1A1D23">S-27.7</b><br>Jun 21 – Jul 16<br><span style="color: #8A3B08; font-weight: 600">Shown for the preview</span></div>
-            <div class="hd gap" role="columnheader"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">16 more sprints</b> (17 with S-27.7)<br>27.8–28.10 <a href="#" aria-label="Expand sprints 27.8 to 28.10">Expand</a></div>
+            <div class="hd gap" role="columnheader" id="gap-17"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">16 more sprints</b> (17 with S-27.7)<br>27.8–28.10 <a href="#" aria-label="Expand sprints 27.8 to 28.10">Expand</a></div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.11</b><br>Oct 9 – Nov 3</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.12</b><br>Nov 6 – Dec 1</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.13</b><br>Dec 4 – Dec 29</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.1</b><br>Jan 1 – Jan 26</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.2</b><br>Jan 29 – Feb 23</div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.3</b><br>Feb 26 – Mar 23</div>
-            <div class="hd gap" role="columnheader"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">9 sprints</b><br>29.4–29.12 <a href="#" aria-label="Expand sprints 29.4 to 29.12">Expand</a></div>
+            <div class="hd gap" role="columnheader" id="gap-9"><span class="gap-hd">No F-103 work</span><br><b style="color: #8A3B08">9 sprints</b><br>29.4–29.12 <a href="#" aria-label="Expand sprints 29.4 to 29.12">Expand</a></div>
             <div class="hd" role="columnheader"><b style="color: #1A1D23">S-29.13</b><br>Dec 3 – Dec 28</div>
             <div class="hd gap" role="columnheader"><span class="gap-hd">After F-103's last item</span><br>6 sprints to the Build 8.0 target<br>29.14–30.5 <a href="#" aria-label="Expand sprints 29.14 to 30.5">Expand</a></div>
           </div>

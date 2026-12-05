@@ -44,7 +44,9 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .rule{font-size:12px;color:#3F4652}
 details>summary{cursor:pointer}
 .ov{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0 12px;font-size:12px}
-.ov-name{font-size:12px;padding:4px 0;color:#1A1D23;white-space:nowrap}
+.ov-name{font-size:12px;padding:3px 6px;margin-left:-6px;color:#1A1D23;white-space:nowrap;text-decoration:none;border-radius:4px}
+.ov-name:hover{text-decoration:underline}
+.ov-name[aria-current]{background:#E8EEFB;font-weight:700}
 .ov-track{position:relative;height:20px;border-left:1px solid #E6E8EC}
 .bar{position:absolute;top:4px;height:12px;border-radius:3px;background:#7389B3;border:1px solid #5D6B85;box-sizing:border-box}
 .bar-prop{background:repeating-linear-gradient(135deg,#FFFFFF 0 4px,#7389B3 4px 8px)}
@@ -114,10 +116,10 @@ document.addEventListener('focusin', function (e) {
       <div class="facts">
         <div class="fact"><div class="k">Target</div><div class="v">Jun 18, 2027</div>End of S-27.6 · 28 weeks away</div>
         <div class="fact"><div class="k">Scheduled by target</div><div class="v">6 of 6 items</div>2 features · 0 unscheduled</div>
-        <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.6</div>The target sprint: 0 whole sprints between it and the target</div>
-        <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">1 change</div><span class="flag">W-017 moved into the target sprint</span></div>
+        <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.6</div>The target sprint itself: 0 sprints before the target sprint</div>
+        <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">1 change to Build 5.1</div><span class="flag">W-017 moved into the target sprint</span><br><a href="changes.html">5 changes across all builds</a></div>
       </div>
-      <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the spreadsheet. It records no progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
+      <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
     </section>
 
     <section aria-labelledby="sig-title" class="panel">
@@ -127,10 +129,10 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Moved into the target sprint</span>
-        <span><a href="#w017" class="id" style="color: #1F4FBF">W-017</a> (F-103) moved from S-27.5 to S-27.6 since the Nov 6 import. It is now Build 5.1's last scheduled work, in the target sprint. <a href="changes.html">See all changes</a><br><span class="rule">Rule: since the compared import, an item of this build moved into its target sprint or later.</span></span>
+        <span><a href="#w017" class="id" style="color: #1F4FBF">W-017</a> (F-103): S-27.5 → S-27.6. Slack went from 1 sprint to 0. <a href="changes.html">See the change</a><br><span class="rule">Rule: since the compared import, an item of this build moved into its target sprint or later.</span></span>
       </div>
       <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
-        <summary>5 checks found nothing</summary>
+        <summary>5 checks: no findings</summary>
         <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
           <li>No cells for Build 5.1 were excluded from this import.</li>
           <li>No work scheduled after the target.</li>
@@ -143,21 +145,21 @@ document.addEventListener('focusin', function (e) {
 
     <details class="panel" style="padding: 10px 18px">
       <summary style="font-size: 14px"><b>All builds, to scale</b> <span class="rule">· 9 builds · <span class="flag">Build 5.2: 1 cell excluded</span> · Build 8.1: 1 to review</span></summary>
-      <p class="rule" style="margin: 8px 0 10px">Each bar runs from a build's first to its last scheduled work; there may be gaps inside it. The black tick is the target (always a sprint end); the blue line is today.</p>
-      <div class="ov" aria-hidden="true">
+      <p class="rule" style="margin: 8px 0 10px">Each bar runs from a build's first to its last scheduled work; there may be gaps inside it. The black tick is the target (always a sprint end); the blue line is today. Select a build name to open it.</p>
+      <div class="ov">
         <span></span>
-        <div class="ov-track" style="height: 18px; border-left: 0">
+        <div class="ov-track" style="height: 18px; border-left: 0" aria-hidden="true">
           <span class="yr" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
         </div>
-        <span class="ov-name">Build 5.0</span><div class="ov-track"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name" style="font-weight: 700">Build 5.1 ◂</span><div class="ov-track"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 5.2 <span class="flag">⚠</span></span><div class="ov-track"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 6.0</span><div class="ov-track"><span class="bar" style="left: 21.57%; width: 17.65%"></span><span class="tick" style="left: 39.22%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 6.1</span><div class="ov-track"><span class="bar" style="left: 39.22%; width: 11.76%"></span><span class="tick" style="left: 50.98%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 7.0</span><div class="ov-track"><span class="bar bar-prop" style="left: 43.14%; width: 21.57%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 7.1</span><div class="ov-track"><span class="bar bar-prop" style="left: 64.71%; width: 11.76%"></span><span class="tick" style="left: 76.47%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 8.0</span><div class="ov-track"><span class="bar bar-prop" style="left: 76.47%; width: 19.61%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
-        <span class="ov-name">Build 8.1 ◇</span><div class="ov-track"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 5.0: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress">Build 5.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-current="true" style="font-weight: 700" aria-label="Build 5.1: selected; work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned">Build 5.1 ◂</a><div class="ov-track" aria-hidden="true"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 5.2: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import">Build 5.2 <span class="flag">⚠</span></a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 6.0: work Jul 2027 to Mar 2028; target Mar 24, 2028; Planned">Build 6.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 21.57%; width: 17.65%"></span><span class="tick" style="left: 39.22%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 6.1: work Mar to Sep 2028; target Sep 8, 2028; Planned">Build 6.1</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 39.22%; width: 11.76%"></span><span class="tick" style="left: 50.98%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 7.0: work May 2028 to Mar 2029; target Mar 23, 2029; Proposed">Build 7.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 43.14%; width: 21.57%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 7.1: work Mar to Sep 2029; target Sep 7, 2029; Proposed">Build 7.1</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 64.71%; width: 11.76%"></span><span class="tick" style="left: 76.47%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 8.0: work Sep 2029 to Jun 2030; target Jun 14, 2030; Proposed">Build 8.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 76.47%; width: 19.61%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="#" aria-label="Build 8.1: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review">Build 8.1 ◇</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; color: #3F4652" aria-hidden="true">
         <span><span style="display: inline-block; width: 18px; height: 10px; background: #7389B3; border: 1px solid #5D6B85; border-radius: 2px; vertical-align: -1px; margin-right: 5px"></span>Planned or in progress</span>
@@ -167,17 +169,6 @@ document.addEventListener('focusin', function (e) {
         <span><span class="flag">⚠</span> Cells excluded</span>
         <span>◇ To review</span>
       </div>
-      <ul class="sr" aria-label="All builds in target order; select one to open it">
-        <li><a href="#">Build 5.0</a>: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress.</li>
-        <li><a href="#" aria-current="true">Build 5.1, selected</a>: work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned.</li>
-        <li><a href="#">Build 5.2</a>: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import.</li>
-        <li><a href="#">Build 6.0</a>: work Jul 2027 to Mar 2028; target Mar 24, 2028; Planned.</li>
-        <li><a href="#">Build 6.1</a>: work Mar to Sep 2028; target Sep 8, 2028; Planned.</li>
-        <li><a href="#">Build 7.0</a>: work May 2028 to Mar 2029; target Mar 23, 2029; Proposed.</li>
-        <li><a href="#">Build 7.1</a>: work Mar to Sep 2029; target Sep 7, 2029; Proposed.</li>
-        <li><a href="#">Build 8.0</a>: work Sep 2029 to Jun 2030; target Jun 14, 2030; Proposed.</li>
-        <li><a href="#">Build 8.1</a>: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review.</li>
-      </ul>
     </details>
 
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: #3F4652">
@@ -252,7 +243,7 @@ document.addEventListener('focusin', function (e) {
           <th scope="col" style="padding: 8px 16px; border-bottom: 1px solid #DADDE3; font-weight: 600">Last scheduled work</th>
         </tr></thead>
         <tbody>
-          <tr><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC"><span class="id">F-101</span> Team access controls</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Identity</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Access change audit history and policy review.</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">2</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">S-27.5 · 1 whole sprint before the target</td></tr>
+          <tr><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC"><span class="id">F-101</span> Team access controls</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Identity</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Access change audit history and policy review.</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">2</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">S-27.5 · 1 sprint before the target sprint</td></tr>
           <tr><td style="padding: 10px 16px"><span class="id">F-103</span> Delivery health dashboard</td><td style="padding: 10px 16px">Insights</td><td style="padding: 10px 16px">Milestone progress, blocker summaries, and risk signals.</td><td style="padding: 10px 16px">4</td><td style="padding: 10px 16px">S-27.6 · the target sprint</td></tr>
         </tbody>
       </table>
