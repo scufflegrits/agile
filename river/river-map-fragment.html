@@ -1,0 +1,128 @@
+<div id="build-river-map" aria-label="A static river-map concept for Build 5.1, showing scheduled work flowing toward the build target">
+  <style>
+    #build-river-map {
+      color-scheme: light dark;
+      --surface: light-dark(#f5f8f6, #142320);
+      --paper: light-dark(#ffffff, #203330);
+      --ink: light-dark(#15313a, #e9f4f1);
+      --muted: light-dark(#48636a, #bed1cc);
+      --rule: light-dark(#d4e1dc, #3e5952);
+      --river: light-dark(#1e7180, #85cccd);
+      --branch: light-dark(#668b7c, #a9c8af);
+      --gulf: light-dark(#dcefed, #264944);
+      --edge: light-dark(#c9dbd5, #476158);
+      padding: 28px 30px 30px;
+      background: var(--surface);
+      color: var(--ink);
+      font: 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+      box-sizing: border-box;
+    }
+    #build-river-map * { box-sizing: border-box; }
+    #build-river-map h2, #build-river-map h3, #build-river-map p, #build-river-map ol { margin: 0; }
+    #build-river-map .eyebrow { color: var(--muted); font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    #build-river-map h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.025em; margin: 5px 0 6px; }
+    #build-river-map .subtitle { color: var(--muted); }
+    #build-river-map .summary { display: flex; flex-wrap: wrap; gap: 5px 20px; color: var(--muted); padding: 12px 0; margin: 16px 0 10px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 12px; }
+    #build-river-map .summary b { color: var(--ink); }
+    #build-river-map .note { color: var(--muted); font-size: 12px; margin: 8px 0; }
+    #build-river-map .note b { color: var(--ink); }
+    #build-river-map .legend, #build-river-map .reach { display: grid; grid-template-columns: 115px minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+    #build-river-map .legend { padding: 14px 0 8px; align-items: start; }
+    #build-river-map .legend .legend-title { color: var(--muted); font-size: 12px; padding-top: 1px; }
+    #build-river-map .stream-title { font-weight: 700; font-size: 13px; line-height: 1.35; }
+    #build-river-map .stream-title .sub { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; margin-top: 3px; }
+    #build-river-map .stream-title.primary { color: var(--river); }
+    #build-river-map .stream-title.secondary { color: var(--ink); }
+    #build-river-map .reaches { list-style: none; padding: 0; }
+    #build-river-map .reach { border-top: 1px solid var(--rule); align-items: stretch; min-height: 90px; }
+    #build-river-map .reach .date { color: var(--muted); font-size: 12px; padding: 14px 0; }
+    #build-river-map .reach .date strong { display: block; font-size: 14px; color: var(--ink); }
+    #build-river-map .water { position: relative; padding: 11px 4px 11px 18px; min-width: 0; }
+    #build-river-map .water::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 5px solid var(--river); border-radius: 4px; }
+    #build-river-map .water.secondary::before { border-left: 3px solid var(--branch); }
+    #build-river-map .water.not-started::before { display: none; }
+    #build-river-map .work { background: var(--paper); border: 1px solid var(--edge); border-radius: 7px; padding: 8px 10px; }
+    #build-river-map .work .id { color: var(--muted); font-size: 12px; }
+    #build-river-map .work .id b { color: var(--ink); }
+    #build-river-map .work p { margin-top: 3px; }
+    #build-river-map .empty { color: var(--muted); font-size: 12px; padding-top: 6px; }
+    #build-river-map .last { border-bottom: 1px solid var(--rule); }
+    #build-river-map .mouth { display: grid; grid-template-columns: 115px minmax(0,1fr); gap: 12px; }
+    #build-river-map .confluence { width: 100%; height: 68px; display: block; overflow: visible; }
+    #build-river-map .confluence path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    #build-river-map .gulf { background: var(--gulf); border-left: 5px solid var(--river); border-radius: 0 9px 9px 0; padding: 13px 16px; }
+    #build-river-map .gulf .k { color: var(--river); font-size: 11px; letter-spacing: .08em; font-weight: 700; text-transform: uppercase; }
+    #build-river-map .gulf strong { display: block; font-size: 17px; margin: 2px 0; }
+    #build-river-map .gulf span { color: var(--muted); font-size: 12px; }
+    #build-river-map .footnote { color: var(--muted); font-size: 12px; margin-top: 16px; }
+    @media (max-width: 560px) {
+      #build-river-map { padding: 20px 16px 22px; }
+      #build-river-map .legend { grid-template-columns: 1fr; gap: 8px; }
+      #build-river-map .legend .legend-title { display: none; }
+      #build-river-map .reach { grid-template-columns: 82px minmax(0, 1fr); gap: 0 8px; }
+      #build-river-map .reach .date { grid-column: 1; grid-row: 1 / span 2; }
+      #build-river-map .reach .water { grid-column: 2; }
+      #build-river-map .water { padding-top: 8px; padding-bottom: 8px; }
+      #build-river-map .mouth { grid-template-columns: 82px minmax(0,1fr); gap: 8px; }
+    }
+  </style>
+
+  <p class="eyebrow">Roadmap Explorer · illustrative river map</p>
+  <h2>Build 5.1 · Planning insights</h2>
+  <p class="subtitle">Two streams of planned work flowing toward the same build target.</p>
+  <div class="summary"><span><b>6 scheduled items</b> · 2 features</span><span><b>7 sprints</b> from first work to target</span><span>Snapshot: Dec 4, 2026</span></div>
+  <p class="note"><b>SOW connections are invented for this sketch.</b> The sample does not contain an SOW mapping.</p>
+
+  <div class="legend">
+    <div class="legend-title">Sprint / dates</div>
+    <div class="stream-title primary">Main river · F-103<br><span class="sub">Insights team · example SOW 3.2.1 direct, 5.4.3 supporting</span></div>
+    <div class="stream-title secondary">Tributary · F-101<br><span class="sub">Identity team · example SOW 5.4.3 direct</span></div>
+  </div>
+
+  <ol class="reaches" aria-label="Build 5.1 work by sprint and feature">
+    <li class="reach">
+      <div class="date"><strong>S-26.13</strong>Dec 7, 2026 –<br>Jan 1, 2027</div>
+      <div class="water"><div class="work"><div class="id"><b>W-074 · F-103</b> · Planned</div><p>Inventory existing delivery health reports.</p></div></div>
+      <div class="water secondary not-started"><div class="empty">No F-101 work this sprint.</div></div>
+    </li>
+    <li class="reach">
+      <div class="date"><strong>S-27.1</strong>Jan 4 – Jan 29, 2027</div>
+      <div class="water"><div class="empty">No Build 5.1 work scheduled.</div></div>
+      <div class="water secondary not-started"></div>
+    </li>
+    <li class="reach">
+      <div class="date"><strong>S-27.2</strong>Feb 1 – Feb 26, 2027</div>
+      <div class="water"><div class="empty">No Build 5.1 work scheduled.</div></div>
+      <div class="water secondary not-started"></div>
+    </li>
+    <li class="reach">
+      <div class="date"><strong>S-27.3</strong>Mar 1 – Mar 26, 2027</div>
+      <div class="water"><div class="empty">No Build 5.1 work scheduled.</div></div>
+      <div class="water secondary not-started"></div>
+    </li>
+    <li class="reach">
+      <div class="date"><strong>S-27.4</strong>Mar 29 – Apr 23, 2027</div>
+      <div class="water"><div class="work"><div class="id"><b>W-014 · F-103</b> · Planned</div><p>Define dashboard measures and draft the summary layout.</p></div></div>
+      <div class="water secondary"><div class="work"><div class="id"><b>W-013 · F-101</b> · Planned</div><p>Add access change audit history.</p></div></div>
+    </li>
+    <li class="reach">
+      <div class="date"><strong>S-27.5</strong>Apr 26 – May 21, 2027</div>
+      <div class="water"><div class="work"><div class="id"><b>W-015 · F-103</b> · Planned</div><p>Build milestone progress and blocker summaries.</p></div></div>
+      <div class="water secondary"><div class="work"><div class="id"><b>W-016 · F-101</b> · Planned</div><p>Review access policies with administrators.</p></div></div>
+    </li>
+    <li class="reach last">
+      <div class="date"><strong>S-27.6</strong>May 24 – Jun 18, 2027<br><b>Target sprint</b></div>
+      <div class="water"><div class="work"><div class="id"><b>W-017 · F-103</b> · Planned</div><p>Add risk signals and complete dashboard review fixes.</p></div></div>
+      <div class="water secondary"><div class="empty">No F-101 work this sprint.</div></div>
+    </li>
+  </ol>
+
+  <div class="mouth"><span aria-hidden="true"></span><div>
+    <svg class="confluence" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M3 0 C3 38 145 38 145 68" stroke="var(--river)" stroke-width="5"/>
+      <path d="M306 0 C306 25 145 30 145 68" stroke="var(--branch)" stroke-width="3"/>
+    </svg>
+    <div class="gulf"><span class="k">Gulf · build target</span><strong>June 18, 2027 · end of S-27.6</strong><span>6 of 6 items scheduled by target · delivery outlook unknown</span></div>
+  </div></div>
+  <p class="footnote">The channels group work into a build; they do not imply dependencies, continuous activity or completion. Example SOW links are inherited from the feature/build mapping, not assigned directly to an individual item.</p>
+</div>

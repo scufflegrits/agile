@@ -1,0 +1,137 @@
+<div id="build-trail-map" aria-label="A static trail-map concept for the complete Build 5.1 roadmap">
+  <style>
+    #build-trail-map {
+      color-scheme: light dark;
+      --paper: light-dark(#f8f8f2, #17211e);
+      --ink: light-dark(#182c25, #edf4ec);
+      --quiet: light-dark(#496257, #bdcfc1);
+      --line: light-dark(#d5e0d4, #41584d);
+      --trail: light-dark(#397a5f, #87c6a3);
+      --field: light-dark(#edf3e7, #23362c);
+      --task: light-dark(#ffffff, #21302a);
+      --task-edge: light-dark(#d1ddd0, #4b6053);
+      --accent: light-dark(#8a4b22, #efbd88);
+      --sow: light-dark(#eaf0e6, #2a4032);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 28px 30px 30px;
+      box-sizing: border-box;
+    }
+    #build-trail-map * { box-sizing: border-box; }
+    #build-trail-map h2, #build-trail-map h3, #build-trail-map p, #build-trail-map ol { margin: 0; }
+    #build-trail-map .eyebrow { color: var(--quiet); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    #build-trail-map .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    #build-trail-map .head h2 { font-size: 26px; line-height: 1.16; letter-spacing: -.025em; margin: 5px 0 7px; }
+    #build-trail-map .head .subtitle { color: var(--quiet); max-width: 560px; }
+    #build-trail-map .target { min-width: 150px; border-left: 3px solid var(--trail); padding-left: 12px; }
+    #build-trail-map .target strong { display: block; font-size: 16px; font-weight: 650; }
+    #build-trail-map .target span { color: var(--quiet); font-size: 12px; }
+    #build-trail-map .summary { display: flex; flex-wrap: wrap; gap: 7px 24px; margin-top: 18px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--quiet); font-size: 13px; }
+    #build-trail-map .summary b { color: var(--ink); font-weight: 650; }
+    #build-trail-map .notice { margin: 17px 0 6px; color: var(--quiet); font-size: 12px; }
+    #build-trail-map .notice b { color: var(--ink); }
+    #build-trail-map .trail { padding: 0; list-style: none; }
+    #build-trail-map .step { display: grid; grid-template-columns: 64px 148px minmax(0, 1fr); gap: 0 12px; align-items: center; min-height: 148px; border-bottom: 1px solid var(--line); }
+    #build-trail-map .step.has-two { min-height: 196px; }
+    #build-trail-map .rail { position: relative; align-self: stretch; min-height: 100%; }
+    #build-trail-map .rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #build-trail-map .rail path { fill: none; stroke: var(--trail); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    #build-trail-map .step:nth-child(even) .rail svg { transform: scaleX(-1); }
+    #build-trail-map .rail::after { content: ''; position: absolute; top: 50%; left: 50%; width: 15px; height: 15px; transform: translate(-50%, -50%); border: 3px solid var(--trail); border-radius: 50%; background: var(--paper); }
+    #build-trail-map .step.with-work .rail::after { background: var(--trail); box-shadow: 0 0 0 3px var(--paper); }
+    #build-trail-map .stage { align-self: center; padding: 12px 0; }
+    #build-trail-map .stage h3 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+    #build-trail-map .stage .date { color: var(--quiet); font-size: 12px; display: block; margin-top: 4px; }
+    #build-trail-map .stage .kind { color: var(--trail); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; margin-bottom: 4px; }
+    #build-trail-map .items { padding: 12px 0; display: grid; gap: 8px; min-width: 0; }
+    #build-trail-map .item { background: var(--task); border: 1px solid var(--task-edge); border-radius: 8px; padding: 9px 11px; }
+    #build-trail-map .item .meta { font-size: 12px; color: var(--quiet); }
+    #build-trail-map .item .meta strong { color: var(--ink); font-weight: 700; }
+    #build-trail-map .item p { margin: 2px 0 4px; }
+    #build-trail-map .item .sow { display: block; color: var(--quiet); font-size: 11.5px; line-height: 1.4; }
+    #build-trail-map .item .sow b { color: var(--ink); font-weight: 650; }
+    #build-trail-map .empty { color: var(--quiet); font-size: 13px; padding: 12px 0; }
+    #build-trail-map .finish { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; padding-top: 0; }
+    #build-trail-map .finish .tail { height: 34px; position: relative; }
+    #build-trail-map .finish .tail::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 3px solid var(--trail); }
+    #build-trail-map .finish .tail::after { content: ''; position: absolute; left: 50%; bottom: -3px; transform: translateX(-50%); width: 12px; height: 12px; background: var(--accent); border: 3px solid var(--paper); border-radius: 2px; box-shadow: 0 0 0 2px var(--accent); }
+    #build-trail-map .finish .label { padding-top: 19px; }
+    #build-trail-map .finish strong { color: var(--accent); }
+    #build-trail-map .finish .label span { color: var(--quiet); font-size: 12px; display: block; }
+    #build-trail-map .key { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 12px; }
+    #build-trail-map .key b { color: var(--ink); }
+    @media (max-width: 560px) {
+      #build-trail-map { padding: 20px 16px 22px; }
+      #build-trail-map .head { display: block; }
+      #build-trail-map .target { margin-top: 13px; }
+      #build-trail-map .step { grid-template-columns: 46px minmax(0, 1fr); gap: 0 10px; min-height: 0; }
+      #build-trail-map .step.has-two { min-height: 0; }
+      #build-trail-map .rail { grid-column: 1; grid-row: 1 / span 2; }
+      #build-trail-map .stage { grid-column: 2; padding: 18px 0 2px; }
+      #build-trail-map .items, #build-trail-map .empty { grid-column: 2; padding: 6px 0 16px; }
+      #build-trail-map .finish { grid-template-columns: 46px 1fr; gap: 10px; }
+    }
+  </style>
+
+  <div class="head">
+    <div>
+      <p class="eyebrow">Roadmap Explorer · example build trail</p>
+      <h2>Build 5.1 · Planning insights</h2>
+      <p class="subtitle">The complete scheduled path, from the first sprint with work through the target.</p>
+    </div>
+    <div class="target"><span>BUILD TARGET · END OF S-27.6</span><strong>June 18, 2027</strong><span>Delivery outlook unknown</span></div>
+  </div>
+
+  <div class="summary"><span><b>7 sprints</b> in the route</span><span><b>6 work items</b> · 2 features</span><span><b>0 unscheduled</b></span><span>Snapshot: Dec 4, 2026</span></div>
+  <p class="notice"><b>SOW labels below are illustrative.</b> The sample plan does not contain an SOW mapping.</p>
+
+  <ol class="trail" aria-label="Seven sprints from the first scheduled work to the target sprint">
+    <li class="step with-work">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><span class="kind">Trailhead</span><h3>S-26.13</h3><span class="date">Dec 7, 2026 –<br>Jan 1, 2027</span></div>
+      <div class="items"><div class="item"><div class="meta"><strong>W-074 · F-103</strong> · Insights team · Planned</div><p>Inventory existing delivery health reports.</p><span class="sow"><b>Example SOW:</b> 3.2.1 direct · 5.4.3 supporting<br>Both inherited from F-103 / Build 5.1</span></div></div>
+    </li>
+    <li class="step">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><h3>S-27.1</h3><span class="date">Jan 4 – Jan 29, 2027</span></div>
+      <div class="empty">No Build 5.1 work scheduled.</div>
+    </li>
+    <li class="step">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><h3>S-27.2</h3><span class="date">Feb 1 – Feb 26, 2027</span></div>
+      <div class="empty">No Build 5.1 work scheduled.</div>
+    </li>
+    <li class="step">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><h3>S-27.3</h3><span class="date">Mar 1 – Mar 26, 2027</span></div>
+      <div class="empty">No Build 5.1 work scheduled.</div>
+    </li>
+    <li class="step with-work has-two">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><h3>S-27.4</h3><span class="date">Mar 29 – Apr 23, 2027</span></div>
+      <div class="items">
+        <div class="item"><div class="meta"><strong>W-013 · F-101</strong> · Identity team · Planned</div><p>Add access change audit history.</p><span class="sow"><b>Example SOW:</b> 5.4.3 direct<br>Inherited from F-101 / Build 5.1</span></div>
+        <div class="item"><div class="meta"><strong>W-014 · F-103</strong> · Insights team · Planned</div><p>Define dashboard measures and draft the summary layout.</p><span class="sow"><b>Example SOW:</b> 3.2.1 direct · 5.4.3 supporting<br>Both inherited from F-103 / Build 5.1</span></div>
+      </div>
+    </li>
+    <li class="step with-work has-two">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><h3>S-27.5</h3><span class="date">Apr 26 – May 21, 2027</span></div>
+      <div class="items">
+        <div class="item"><div class="meta"><strong>W-016 · F-101</strong> · Identity team · Planned</div><p>Review access policies with administrators.</p><span class="sow"><b>Example SOW:</b> 5.4.3 direct<br>Inherited from F-101 / Build 5.1</span></div>
+        <div class="item"><div class="meta"><strong>W-015 · F-103</strong> · Insights team · Planned</div><p>Build milestone progress and blocker summaries.</p><span class="sow"><b>Example SOW:</b> 3.2.1 direct · 5.4.3 supporting<br>Both inherited from F-103 / Build 5.1</span></div>
+      </div>
+    </li>
+    <li class="step with-work">
+      <div class="rail" aria-hidden="true"><svg viewBox="0 0 76 100" preserveAspectRatio="none"><path d="M38 0 C38 13 18 29 38 50 C58 71 38 87 38 100"/></svg></div>
+      <div class="stage"><span class="kind">Target sprint</span><h3>S-27.6</h3><span class="date">May 24 – Jun 18, 2027</span></div>
+      <div class="items"><div class="item"><div class="meta"><strong>W-017 · F-103</strong> · Insights team · Planned</div><p>Add risk signals and complete dashboard review fixes.</p><span class="sow"><b>Example SOW:</b> 3.2.1 direct · 5.4.3 supporting<br>Both inherited from F-103 / Build 5.1</span></div></div>
+    </li>
+  </ol>
+
+  <div class="finish"><div class="tail" aria-hidden="true"></div><div class="label"><strong>Target · Jun 18, 2027</strong><span>End of S-27.6 · all six items are scheduled by the target</span></div></div>
+  <p class="key"><b>Reading the trail:</b> Each waypoint is a sprint; work beside it is planned for that sprint. The path shows time order, not dependencies or completion. SOW labels describe illustrative feature/build mappings inherited by each item.</p>
+</div>
