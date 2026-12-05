@@ -8,6 +8,7 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `generate-fixtures.py` | Source of truth for the fictional sample data. Checks it and writes `sample-build-plan.md`, `sample-sprint-plan.md`, and `sample-sprint-grid.csv` (the same work shaped like the real spreadsheet). The validator does not read the grid yet. |
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
+| `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop and phone width) for a quick visual check. |
 | `inspect-grid.py` | Summarizes a sprint grid CSV: items and builds per row, sprints with more than one build in flight, and cells missing a `<build> \| ` prefix. A quick look-around aid, not the importer. |
 | `check-links.py` | Checks relative links and `#anchors` in the project's Markdown files (skipping `private/`). |
 | `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
@@ -25,6 +26,7 @@ python3 -m unittest discover tools                 # run the tests
 python3 tools/generate-fixtures.py --force         # regenerate the fixtures in the project root
 python3 tools/make-broken-fixture.py               # then refresh the broken copy
 python3 tools/export-prototype.py                  # rebuild prototype/*.html from prototype/canvas/
+python3 tools/screenshot-prototype.py               # then look at them (needs chromium)
 
 python3 tools/inspect-grid.py                      # summarize the sprint grid
 python3 tools/list-dependencies.py                 # review dependency pairs
@@ -48,7 +50,7 @@ python3 tools/check-links.py                       # check links in the docs
 | `work-after-build` | Scheduled work ends on or before its build's target date. |
 | `dependency`, `dependency-cycle` | No self-dependencies. Scheduled work depends only on work in earlier sprints. There are no cycles. |
 | `status` | Statuses come from the vocabulary in `agile-roadmap.md`. |
-| `status-date`, `status-build` | Nothing is Done or In progress before its sprint starts or without a sprint. A Released build has passed its target date, and all its work is Done. |
+| `status-date`, `status-build` | Nothing is Past, Current, Done, or In progress before its sprint starts or without a sprint. A Released build has passed its target date, and all its work is Past (or Done, if a source reports progress). |
 
 **Warnings** flag things to review: exit status 0 unless `--strict`.
 
@@ -58,7 +60,7 @@ python3 tools/check-links.py                       # check links in the docs
 | `sprint-order` | Rows are listed in date order. |
 | `build-order` | Build versions increase with target date. |
 | `work-before-prev-build` | Work finishes before the feature's previous build, so it may belong to that build. |
-| `status-date`, `status-build` | Statuses are stale for the as-of date, or work is more committed than its build (e.g. Planned work in a Proposed build). |
+| `status-date`, `status-build` | Statuses are stale for the as-of date (e.g. Planned in a sprint that has ended, where Past is expected), or work is more committed than its build (e.g. Planned work in a Proposed build). |
 | `coverage`, `empty-sprint` | Missing goals and descriptions; scope with no scheduled work; sprints with no work. |
 
 Statuses are checked against `--today`, else the sprint plan's `As of` date, else the current date. Rows with errors are still checked where possible. Reports that would only repeat an earlier problem are suppressed. For example, a sprint with an invalid date does not also trigger numbering or dependency-order errors.
@@ -67,3 +69,4 @@ Statuses are checked against `--today`, else the sprint plan's `As of` date, els
 
 - The generator is the source of truth for the sample data. Make changes there and regenerate rather than editing the Markdown by hand, or the next `--force` run will overwrite your edits. Run `validate.py` afterwards. `test_validate.py` fails if `fixtures/broken/` is out of date.
 - Sprint dates follow the calendar rule in the generator (4-week sprints anchored on 2026-01-05). Statuses are computed against a fixed as-of date (2026-12-04).
+- Work statuses describe the **schedule**, not progress: `Past`, `Current`, `Planned`, `Proposed`. The spreadsheet records no progress, so `Done` and `In progress` are accepted only for data from a source that reports it, such as a Jira export.

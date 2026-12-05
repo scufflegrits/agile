@@ -17,7 +17,7 @@ A copy of the sample build and sprint plans with deliberate mistakes. Generated 
 | sample-sprint-plan.md | error | unknown-ref | W-055 depends on a work item that does not exist |
 | sample-sprint-plan.md | error | dependency-cycle | W-071 and W-072 depend on each other (part 1) |
 | sample-sprint-plan.md | (same) | (same) | W-071 and W-072 depend on each other (part 2) |
-| sample-sprint-plan.md | error | status-date | W-009 is Done in a sprint that has not started |
+| sample-sprint-plan.md | error | status-date | W-009 is Past in a sprint that has not started |
 | sample-sprint-plan.md | warning | status-date | W-003 is still Planned in a sprint that has ended |
 | sample-sprint-plan.md | error | duplicate-id | W-010 is used twice (W-011 was renumbered) |
 | sample-sprint-plan.md | error | structure | W-070 row is missing a cell |

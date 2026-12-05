@@ -30,7 +30,8 @@ Help planners and management see how sprint work adds up to builds: follow one f
 - **Formats:** the grid CSV is the phase 1 input. Markdown tables are the snapshot and fixture format.
 - **Hosting:** a local standard-library Python server (opening the page from disk can't load data, save, or run the validator). For sharing, a static page exported per snapshot, behind nginx or Caddy with access control.
 - **CodeMirror moves to phase 2,** as a secondary source pane once the tool's files are the source of truth. Structured controls make changes. Tabulator is held in reserve for bulk edits. Markdown visual editors and Monaco are rejected (see the plan's editor table).
-- **Status vocabulary:** builds `Released / In progress / Planned / Proposed`; work `Done / In progress / Planned / Proposed`. Future work is Planned when its build is Planned or In progress, otherwise Proposed. In imports, statuses are derived from the import date and build status.
+- **Status vocabulary:** builds `Released / In progress / Planned / Proposed`. Work statuses describe the schedule, not progress: `Past / Current / Planned / Proposed`. Future work is Planned when its build is Planned or In progress, otherwise Proposed. `Done` and `In progress` only when a source reports progress (e.g. Jira).
+- **Roadmap emphasis (from the second prototype review):** open on the build view with an overview strip of all builds; a ranked list of plan signals above each view (rules in the plan; a gap of 6 or more sprints is the agreed default); targets on the time axis; wording that states schedule facts, never delivery forecasts. Build targets always fall on sprint ends (confirmed).
 - **Positioning against Jira:** don't compete on capacity, dependencies, or scenarios. The edge is a simple feature-to-build view with explicit sprints, consistency checks, and access without Jira licenses.
 
 ## Sample data caveats

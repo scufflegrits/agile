@@ -22,9 +22,13 @@ import sys
 from collections import defaultdict
 
 BUILD_STATUSES = ("Released", "In progress", "Planned", "Proposed")
-WORK_STATUSES = ("Done", "In progress", "Planned", "Proposed")
+# Schedule statuses (Past, Current, Planned, Proposed) are derived from sprint
+# dates and the build's status; they say nothing about progress. Done and In
+# progress are allowed only when a source actually reports progress (e.g. Jira).
+WORK_STATUSES = ("Past", "Current", "Planned", "Proposed", "Done", "In progress")
+SCHEDULED_OR_DONE = ("Past", "Current", "Done", "In progress")
 # How committed a status is; work should not be more committed than its build.
-COMMITMENT = {"Proposed": 0, "Planned": 1, "In progress": 2, "Done": 2, "Released": 2}
+COMMITMENT = {"Proposed": 0, "Planned": 1, "Past": 2, "Current": 2, "In progress": 2, "Done": 2, "Released": 2}
 
 BUILD_FILE, SPRINT_FILE = "sample-build-plan.md", "sample-sprint-plan.md"
 
@@ -342,20 +346,20 @@ def validate(build_path, sprint_path, today=None):
                         warn(r, "work-before-prev-build",
                              f"{wid} finishes in {sid} (ends {end}), before {fid}'s previous build, {prev} "
                              f"({target[prev]}); should it count toward {prev}?")
-            if end < today and status in ("Planned", "Proposed", "In progress"):
-                warn(r, "status-date", f"{wid} is {status} but {sid} ended on {end}")
-            elif start <= today <= end and status in ("Planned", "Proposed"):
-                warn(r, "status-date", f"{wid} is {status} but {sid} is the current sprint")
-            elif start > today and status in ("Done", "In progress"):
+            if end < today and status in ("Planned", "Proposed", "Current", "In progress"):
+                warn(r, "status-date", f"{wid} is {status} but {sid} ended on {end}; expected Past (or Done, if progress is known)")
+            elif start <= today <= end and status in ("Planned", "Proposed", "Past"):
+                warn(r, "status-date", f"{wid} is {status} but {sid} is the current sprint; expected Current")
+            elif start > today and status in SCHEDULED_OR_DONE:
                 err(r, "status-date", f"{wid} is {status} but {sid} has not started (starts {start})")
-        elif not sid and status in ("Done", "In progress"):
+        elif not sid and status in SCHEDULED_OR_DONE:
             err(r, "status-date", f"{wid} is {status} but has no sprint")
 
         b = builds.get(bid)
         if b and status in COMMITMENT and b["Status"] in COMMITMENT:
             if COMMITMENT[status] > COMMITMENT[b["Status"]]:
                 warn(r, "status-build", f"{wid} is {status} but {bid} is only {b['Status']}")
-            if b["Status"] == "Released" and status != "Done":
+            if b["Status"] == "Released" and status not in ("Done", "Past"):
                 err(r, "status-build", f"{wid} is {status} but {bid} is Released")
 
     # Dependencies: known, not self, earlier sprint, acyclic.

@@ -46,11 +46,12 @@ The tool should answer:
 
 ## Proposed experience (phase 1)
 
-1. **Choose a feature or a build.** Pick from a short searchable list. The feature view shows its path across sprints. The build view shows all work feeding that build across every row.
-2. **Follow the path.** Show contributions on a sprint timeline, each labeled with its build (builds overlap, so color alone is not enough). Include a today marker, a compact status legend, the build's target date, and an Unscheduled area.
-3. **Preview a move.** Move one work item to another sprint and see the changed path and any warnings, such as missing the build's target date. Nothing is saved in phase 1.
+1. **Start from the builds.** The page opens on the build view: an overview strip of all builds against time, then the selected build in detail. Management's questions usually start with a build or a change, not a feature.
+2. **Read the plan signals first.** Above the timeline, a short list of things worth a look (see Plan signals), each stating the rule that raised it.
+3. **Follow the path.** Show contributions on a sprint timeline, each labeled with its build (builds overlap, so color alone is not enough). Include a today marker, a compact status legend, the build's target date on the time axis, and an Unscheduled area. Switch between a build and its features, or a feature and its builds, keeping the selection and time range.
+4. **Preview a move.** Move one work item to another sprint and see the changed path and any warnings, such as missing the build's target date. Nothing is saved in phase 1.
 
-Supporting views: what changed since the last import, the validation report, and a table/list alternative for accessibility. Avoid growing it into a dashboard.
+Supporting views: what changed since the last import, the validation report, a sprint view (what each sprint works on across builds, without implying team load), and a table/list alternative for accessibility. Avoid growing it into a dashboard.
 
 ## MVP scope (phase 1)
 
@@ -58,7 +59,8 @@ Supporting views: what changed since the last import, the validation report, and
 
 - **A grid importer:** CSV export of the sprint spreadsheet to a snapshot, splitting cells into build and description.
 - **Validation of every import,** with problems reported by sprint column and feature row (for example, unknown build or malformed cell).
-- **Feature view and build view** on a sprint timeline, with build labels, a today marker, a status legend, and an Unscheduled area.
+- **Build view (the default) and feature view** on a sprint timeline, with build labels, a today marker, a status legend, the target on the time axis, and an Unscheduled area, plus an overview strip of all builds.
+- **Plan signals** above each view (see Plan signals).
 - **Snapshots** kept per import, plus a comparison of any two.
 - **A move preview** with warnings; not saved.
 - **A table/list view** as an accessible alternative.
@@ -90,7 +92,7 @@ Keep entities separate and connect them with stable IDs. A feature may appear in
 - **Feature:** `id`, `name`, `project`, `owner_team`, `summary`. *(Features table)* Status is derived from builds and work, not stored.
 - **Build scope:** `build_id`, `feature_id`, `scope`. *(Build scope table)* One row per feature slice delivered in a build.
 - **Sprint:** `id`, `label`, `start_date`, `end_date`, `goal`. *(Sprints sheet)*
-- **Work item:** `id`, `sprint_id` (blank = unscheduled), `feature_id`, `build_id`, `description`, `status`, `depends_on`. *(Work items sheet)*
+- **Work item:** `id`, `sprint_id` (blank = unscheduled), `feature_id`, `build_id`, `description`, `status`, `depends_on`. *(Work items sheet)* Imported items also keep their **source**: spreadsheet row number, column header, and the original cell text. The row number locates the cell even when a Feature ID is missing or duplicated.
 - **Snapshot:** `source_file`, `imported_at`, `as_of`. Phase 1 addition.
 
 **Grid-to-model mapping.**
@@ -105,7 +107,7 @@ Keep entities separate and connect them with stable IDs. A feature may appear in
 The grid carries no work item IDs, statuses, or dependencies:
 
 - **IDs:** the importer assigns them.
-- **Statuses:** derived on import from the import date, sprint dates, and build status.
+- **Statuses:** derived on import from the import date, sprint dates, and build status. They describe the schedule, not progress (see Status vocabulary).
 - **Dependencies:** the real spreadsheet isn't known to record any. Dependency rules and warnings apply only when the data includes them. The sample data does, to exercise them. Without them, the move preview warns about build target dates, and SOW dates if SOW mapping is added.
 
 **Matching items between imports.** Match on a stable ID whenever the data has one (a Jira key, or an ID column if the spreadsheet gains one). Otherwise match on feature, build, and description. Each item is then classified as:
@@ -119,11 +121,15 @@ The grid carries no work item IDs, statuses, or dependencies:
 **Status vocabulary.**
 
 - **Builds:** `Released`, `In progress`, `Planned`, or `Proposed`.
-- **Work items:** `Done`, `In progress`, `Planned`, or `Proposed`.
+- **Work items** describe the **schedule**, not progress, because the spreadsheet records no progress:
+  - `Past`: its sprint has ended. This does not mean the work was done.
+  - `Current`: its sprint includes the import date.
+  - `Planned`: future work for a build that is Planned or In progress.
+  - `Proposed`: future work for a Proposed build, and all unscheduled work.
 
-Future work is `Planned` when its build is Planned or In progress, and `Proposed` otherwise.
+`Done` and `In progress` are reserved for a source that actually reports progress, such as the optional Jira corroboration. The views say where each status comes from, and show `Unknown` where nothing supplies one.
 
-**Sample calendar rule.** Sprints are 4 weeks long and run back to back (Monday start, Friday end of week 4), anchored on 2026-01-05. The label `YY.N` uses the year of the sprint's start date: usually 13 sprints per year, but 14 in 2029. A build's target date is the end date of its final sprint. Build versions are unrelated to sprint labels. This is a stand-in until the real convention is confirmed.
+**Sample calendar rule.** Sprints are 4 weeks long and run back to back (Monday start, Friday end of week 4), anchored on 2026-01-05. The label `YY.N` uses the year of the sprint's start date: usually 13 sprints per year, but 14 in 2029. A build's target date is the end date of its final sprint; **this part is confirmed for the real build document** (Dec 4, 2026). Build versions are unrelated to sprint labels. The rest of the rule is a stand-in until the real convention is confirmed.
 
 **Integrity rules** (enforced by [`tools/validate.py`](tools/README.md#validator-rules)):
 
@@ -145,18 +151,41 @@ Future work is `Planned` when its build is Planned or In progress, and `Proposed
   - the SOW sections each sprint works on, e.g. "S-27.5: 3.2.1 (direct), 5.4.3 (supporting)";
   - an SOW view: each section with the features, builds, and sprints feeding it, direct and supporting shown apart;
   - coverage checks: sections with no work, and work linked to no section (a warning, since some work legitimately has none).
+- **Inherited or assigned.** Wherever a section link appears on an item or sprint, say whether it is inherited from the feature (or feature and build) or assigned to that specific item, so nobody reads a feature-level mapping as a claim about one cell.
+- **Where it would appear:** a collapsible "SOW coverage" line on the sprint view (e.g. "3.2.1 direct; 5.4.3 supporting", with links to the contributing work), the sections listed in an item's detail panel, and a separate SOW view. Not on every timeline card.
 - **Contract dates.** If SOW sections carry due dates, the validator and move preview can flag work landing after them: a second deadline beside build targets.
 - **Revisions.** Each snapshot records which version of the SOW map it used. A revised SOW shows up as a change, like any other.
 
+## Plan signals
+
+A roadmap view should surface what deserves a look, ahead of individual work items. Each view starts with a short, ranked list of **plan signals**. Each signal states the rule that raised it and links to the items involved. Signals are **informational**, not risks: planners may have intended a gap or a late sprint, and the view must not call it a problem automatically.
+
+| Signal | Rule |
+|---|---|
+| Work after target | Scheduled work ends after its build's target date. |
+| No slack before target | A build's last planned work is in its target sprint. |
+| Long gap | A feature has 6 or more sprints between planned work (a setting; 6 is the agreed default). |
+| Scoped, no work | A feature is scoped in a build but has no scheduled work for it. |
+| Excluded cells | Cells in this import couldn't be read (e.g. a misspelled build) and are missing from the views until fixed. Shown on every view they would affect, so a build never looks more complete than it is. |
+| Changed since last import | Items that moved, especially toward or past a target, or into the target sprint. |
+| Unscheduled | Work for the build with no sprint yet. |
+
+Wording is careful about what the data can say. "6 of 6 scheduled by target" is a schedule fact; the spreadsheet can't tell whether the work will be finished, so the views never say "will make its target".
+
 ## Visualization direction
 
-- **Layout:** a horizontal time axis with sprints as columns.
+- **Layout:** a horizontal time axis with sprints as columns. The build view is the default.
+- **Overview strip:** all builds against time, each with its span of work and its target, above the detailed grid. It gives the direction at a glance and is the way into a build.
+- **Targets on the time axis:** a labeled vertical marker at the target date, which is always a sprint end. Keep columns after the target, so work scheduled after it appears in context with a text warning ("Scheduled after target").
+- **Collapsed gaps:** runs of sprints with no work for the selection collapse into narrow columns, but the duration is prominent ("No F-103 work · 17 sprints"), they can expand, and they still show today, targets, and other builds' work that falls inside them.
 - **Feature view:** the selected feature is a highlighted path. Its builds and their target dates are shown above the sprints.
 - **Build view:** all rows' contributions to the selected build, grouped by feature or team, with the target date as a vertical line.
 - **Markers:** each contribution is a card or marker with a **text build label**, and status is never shown by color alone. Clicking one shows the sprint goal and the work.
 - **Today and Unscheduled:** mark today; work with no sprint goes in a visible Unscheduled area.
 - **Long range:** keep near-term detail useful, and show far-future work as lightweight proposed placeholders.
-- **Accessibility:** a keyboard-accessible table/list view. When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
+- **Changes:** lead with the planning consequence ("moved one sprint later; now in the target sprint"), then the detail.
+- **Other builds' work** in the same sprints is context, not a capacity warning, and says so.
+- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details. Each card's accessible name includes its item, feature, build, sprint, and status. Focused cards scroll clear of the sticky lane labels. When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
 - **Legibility:** test early. 50+ sprint columns need zoom levels (build overview, sprint overview, feature detail).
 
 ## Technical approach
@@ -253,7 +282,8 @@ Re-check licenses and maintenance status before adopting any of these.
 These are provisional; refine them with management's answers from `research-jira.md`.
 
 - A planner can pick a feature and see all its sprint contributions and the builds they serve, at a glance.
-- A manager can pick a build and see all work feeding it across teams, and whether it finishes by the target date.
+- A manager can pick a build and see all work feeding it across teams, and whether it is all scheduled by the target date (a schedule fact, not a delivery forecast).
+- The plan signals point to real questions planners want to discuss, not noise.
 - After a re-import, anyone can see what changed since the last import.
 - Inconsistencies in the spreadsheet (unknown builds, malformed cells, work after a build's target) are reported with their row and sprint.
 - A planner can preview a move and understand its effect from a short summary.
@@ -268,7 +298,7 @@ The fixtures are fictional, internally consistent, and generated by `tools/gener
 - [`sample-sprint-plan.md`](sample-sprint-plan.md) is the normalized form, what a snapshot looks like. It holds 51 sprints (S-26.10 to S-30.7) and 78 work items, including 3 unscheduled items and cross-feature dependencies. It also includes early research toward later builds, so six sprints have work for two builds at once.
 - [`sample-sprint-grid.csv`](sample-sprint-grid.csv) is the same work shaped like the real planning spreadsheet: one row per feature (Feature ID, Feature, Project, Team), one column per sprint plus Unscheduled, and cells reading `Build 5.0 | description`. It is the test input for the phase 1 importer.
 
-Statuses are a snapshot as of 2026-12-04: sprints 26.10 and 26.11 are Done, 26.12 is In progress, and future work is Planned or Proposed according to its build. Replace the fixtures with a validated slice of real planning data before using the views for decisions.
+Statuses are a snapshot as of 2026-12-04: work in sprints 26.10 and 26.11 is Past, 26.12 is Current, and future work is Planned or Proposed according to its build. Replace the fixtures with a validated slice of real planning data before using the views for decisions.
 
 ## Open questions
 

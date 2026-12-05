@@ -149,6 +149,16 @@ class TargetedRules(FixtureCase):
         self.mutate(S, "| W-013 | S-27.4 |", "| W-013 | S-27.3 |")
         self.assertIssue(self.run_validate(), "warning", "work-before-prev-build", "W-013")
 
+    def test_schedule_status_must_match_sprint_dates(self):
+        self.mutate(S, "| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Past |",
+                    "| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Current |")
+        self.assertIssue(self.run_validate(), "warning", "status-date", "W-001 is Current but S-26.10 ended")
+
+    def test_progress_status_allowed_when_reported(self):
+        self.mutate(S, "| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Past |",
+                    "| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Done |")
+        self.assertEqual([str(i) for i in self.run_validate()], [])
+
     def test_self_dependency(self):
         self.mutate(S, "| Proposed | W-062 |\n\n", "| Proposed | W-073 |\n\n")
         self.assertIssue(self.run_validate(), "error", "dependency", "W-073 depends on itself")

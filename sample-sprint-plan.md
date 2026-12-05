@@ -9,7 +9,7 @@
 - **Sprint IDs** are `S-` plus the label, e.g. `S-27.4`.
 - **Range:** this sheet covers `26.10` through `30.7`. Earlier 2026 sprints are omitted.
 - **As of:** 2026-12-04. Statuses are a snapshot taken on this date.
-- **Status:** `Done` (sprint ended), `In progress` (sprint includes the as-of date), `Planned` (future work for a Planned or In progress build), `Proposed` (future work for a Proposed build, and all unscheduled work).
+- **Status** describes the schedule, not progress (the spreadsheet records no progress): `Past` (sprint ended), `Current` (sprint includes the as-of date), `Planned` (future work for a Planned or In progress build), `Proposed` (future work for a Proposed build, and all unscheduled work). `Done` and `In progress` are reserved for a source that reports progress, such as Jira.
 - **Work items** each name a feature and the build they deliver toward. A blank sprint means the item is **unscheduled**. Rows are in sprint order; IDs are stable and need not be sequential.
 - **Spreadsheet view:** [`sample-sprint-grid.csv`](sample-sprint-grid.csv) shows the same work shaped like the planning spreadsheet.
 - **Depends on** lists work item IDs that must finish in an earlier sprint.
@@ -74,11 +74,11 @@
 
 | Work item | Sprint | Feature | Build | Description | Status | Depends on |
 |---|---|---|---|---|---|---|
-| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Done |  |
-| W-002 | S-26.11 | F-101 | Build 5.0 | Test role names and permission boundaries with workspace administrators. | Done | W-001 |
-| W-003 | S-26.11 | F-102 | Build 5.0 | Interview new teams about first-run project setup. | Done |  |
-| W-004 | S-26.12 | F-101 | Build 5.0 | Document access decisions, edge cases, and acceptance criteria. | In progress | W-002 |
-| W-005 | S-26.12 | F-102 | Build 5.0 | Sketch first-run project setup and identify required defaults. | In progress | W-003 |
+| W-001 | S-26.10 | F-101 | Build 5.0 | Map team roles and access rules; agree on the initial policy model. | Past |  |
+| W-002 | S-26.11 | F-101 | Build 5.0 | Test role names and permission boundaries with workspace administrators. | Past | W-001 |
+| W-003 | S-26.11 | F-102 | Build 5.0 | Interview new teams about first-run project setup. | Past |  |
+| W-004 | S-26.12 | F-101 | Build 5.0 | Document access decisions, edge cases, and acceptance criteria. | Current | W-002 |
+| W-005 | S-26.12 | F-102 | Build 5.0 | Sketch first-run project setup and identify required defaults. | Current | W-003 |
 | W-006 | S-26.13 | F-101 | Build 5.0 | Add role and policy foundations behind a feature flag. | Planned | W-004 |
 | W-074 | S-26.13 | F-103 | Build 5.1 | Inventory existing delivery health reports. | Planned |  |
 | W-007 | S-27.1 | F-101 | Build 5.0 | Implement role assignment and the team member list. | Planned | W-006 |

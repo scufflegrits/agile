@@ -8,25 +8,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 body{margin:0}
+:focus-visible{outline:3px solid #1F4FBF;outline-offset:2px}
+.conseq{font-weight:600;color:#1A1D23}
+.ctx{font-size:12px;color:#3F4652}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
 a{color:#1F4FBF}a:hover{color:#163A8F}
 .row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 16px;padding:14px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
 .kind{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.hd{padding:8px 10px;border-bottom:1px solid #DADDE3;font-size:12px;line-height:1.3;color:#4B5260;background:#FFFFFF}
+.hd{padding:8px 10px;border-bottom:1px solid #DADDE3;font-size:12px;line-height:1.3;color:#3F4652;background:#FFFFFF}
 .c{min-height:112px;padding:8px;border-left:1px solid #E6E8EC;border-bottom:1px solid #E6E8EC;box-sizing:border-box}
 .today{background:#EEF3FC}
 .gap{background:repeating-linear-gradient(135deg,#F1F2F5 0 6px,#E8EAEE 6px 12px)}
-.lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#4B5260;line-height:1.4}
+.lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#3F4652;line-height:1.4}
 .card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:12px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #C3C8D0;border-radius:6px;padding:7px 8px;cursor:pointer}
 .sel{border:2px solid #1F4FBF;padding:6px 7px;background:#F5F8FF}
-.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#4B5260}
+.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3F4652}
 .st{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;vertical-align:-1px;margin-right:5px;flex:none}
 .st-done{background:#1A1D23}
 .st-prog{background:linear-gradient(90deg,#1A1D23 50%,transparent 50%);border:1.5px solid #1A1D23}
 .st-plan{border:1.5px solid #1A1D23}
-.st-prop{border:1.5px dashed #4B5260}
+.st-prop{border:1.5px dashed #3F4652}
 .tgt{margin-top:8px;font-size:12px;font-weight:600;color:#1A1D23;border-top:2px dashed #1A1D23;padding-top:4px}
 .btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #C3C8D0;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
-.tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#4B5260;text-decoration:none;border-bottom:2px solid transparent}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#3F4652;text-decoration:none;border-bottom:3px solid transparent}
 .tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
 .badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
 .feat{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
@@ -37,16 +41,16 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
   <strong style="font-size: 16px; font-weight: 700">Roadmap Explorer</strong>
-  <span style="font-size: 13px; color: #4B5260; padding: 6px 10px; border: 1px solid #DADDE3; border-radius: 6px">Snapshot: <b style="color: #1A1D23">sprint-grid.csv</b> · imported Dec 4, 2026, 10:30 · read-only</span>
+  <span style="font-size: 13px; color: #3F4652; padding: 6px 10px; border: 1px solid #DADDE3; border-radius: 6px">Snapshot: <b style="color: #1A1D23">sprint-grid.csv</b> · imported Dec 4, 2026, 10:30 · read-only</span>
   <span style="flex: 1 1 0"></span>
   <button class="btn" type="button">Re-import spreadsheet</button>
   <button class="btn" type="button">Export static page</button>
 </header>
 
 <nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
-  <a class="tab" href="feature.html">Feature</a>
   <a class="tab" href="build.html">Build</a>
-  <a class="tab tab-on" href="changes.html" aria-current="page">Changes <span class="badge" style="background: #E8EEFB; color: #1F4FBF">4</span></a>
+  <a class="tab" href="feature.html">Feature</a>
+  <a class="tab tab-on" href="changes.html" aria-current="page">Changes <span class="badge" style="background: #E8EEFB; color: #1F4FBF">5</span></a>
   <a class="tab" href="#validation">Validation <span class="badge">2</span></a>
 </nav>
 
@@ -56,10 +60,10 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 
   <aside style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 8px">
     <div style="font-size: 13px; font-weight: 600">Imports</div>
-    <p style="margin: 0 0 4px; font-size: 12px; color: #4B5260; line-height: 1.5">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet.</p>
-    <button class="feat" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><b>Dec 4, 2026</b> 10:30 · current</span><span style="font-size: 12px; color: #4B5260">78 items · 2 problems</span></button>
-    <button class="feat" type="button"><span><b>Nov 6, 2026</b> 09:12</span><span style="font-size: 12px; color: #4B5260">77 items · 0 problems</span></button>
-    <button class="feat" type="button"><span><b>Oct 9, 2026</b> 14:05</span><span style="font-size: 12px; color: #4B5260">74 items · 1 problem</span></button>
+    <p style="margin: 0 0 4px; font-size: 12px; color: #3F4652; line-height: 1.5">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet.</p>
+    <button class="feat" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><b>Dec 4, 2026</b> 10:30 · current</span><span style="font-size: 12px; color: #3F4652">77 items read · 1 cell excluded · 2 problems</span></button>
+    <button class="feat" type="button"><span><b>Nov 6, 2026</b> 09:12</span><span style="font-size: 12px; color: #3F4652">77 items · 0 problems</span></button>
+    <button class="feat" type="button"><span><b>Oct 9, 2026</b> 14:05</span><span style="font-size: 12px; color: #3F4652">74 items · 1 problem</span></button>
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; margin-top: 12px">Compare current with
       <select style="font: inherit; font-weight: 400; padding: 9px 10px; border: 1px solid #C3C8D0; border-radius: 6px; min-height: 44px"><option>Nov 6, 2026 import</option></select>
     </label>
@@ -68,47 +72,52 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
   <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
     <div>
       <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em">What changed since Nov 6</h1>
-      <p style="margin: 6px 0 0; font-size: 14px; color: #4B5260">2 moved · 1 added · 1 removed. Items are matched by feature, build, and description, so an edited description shows as removed plus added.</p>
+      <p style="margin: 6px 0 0; font-size: 14px; color: #3F4652; line-height: 1.5">2 moved · 1 edited · 1 added · 1 removed. Each change leads with what it means for the plan.</p>
+      <p style="margin: 4px 0 0; font-size: 12px; color: #3F4652; line-height: 1.5">Items are matched by ID when the data has one (such as a Jira key). This spreadsheet has none, so they are matched by feature, build, and description. A changed description in the same sprint is paired by closest text and shown as <b>Edited</b>; check the pairing.</p>
     </div>
 
-    <section aria-label="Changes" style="background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 8px">
+    <section aria-label="Changes" class="panel" style="background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 8px">
       <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px">
-        <button class="btn" type="button" aria-pressed="true" style="border-color: #1F4FBF; color: #1F4FBF; font-weight: 600">All 4</button>
-        <button class="btn" type="button">Affects a build target</button>
+        <button class="btn" type="button" aria-pressed="true" style="border-color: #1F4FBF; color: #1F4FBF; font-weight: 600">All 5</button>
+        <button class="btn" type="button">Affects a build target · 1</button>
         <button class="btn" type="button">By build</button>
       </div>
       <div class="row">
-        <span class="kind" style="color: #1F4FBF">Moved</span>
-        <span><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.<br><span style="color: #4B5260">F-103 · Build 5.1 · <b style="color: #1A1D23">S-27.5 → S-27.6</b> · still ends by target (Jun 18, 2027)</span></span>
+        <span class="kind" style="color: #8A3B08">Moved</span>
+        <span><span class="conseq">One sprint later; now in Build 5.1's target sprint, with no slack.</span><br><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.<br><span class="ctx">F-103 · Build 5.1 · <b style="color: #1A1D23">S-27.5 → S-27.6</b> · still scheduled by the target (Jun 18, 2027) · <a href="build.html">Open Build 5.1</a></span></span>
       </div>
       <div class="row">
         <span class="kind" style="color: #1F4FBF">Moved</span>
-        <span><span class="id">W-075</span> Interview stakeholders about how they read roadmaps today.<br><span style="color: #4B5260">F-104 · Build 5.2 · <b style="color: #1A1D23">S-27.7 → S-27.4</b> · earlier, now overlaps Build 5.1 work</span></span>
+        <span><span class="conseq">Three sprints earlier; Build 5.2 research now runs alongside Build 5.1 work in S-27.4.</span><br><span class="id">W-075</span> Interview stakeholders about how they read roadmaps today.<br><span class="ctx">F-104 · Build 5.2 · <b style="color: #1A1D23">S-27.7 → S-27.4</b> · overlap is context, not a capacity problem</span></span>
+      </div>
+      <div class="row">
+        <span class="kind" style="color: #1F4FBF">Edited</span>
+        <span><span class="conseq">Wording changed; same feature, build, and sprint.</span><br><span class="id">W-019</span> <span class="ctx">S-27.8 · F-104 · Build 5.2 · paired by closest text</span><br><span class="ctx">Was:</span> <span class="id">"Render build milestones from linked planning data."</span><br><span class="ctx">Now:</span> <span class="id">"Render build and sprint milestones from linked planning data."</span><br><a href="#" class="ctx" style="color: #1F4FBF">Not the same item? Show as removed and added</a></span>
       </div>
       <div class="row">
         <span class="kind" style="color: #1A1D23">Added</span>
-        <span><span class="id">W-077</span> Research remote session failure modes with support data.<br><span style="color: #4B5260">F-108 · Build 7.0 · S-28.6</span></span>
+        <span><span class="conseq">New early research for Build 7.0 (Proposed).</span><br><span class="id">W-077</span> Research remote session failure modes with support data.<br><span class="ctx">F-108 · Build 7.0 · S-28.6</span></span>
       </div>
       <div class="row">
-        <span class="kind" style="color: #4B5260">Removed</span>
-        <span>Benchmark diagnostic grouping on large workspaces.<br><span style="color: #4B5260">F-106 · Build 6.0 · was in S-28.2</span></span>
+        <span class="kind" style="color: #1A1D23">Removed</span>
+        <span><span class="conseq">Build 6.0 has one less item for F-106.</span><br>Benchmark diagnostic grouping on large workspaces.<br><span class="ctx">F-106 · Build 6.0 · was in S-28.2</span></span>
       </div>
     </section>
 
     <section id="validation" aria-label="Validation" style="background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 8px">
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 18px">
         <h2 style="margin: 0; font-size: 17px">Problems in this import</h2>
-        <span style="font-size: 13px; color: #4B5260">1 error · 1 warning</span>
+        <span style="font-size: 13px; color: #3F4652">1 error · 1 warning · each is also flagged on the views it affects</span>
         <span style="flex: 1 1 0"></span>
         <button class="btn" type="button">Download report</button>
       </div>
       <div class="row">
         <span class="kind" style="color: #8A3B08">Error</span>
-        <span><b>Row F-104, column S-27.9:</b> build prefix not recognised.<br><span class="id">"Buld 5.2 | Add feature filters, detail panels, and a read-only share mode."</span><br><span style="color: #4B5260">Expected a build from the build document, e.g. "Build 5.2 | …". This item is left out of the views until the cell is fixed.</span></span>
+        <span><b>Row 5 (F-104), column S-27.9:</b> build prefix not recognised.<br><span class="id">"Buld 5.2 | Add feature filters, detail panels, and a read-only share mode."</span><br><span style="color: #3F4652">Expected a build from the build document, e.g. "Build 5.2 | …". This item is left out of the views until the cell is fixed.</span><br><span class="ctx">Affects: <a href="build.html">Build 5.2</a> and <a href="feature.html">F-104</a>, both marked “1 cell excluded”, so they don't look more complete than they are.</span></span>
       </div>
       <div class="row">
-        <span class="kind" style="color: #4B5260">Warning</span>
-        <span><b>Build 8.1 · F-105:</b> scoped in the build document but has no work in any sprint.<br><span style="color: #4B5260">Scope: Team-level workspace view templates. Add the work to the spreadsheet, or remove F-105 from Build 8.1.</span></span>
+        <span class="kind" style="color: #3F4652">Warning</span>
+        <span><b>Build 8.1 · F-105</b> (build document, Build scope table): scoped in the build document but has no work in any sprint.<br><span style="color: #3F4652">Scope: Team-level workspace view templates. Add the work to the spreadsheet, or remove F-105 from Build 8.1.</span></span>
       </div>
     </section>
 

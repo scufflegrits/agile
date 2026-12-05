@@ -215,8 +215,8 @@ BORDER = [b[0] for b in builds]  # builds in version order
 def status(sp, build):
     if sp is None: return "Proposed"
     a, b = SP[sp]
-    if b < TODAY: return "Done"
-    if a <= TODAY <= b: return "In progress"
+    if b < TODAY: return "Past"
+    if a <= TODAY <= b: return "Current"
     return "Planned" if BSTATUS[build] in ("Planned", "In progress") else "Proposed"
 work = []
 for n, (sp, f, b, d, deps) in enumerate(W, 1):
@@ -287,7 +287,7 @@ f"- **Cadence:** sprints are 4 weeks long and run back to back. Each starts on a
 "- **Sprint IDs** are `S-` plus the label, e.g. `S-27.4`.",
 f"- **Range:** this sheet covers `{FIRST}` through `{LAST}`. Earlier 2026 sprints are omitted.",
 f"- **As of:** {fmt(TODAY)}. Statuses are a snapshot taken on this date.",
-f"- **Status:** `Done` (sprint ended), `In progress` (sprint includes the as-of date), `Planned` (future work for a Planned or In progress build), `Proposed` (future work for a Proposed build, and all unscheduled work).",
+f"- **Status** describes the schedule, not progress (the spreadsheet records no progress): `Past` (sprint ended), `Current` (sprint includes the as-of date), `Planned` (future work for a Planned or In progress build), `Proposed` (future work for a Proposed build, and all unscheduled work). `Done` and `In progress` are reserved for a source that reports progress, such as Jira.",
 "- **Work items** each name a feature and the build they deliver toward. A blank sprint means the item is **unscheduled**. Rows are in sprint order; IDs are stable and need not be sequential.",
 "- **Spreadsheet view:** [`sample-sprint-grid.csv`](sample-sprint-grid.csv) shows the same work shaped like the planning spreadsheet.",
 "- **Depends on** lists work item IDs that must finish in an earlier sprint.", "",
