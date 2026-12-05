@@ -2,7 +2,7 @@
 """Check that keyboard focus keeps prototype timeline cards fully visible.
 
 For each standalone prototype page with sideways-scrolling regions
-(prototype/build.html, feature.html, list.html, states.html), loads a temporary copy in headless
+(prototype/build.html, feature.html, list.html, feature-list.html, states.html), loads a temporary copy in headless
 Chromium with a small script that focuses every focusable element inside the
 scrolling region (timelines and the list) in Tab order, forward then backward, and records whether the element
 is fully visible: inside the scroll region and, unless it is part of the sticky
@@ -23,7 +23,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "prototype"))
-PAGES = ["build.html", "feature.html", "list.html", "states.html"]
+PAGES = ["build.html", "feature.html", "list.html", "feature-list.html", "states.html"]
 WIDTH, HEIGHT = 1360, 1000
 
 PROBE = """

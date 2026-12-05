@@ -141,7 +141,7 @@ document.addEventListener('focusin', function (e) {
 
     <section id="excluded" class="ex" aria-labelledby="ex1">
       <div class="ex-hd"><h2 id="ex1">1 · Build 5.2: a cell excluded from the import</h2><span class="flag">⚠ 1 cell excluded</span></div>
-      <p class="ex-note">The notice sits directly under the schedule facts, because those facts are incomplete. It names the cell, says what was left out of the counts, and links to the problem. The timeline keeps a dashed placeholder where the cell sits, so the gap in the plan isn't hidden; the placeholder is not an item and isn't counted.</p>
+      <p class="ex-note">The notice sits directly under the schedule facts, because those facts may be incomplete. The cell's row and sprint are certain; its build isn't, because the build name is what couldn't be read. So the view says it <b>possibly</b> belongs here, from the close match “Buld 5.2”, and never assigns it. The timeline keeps a dashed placeholder where the cell sits; it is not an item and isn't counted. When no build name is close, the cell appears only on its feature's view and in Validation, as “1 cell couldn't be matched to a build”.</p>
       <div>
         <div class="id" style="font-size: 13px">Build 5.2 · Planned · target sprint S-27.10</div>
         <div class="mini-h">Build 5.2 · Roadmap sharing</div>
@@ -149,13 +149,13 @@ document.addEventListener('focusin', function (e) {
     <section aria-label="Build 5.2 at a glance" class="panel">
         <div class="facts">
           <div class="fact"><div class="k">Target</div><div class="v">Oct 8, 2027</div>End of S-27.10 · 44 weeks away</div>
-          <div class="fact"><div class="k">Scheduled by target</div><div class="v">4 of 4 items</div>1 feature · 0 unscheduled<br><span class="flag">+ 1 excluded cell, not counted</span></div>
+          <div class="fact"><div class="k">Scheduled by target</div><div class="v">4 of 4 items</div>1 feature · 0 unscheduled<br><span class="flag">+ 1 excluded cell, possibly for Build 5.2, not counted</span></div>
           <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.10</div>In the target sprint · 0 sprints before target</div>
           <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">2 changes to Build 5.2</div>W-075 moved earlier; W-019 reworded<br><a href="changes.html">5 changes across all builds</a></div>
         </div>
         <div class="notice notice-x">
           <span class="ic flag" aria-hidden="true">⚠</span>
-          <span><b>1 cell excluded from this import, so Build 5.2 may have more work than shown.</b> Row 5 (F-104), column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> The build name isn't recognised, so this work is not counted in the facts above or in the checks. Fix the cell in the spreadsheet and re-import. <a href="changes.html#validation">See it in Validation</a></span>
+          <span><b>1 cell excluded from this import may belong to Build 5.2.</b> Row 5 (F-104), column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> The build name isn't recognised. It is shown here because “Buld 5.2” closely matches Build 5.2: a possible match, not an assignment. It is not counted in the facts above or in the checks. Fix the cell in the spreadsheet and re-import. <a href="changes.html#validation">See it in Validation</a></span>
         </div>
       <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
       </section>
@@ -166,7 +166,7 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Excluded cells</span>
-        <span>1 F-104 cell, in S-27.9; details in the notice above.<br><span class="rule">Rule: cells in this import that couldn't be read are missing from the view until fixed.</span></span>
+        <span>1 F-104 cell in S-27.9, possibly for Build 5.2; details in the notice above.<br><span class="rule">Rule: cells in this import that couldn't be read are missing from the view until fixed.</span></span>
       </div>
       <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
         <summary>4 checks: no findings, on the 4 items that could be read</summary>
@@ -193,7 +193,7 @@ document.addEventListener('focusin', function (e) {
             <div class="lane" role="rowheader"><a href="feature.html" style="font-weight: 700; font-size: 13px">F-104</a> Shared roadmap view<br>Planning team</div>
             <div class="c" role="cell"><button class="card" type="button" aria-label="W-018, F-104, Build 5.2, S-27.7, Planned: Sketch a read-only roadmap view and validate stakeholder needs."><span class="id"><span class="st st-plan"></span>W-018 · Planned</span>Sketch a read-only roadmap view and validate stakeholder needs.</button></div>
             <div class="c" role="cell"><button class="card" type="button" aria-label="W-019, F-104, Build 5.2, S-27.8, Planned: Render build and sprint milestones from linked planning data."><span class="id"><span class="st st-plan"></span>W-019 · Planned</span>Render build and sprint milestones from linked planning data.</button></div>
-            <div class="c" role="cell"><div class="xcell"><span class="flag">⚠ Excluded cell · not counted</span><span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span><span>Row 5, S-27.9. <a href="changes.html#validation">See it in Validation</a></span></div></div>
+            <div class="c" role="cell"><div class="xcell"><span class="flag">⚠ Excluded cell · possibly Build 5.2 · not counted</span><span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span><span>Row 5, S-27.9. <a href="changes.html#validation">See it in Validation</a></span></div></div>
             <div class="c fin" role="cell"><button class="card" type="button" aria-label="W-021, F-104, Build 5.2, S-27.10, the target sprint, Planned: Add keyboard navigation, empty states, and accessibility review fixes."><span class="id"><span class="st st-plan"></span>W-021 · Planned</span>Add keyboard navigation, empty states, and accessibility review fixes.</button></div>
             <div class="c after" role="cell"><span style="font-size: 12px; color: #3F4652">Nothing scheduled after target</span></div>
           </div>
@@ -205,7 +205,7 @@ document.addEventListener('focusin', function (e) {
 
     <section id="excluded-feature" class="ex" aria-labelledby="ex2">
       <div class="ex-hd"><h2 id="ex2">2 · F-104: the same excluded cell, on the feature view</h2><span class="flag">⚠ 1 cell excluded</span></div>
-      <p class="ex-note">The feature view puts the notice under the build tiles, its schedule facts, and marks the affected tile. The timeline placeholder is the same as in example 1.</p>
+      <p class="ex-note">The feature view puts the notice under the build tiles, its schedule facts, and marks the affected tile. Here the feature is certain (row 5 is F-104), so the cell is always shown on F-104's view; only the build lane is a possible match.</p>
       <div>
         <div class="id" style="font-size: 13px">F-104 · Planning project · Planning team</div>
         <div class="mini-h">F-104 · Shared roadmap view</div>
@@ -216,7 +216,7 @@ document.addEventListener('focusin', function (e) {
           <a href="#excluded" class="panel tile" style="border-color: #8A3B08">
             <div style="font-weight: 700; font-size: 15px">Build 5.2 <span style="font-weight: 400; color: #3F4652">Roadmap sharing</span></div>
             <div style="margin: 2px 0 4px">Read-only roadmap with filters, details, and share mode.</div>
-            <div style="color: #3F4652">Target Oct 8, 2027 · Planned<br>4 items, all scheduled by target <span class="flag">+ 1 excluded cell</span><br>F-104's last work here: S-27.10, in the target sprint · 0 sprints before target</div>
+            <div style="color: #3F4652">Target Oct 8, 2027 · Planned<br>4 items, all scheduled by target <span class="flag">+ 1 excluded cell, possibly for this build</span><br>F-104's last work here: S-27.10, in the target sprint · 0 sprints before target</div>
           </a>
           <a href="build.html" class="panel tile">
             <div style="font-weight: 700; font-size: 15px">Build 8.0 <span style="font-weight: 400; color: #3F4652">Long-range planning</span></div>
@@ -226,9 +226,36 @@ document.addEventListener('focusin', function (e) {
         </div>
         <div class="notice notice-x">
           <span class="ic flag" aria-hidden="true">⚠</span>
-          <span><b>1 cell excluded from this import, so F-104's Build 5.2 work may be more than shown.</b> Row 5, column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> Not counted in the Build 5.2 tile or the checks until the cell is fixed. <a href="changes.html#validation">See it in Validation</a></span>
+          <span><b>1 F-104 cell excluded from this import, possibly for Build 5.2.</b> Row 5, column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> Not counted in the Build 5.2 tile or the checks until the cell is fixed. <a href="changes.html#validation">See it in Validation</a></span>
         </div>
       </section>
+      <div>
+        <div class="scroll panel" role="region" aria-label="F-104 work by build and sprint, S-27.7 to S-29.9. Scroll sideways for later sprints." tabindex="0">
+          <div class="tl" role="table" aria-label="F-104 work by build and sprint, S-27.7 to S-29.9" style="--n: 5">
+            <div class="r" role="row">
+              <div class="hd lane" role="columnheader" style="font-weight: 600; color: #1A1D23">Build lane</div>
+              <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.7</b><br>Jun 21 – Jul 16</div>
+              <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.8</b><br>Jul 19 – Aug 13</div>
+              <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.9</b><br>Aug 16 – Sep 10</div>
+              <div class="hd fin" role="columnheader"><b style="color: #1A1D23">S-27.10</b> · Build 5.2 target sprint<br>Sep 13 – Oct 8</div>
+              <div class="hd gap" role="columnheader"><span class="gap-hd">No F-104 work</span><br>25 sprints<br>27.11–29.9</div>
+            </div>
+            <div class="r" role="row">
+              <div class="lane" role="rowheader"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 5.2</a> Roadmap sharing<br>Target Oct 8, 2027</div>
+              <div class="c" role="cell"><button class="card" type="button" aria-label="W-018, F-104, Build 5.2, S-27.7, Planned: Sketch a read-only roadmap view and validate stakeholder needs."><span class="id"><span class="st st-plan"></span>W-018 · Planned</span>Sketch a read-only roadmap view and validate stakeholder needs.</button></div>
+              <div class="c" role="cell"><button class="card" type="button" aria-label="W-019, F-104, Build 5.2, S-27.8, Planned: Render build and sprint milestones from linked planning data."><span class="id"><span class="st st-plan"></span>W-019 · Planned</span>Render build and sprint milestones from linked planning data.</button></div>
+              <div class="c" role="cell"><div class="xcell"><span class="flag">⚠ Excluded cell · possibly Build 5.2 · not counted</span><span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span><span>Row 5, S-27.9. <a href="changes.html#validation">See it in Validation</a></span></div></div>
+              <div class="c fin" role="cell"><button class="card" type="button" aria-label="W-021, F-104, Build 5.2, S-27.10, the target sprint, Planned: Add keyboard navigation, empty states, and accessibility review fixes."><span class="id"><span class="st st-plan"></span>W-021 · Planned</span>Add keyboard navigation, empty states, and accessibility review fixes.</button></div>
+              <div class="c gap" role="cell"></div>
+            </div>
+            <div class="r" role="row">
+              <div class="lane" role="rowheader"><a href="build.html" style="font-weight: 700; font-size: 13px">Build 8.0</a> Long-range planning<br>Target Jun 14, 2030</div>
+              <div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c" role="cell"></div><div class="c gap" role="cell"></div>
+            </div>
+          </div>
+        </div>
+        <div class="edge"><span>Excerpt from S-27.7. On the full view, F-104's 25-sprint gap before its Build 8.0 work (from S-29.10) is a long-gap signal.</span></div>
+      </div>
     </section>
 
     <section id="review" class="ex" aria-labelledby="ex3">
@@ -320,7 +347,7 @@ document.addEventListener('focusin', function (e) {
 
     <section id="unknown" class="ex" aria-labelledby="ex4">
       <div class="ex-hd"><h2 id="ex4">4 · Build 6.1: target date and status missing</h2><span style="font-size: 13px; color: #3F4652">Invented for this page: in the sample data Build 6.1 has both</span></div>
-      <p class="ex-note">If the build document's row for Build 6.1 had no target date and no status, facts that need them say “Unknown” instead of a number, checks that need them say “not checked” and stay open rather than collapsed, and items show status Unknown, since Planned or Proposed comes from the build's status. The picker would read “Build 6.1 · Target unknown · Status unknown”. Missing sprint dates work the same way: columns keep sprint order and their headers say “dates unknown”.</p>
+      <p class="ex-note">If the build document's row for Build 6.1 had no target date and no status, facts that need them say “Unknown” instead of a number, checks that need them say “not checked” and stay open rather than collapsed, and future items show status Unknown, since Planned or Proposed comes from the build's status. Past, Current and unscheduled items would keep their statuses, which don't depend on it. The picker would read “Build 6.1 · Target unknown · Status unknown”. Missing sprint dates work the same way: columns keep sprint order and their headers say “dates unknown”.</p>
       <div>
         <div class="id" style="font-size: 13px">Build 6.1 · status unknown · target sprint unknown</div>
         <div class="mini-h">Build 6.1 · Team configuration</div>

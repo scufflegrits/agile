@@ -66,12 +66,21 @@ details>summary{cursor:pointer}
 .switch a[aria-current]{background:#1F4FBF;color:#FFFFFF;font-weight:600}
 .lt{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
 .lt th,.lt td{padding:9px 12px;border-bottom:1px solid #E6E8EC;text-align:left;vertical-align:top}
-.lt thead th{font-size:12px;font-weight:600;color:#3F4652;border-bottom:1px solid #DADDE3;white-space:nowrap}
-.lt tbody th{font-weight:600;white-space:nowrap;width:150px}
+.lt thead th{font-size:12px;font-weight:600;color:#3F4652;border-bottom:1px solid #DADDE3}
+.lt .it{min-width:210px}
+.lt tbody th{font-weight:600;white-space:nowrap;width:120px}
 .lt .sub{display:block;font-size:12px;font-weight:400;color:#3F4652}
 .lt .quiet td,.lt .quiet th{background:#F6F7F9;color:#3F4652;font-weight:400}
 .lt .tgt td,.lt .tgt th{border-bottom:3px dashed #1A1D23}
+.lt .grp th{background:#FFFFFF;font-size:14px;padding-top:14px;border-bottom:1px solid #DADDE3;white-space:normal}
+.lt .on td{background:#F5F8FF}
+.lt .pv td,.lt .pv th{background:#FDF6F0}
+.lt .src,.lt .ctx{font-size:12px;color:#3F4652}
 .lt .src{white-space:nowrap}
+.itm{display:inline;font:inherit;text-align:left;background:none;border:0;padding:0;margin:0;color:#1A1D23;cursor:pointer;text-decoration:underline;text-decoration-color:#7A8290;text-underline-offset:3px}
+.itm .id{color:#1F4FBF}
+.itm[aria-pressed="true"]{font-weight:600}
+.lghost{display:inline-flex;flex-direction:column;gap:2px;border:2px dashed #8A3B08;border-radius:6px;padding:4px 8px;background:#FFFFFF}
 .edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
 /* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
    Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
@@ -189,13 +198,13 @@ document.addEventListener('focusin', function (e) {
         </div>
         <a class="ov-name" href="#" aria-label="Build 5.0: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress">Build 5.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-current="true" style="font-weight: 700" aria-label="Build 5.1: selected; work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned">Build 5.1 ◂</a><div class="ov-track" aria-hidden="true"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>
-        <a class="ov-name" href="#" aria-label="Build 5.2: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import">Build 5.2 <span class="flag">⚠</span></a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="States.dc.html#excluded" aria-label="Build 5.2: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import">Build 5.2 <span class="flag">⚠</span></a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 6.0: work Jul 2027 to Mar 2028; target Mar 24, 2028; Planned">Build 6.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 21.57%; width: 17.65%"></span><span class="tick" style="left: 39.22%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 6.1: work Mar to Sep 2028; target Sep 8, 2028; Planned">Build 6.1</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 39.22%; width: 11.76%"></span><span class="tick" style="left: 50.98%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 7.0: work May 2028 to Mar 2029; target Mar 23, 2029; Proposed">Build 7.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 43.14%; width: 21.57%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 7.1: work Mar to Sep 2029; target Sep 7, 2029; Proposed">Build 7.1</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 64.71%; width: 11.76%"></span><span class="tick" style="left: 76.47%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 8.0: work Sep 2029 to Jun 2030; target Jun 14, 2030; Proposed">Build 8.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 76.47%; width: 19.61%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
-        <a class="ov-name" href="#" aria-label="Build 8.1: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review">Build 8.1 ◇</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="States.dc.html#review" aria-label="Build 8.1: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review">Build 8.1 ◇</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; color: #3F4652" aria-hidden="true">
         <span><span style="display: inline-block; width: 18px; height: 10px; background: #7389B3; border: 1px solid #5D6B85; border-radius: 2px; vertical-align: -1px; margin-right: 5px"></span>Planned or in progress</span>
@@ -209,30 +218,64 @@ document.addEventListener('focusin', function (e) {
 
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 12px; color: #3F4652">
       <nav class="switch" aria-label="Show Build 5.1's work as"><a href="Build.dc.html">Timeline</a><a href="List.dc.html" aria-current="page">List</a></nav>
-      <span>Same items, dates, signals and sources as the timeline. Status is from the schedule, not progress.</span>
+      <span>Status is from the schedule, not progress.</span>
       <span style="flex: 1 1 0"></span>
       <label style="display: inline-flex; align-items: center; gap: 6px">Group by <select style="font: inherit; padding: 6px 8px; border: 1px solid #7A8290; border-radius: 6px; min-height: 36px"><option>Sprint</option><option>Feature</option><option>Team</option></select></label>
       <a href="#scope">View build scope</a>
     </div>
 
-    <div class="scroll panel" role="region" aria-label="Build 5.1 work as a list. Scrolls sideways if the window is narrow." tabindex="0">
+    <div class="scroll panel" role="region" aria-label="Build 5.1 work as a list. Scroll sideways for more columns." tabindex="0" style="scroll-padding: 0 16px">
       <table class="lt">
-        <caption class="sr">Build 5.1 work by sprint, in time order, from today's sprint to the sprint after the target</caption>
-        <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals and changes</th><th scope="col">Source cell</th></tr></thead>
+        <caption class="sr">Build 5.1 work by sprint, in time order, from today's sprint to the sprint after the target, with other builds' work in each sprint as context</caption>
+        <thead><tr><th scope="col">Sprint</th><th scope="col">Item</th><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">Sprints before target</th><th scope="col">Signals and changes</th><th scope="col">Other builds' work<span class="sub" style="font-weight: 400">Context only, not a capacity measure</span></th><th scope="col">Source cell</th></tr></thead>
         <tbody>
-          <tr class="quiet"><th scope="row">S-26.12<span class="sub">Nov 9 – Dec 4<br>today</span></th><td colspan="6">No Build 5.1 work. Other builds: Build 5.0 · 2 items (F-101, F-102).</td></tr>
-          <tr><th scope="row">S-26.13<span class="sub">Dec 7 – Jan 1</span></th><td><span class="id">W-074</span> Inventory existing delivery health reports.</td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>6</td><td>—</td><td class="src">Row 4 · S-26.13</td></tr>
-          <tr class="quiet"><th scope="row">S-27.1 to S-27.3<span class="sub">Jan 4 – Mar 26<br>3 sprints</span></th><td colspan="6">No Build 5.1 work. Other builds: Build 5.0 · 6 items (F-101, F-102).</td></tr>
-          <tr><th scope="row" rowspan="2">S-27.4<span class="sub">Mar 29 – Apr 23</span></th><td><span class="id">W-013</span> Add access change audit history.</td><td><a href="Main.dc.html">F-101</a></td><td><span class="st st-plan"></span>Planned</td><td>2</td><td>—</td><td class="src">Row 2 · S-27.4</td></tr>
-          <tr><td><span class="id">W-014</span> Define dashboard measures and draft the summary layout.</td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>2</td><td>—</td><td class="src">Row 4 · S-27.4</td></tr>
-          <tr><th scope="row" rowspan="2">S-27.5<span class="sub">Apr 26 – May 21</span></th><td><span class="id">W-016</span> Review access policies with administrators.</td><td><a href="Main.dc.html">F-101</a></td><td><span class="st st-plan"></span>Planned</td><td>1</td><td>—</td><td class="src">Row 2 · S-27.5</td></tr>
-          <tr><td><span class="id">W-015</span> Build milestone progress and blocker summaries.</td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>1</td><td>—</td><td class="src">Row 4 · S-27.5</td></tr>
-          <tr id="w017" class="tgt"><th scope="row">S-27.6<span class="sub">May 24 – Jun 18<br><b style="color: #1A1D23">target sprint, target Jun 18</b></span></th><td><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.</td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>0, in the target sprint</td><td><span class="flag">Signal: moved into the target sprint</span><br>S-27.5 → S-27.6 since the Nov 6 import</td><td class="src">Row 4 · S-27.6</td></tr>
-          <tr class="quiet"><th scope="row">S-27.7<span class="sub">Jun 21 – Jul 16<br>after target</span></th><td colspan="6">Nothing scheduled after target. Other builds: Build 5.2 · 1 item (F-104).</td></tr>
+          <tr class="quiet"><th scope="row">S-26.12<span class="sub">Nov 9 – Dec 4<br>today</span></th><td colspan="5">No Build 5.1 work.</td><td class="ctx">Build 5.0 · 2 items (F-101, F-102)</td><td class="src">—</td></tr>
+          <tr><th scope="row">S-26.13<span class="sub">Dec 7 – Jan 1</span></th><td class="it"><button class="itm" type="button" aria-pressed="false" aria-label="W-074, F-103, Build 5.1, S-26.13, Planned: Inventory existing delivery health reports. Opens its details and move preview."><span class="id">W-074</span> Inventory existing delivery health reports.</button></td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>6</td><td>—</td><td class="ctx">Build 5.0 · 1 item (F-101)</td><td class="src">Row 4 · S-26.13</td></tr>
+          <tr class="quiet"><th scope="row">S-27.1 to S-27.3<span class="sub">Jan 4 – Mar 26<br>3 sprints</span></th><td colspan="5">No Build 5.1 work.</td><td class="ctx">Build 5.0 · 6 items (F-101, F-102)</td><td class="src">—</td></tr>
+          <tr><th scope="row" rowspan="2">S-27.4<span class="sub">Mar 29 – Apr 23</span></th><td class="it"><button class="itm" type="button" aria-pressed="false" aria-label="W-013, F-101, Build 5.1, S-27.4, Planned: Add access change audit history. Opens its details and move preview."><span class="id">W-013</span> Add access change audit history.</button></td><td><a href="Main.dc.html">F-101</a></td><td><span class="st st-plan"></span>Planned</td><td>2</td><td>—</td><td class="ctx" rowspan="2">Build 5.2 · 1 item (F-104 research)</td><td class="src">Row 2 · S-27.4</td></tr>
+          <tr><td class="it"><button class="itm" type="button" aria-pressed="false" aria-label="W-014, F-103, Build 5.1, S-27.4, Planned: Define dashboard measures and draft the summary layout. Opens its details and move preview."><span class="id">W-014</span> Define dashboard measures and draft the summary layout.</button></td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>2</td><td>—</td><td class="src">Row 4 · S-27.4</td></tr>
+          <tr><th scope="row" rowspan="2">S-27.5<span class="sub">Apr 26 – May 21</span></th><td class="it"><button class="itm" type="button" aria-pressed="false" aria-label="W-016, F-101, Build 5.1, S-27.5, Planned: Review access policies with administrators. Opens its details and move preview."><span class="id">W-016</span> Review access policies with administrators.</button></td><td><a href="Main.dc.html">F-101</a></td><td><span class="st st-plan"></span>Planned</td><td>1</td><td>—</td><td class="ctx" rowspan="2">None</td><td class="src">Row 2 · S-27.5</td></tr>
+          <tr class="on"><td class="it"><button class="itm" type="button" aria-pressed="true" aria-label="W-015, F-103, Build 5.1, S-27.5, Planned, selected: Build milestone progress and blocker summaries. Opens its details and move preview."><span class="id">W-015</span> Build milestone progress and blocker summaries.</button><span class="sub" style="color: #8A3B08; font-weight: 600">Selected · previewing a move to S-27.7 ↓</span></td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>1</td><td>—</td><td class="src">Row 4 · S-27.5</td></tr>
+          <tr id="w017" class="tgt"><th scope="row">S-27.6<span class="sub">May 24 – Jun 18<br><b style="color: #1A1D23">target sprint, target Jun 18</b></span></th><td class="it"><button class="itm" type="button" aria-pressed="false" aria-label="W-017, F-103, Build 5.1, S-27.6, the target sprint, Planned: Add risk signals and complete dashboard review fixes. Opens its details and move preview."><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.</button></td><td><a href="Main.dc.html">F-103</a></td><td><span class="st st-plan"></span>Planned</td><td>0, in the target sprint</td><td><span class="flag">Signal: moved into the target sprint</span><br>S-27.5 → S-27.6 since the Nov 6 import</td><td class="ctx">None</td><td class="src">Row 4 · S-27.6</td></tr>
+          <tr class="pv"><th scope="row">S-27.7<span class="sub">Jun 21 – Jul 16<br>after target</span></th><td class="it"><div class="lghost" tabindex="0" role="note" aria-label="Preview only, not saved: W-015 in S-27.7, 1 sprint after Build 5.1's target of Jun 18, 2027"><span class="id">W-015 · preview, not saved</span>Build milestone progress and blocker summaries.</div><span class="sub">Otherwise nothing scheduled after target.</span></td><td><a href="Main.dc.html">F-103</a></td><td>Preview</td><td>1 sprint after target</td><td><span class="flag">⚠ Scheduled after target</span> (preview)</td><td class="ctx">Build 5.2 · 1 item (F-104)</td><td class="src">—</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="rule" style="margin: -8px 0 0">Rows with no Build 5.1 work keep the timeline's collapsed gaps, today and the sprint after the target, so nothing is lost by switching. “Source cell” is the spreadsheet row and sprint column the item was read from.</p>
+    <div class="edge" style="margin-top: -10px"><span>When zoomed in or narrow, the list scrolls sideways for more columns (Shift + mouse wheel, or focus the list and use the arrow keys).</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More columns →</span></div>
+    <p class="rule" style="margin: -8px 0 0">“Sprints before target” counts sprint steps from an item's sprint to its build's target sprint: a schedule position, not an estimate of spare time. Work after the target reads “1 sprint after target”. Rows keep the timeline's collapsed gap, today's sprint and the sprint after the target. “Source cell” is the spreadsheet row and sprint column the item was read from. Select an item to see its details and preview a move.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section aria-label="Selected work item" class="panel" style="flex: 1 1 360px; min-width: 0; padding: 16px 18px; font-size: 13px; line-height: 1.55">
+        <div class="id"><span class="st st-plan"></span>W-015 · Planned</div>
+        <h2 style="margin: 4px 0 10px; font-size: 17px">Build milestone progress and blocker summaries.</h2>
+        <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px">
+          <span style="color: #3F4652">Sprint</span><span>S-27.5 · Apr 26 – May 21, 2027<br><span style="color: #3F4652">Goal: Implement the first planning insights.</span></span>
+          <span style="color: #3F4652">Build</span><span>Build 5.1 Planning insights · target Jun 18, 2027 (end of S-27.6)</span>
+          <span style="color: #3F4652">Status</span><span>Planned: a future sprint, for a build that is Planned. From the schedule, not from progress.</span>
+          <span style="color: #3F4652">Depends on</span><span><span class="id">W-014</span> Define dashboard measures… (S-27.4)<br><span style="color: #3F4652">Sample data only: the real spreadsheet records no dependencies.</span></span>
+          <span style="color: #3F4652">Source</span><span>Spreadsheet <b>row 4</b> (Feature ID F-103), column <b>S-27.5</b><br><span class="id">"Build 5.1 | Build milestone progress and blocker summaries."</span></span>
+        </div>
+      </section>
+
+      <section aria-label="Preview a move" class="panel" style="flex: 1 1 360px; min-width: 0; padding: 16px 18px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 15px">Preview a move</h2>
+        <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">Move <span class="id">W-015</span> to
+          <select style="font: inherit; padding: 9px 10px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px"><option>S-27.7 · Jun 21 – Jul 16, 2027</option></select>
+        </label>
+        <div role="status" style="border: 1px solid #E3B48F; background: #FDF6F0; border-radius: 6px; padding: 10px 12px; color: #1A1D23">
+          <b style="color: #8A3B08">2 warnings</b> · shown in the list above
+          <ul style="margin: 4px 0 0; padding-left: 18px">
+            <li><b>Scheduled after target:</b> S-27.7 ends Jul 16, 2027, four weeks after Build 5.1's target (Jun 18).</li>
+            <li><b>Dependency order:</b> <span class="id">W-017</span> depends on W-015 but would be before it, in S-27.6. <span style="color: #3F4652">(Only when the data records dependencies.)</span></li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+          <button class="btn" type="button">Clear preview</button>
+          <span style="color: #3F4652; font-size: 12px">Previews aren't saved. The spreadsheet stays the source of truth.</span>
+        </div>
+      </section>
+    </div>
+
 
     <section id="scope" aria-label="Scope in this build" class="panel" style="overflow-x: auto">
       <table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45">
@@ -254,7 +297,7 @@ document.addEventListener('focusin', function (e) {
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2000}}'>
 class Component extends DCLogic {
   renderVals() {
     return {};

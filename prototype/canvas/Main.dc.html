@@ -57,6 +57,10 @@ details>summary{cursor:pointer}
 .pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
 .flag{font-weight:600;color:#8A3B08}
 .review{font-weight:600;color:#1A1D23}
+.switch{display:inline-flex;border:1px solid #7A8290;border-radius:6px;overflow:hidden}
+.switch a{display:inline-flex;align-items:center;padding:6px 14px;min-height:24px;font-size:13px;color:#1A1D23;text-decoration:none}
+.switch a+a{border-left:1px solid #7A8290}
+.switch a[aria-current]{background:#1F4FBF;color:#FFFFFF;font-weight:600}
 .edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
 /* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
    Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
@@ -211,6 +215,7 @@ document.addEventListener('focusin', function (e) {
     </section>
 
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: #3F4652">
+      <nav class="switch" aria-label="Show F-103's work as"><a href="Main.dc.html" aria-current="page">Timeline</a><a href="FeatureList.dc.html">List</a></nav>
       <span><span class="st st-past"></span>Past</span>
       <span><span class="st st-cur"></span>Current sprint</span>
       <span><span class="st st-plan"></span>Planned</span>
@@ -291,7 +296,7 @@ document.addEventListener('focusin', function (e) {
           </div>
         </div>
       </div>
-      <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). A list version will show the same items grouped by build, like the <a href="List.dc.html">build view's list</a> (not drafted for features).</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
+      <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). Or switch to the <a href="FeatureList.dc.html">list</a>.</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
     </div>
 
     <div style="display: flex; flex-wrap: wrap; gap: 16px">

@@ -21,8 +21,9 @@ SHOTS = [  # (page, width, height, output name)
     ("build.html", 1360, 2000, "build.png"),
     ("feature.html", 1360, 2000, "feature.png"),
     ("changes.html", 1360, 1200, "changes.png"),
-    ("list.html", 1360, 1600, "list.png"),
-    ("states.html", 1360, 4200, "states.png"),
+    ("list.html", 1360, 2000, "list.png"),
+    ("feature-list.html", 1360, 2200, "feature-list.png"),
+    ("states.html", 1360, 4600, "states.png"),
 ]
 
 
