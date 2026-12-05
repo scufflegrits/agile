@@ -97,7 +97,7 @@ class BrokenFixture(unittest.TestCase):
         out = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, out)
         broken.build(out)
-        for f in (B, S, "README.md"):
+        for f in (B, S, "sample-sprint-grid.csv", "README.md"):
             with self.subTest(file=f):
                 fresh = read(os.path.join(out, f))
                 stored = read(os.path.join(HERE, "fixtures", "broken", f))

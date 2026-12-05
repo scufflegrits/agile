@@ -275,7 +275,7 @@ Re-check licenses and maintenance status before adopting any of these.
 
 ### Phase 1
 
-6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives.
+6. **Grid importer and validation.** Read the CSV, split cells, assign IDs, derive statuses, and write a snapshot. Extend the validator to report problems by sprint column and feature row. Add a deliberately broken grid fixture. Test against the redacted sample as soon as it arrives. *Started:* `tools/import-grid.py` imports the sample grid into a snapshot that validates clean, reports unreadable cells by row and column, and has a broken grid fixture and tests. Still to do: the redacted real sample, and matching items between imports (step 8).
 7. **Read-only views.** Add the local server, the feature view, the build view, the table/list view, and the validation report. Confirm the views answer the core questions before adding anything else.
 8. **Snapshot comparison.** Show what changed between two imports: moved, edited, added, and removed, matching on IDs where they exist.
 9. **Move preview.** Preview one move with warnings, without saving.

@@ -25,7 +25,8 @@ BUILD_STATUSES = ("Released", "In progress", "Planned", "Proposed")
 # Schedule statuses (Past, Current, Planned, Proposed) are derived from sprint
 # dates and the build's status; they say nothing about progress. Done and In
 # progress are allowed only when a source actually reports progress (e.g. Jira).
-WORK_STATUSES = ("Past", "Current", "Planned", "Proposed", "Done", "In progress")
+# Unknown: nothing supplies a status (e.g. the build document gives no build status).
+WORK_STATUSES = ("Past", "Current", "Planned", "Proposed", "Unknown", "Done", "In progress")
 SCHEDULED_OR_DONE = ("Past", "Current", "Done", "In progress")
 # How committed a status is; work should not be more committed than its build.
 COMMITMENT = {"Proposed": 0, "Planned": 1, "Past": 2, "Current": 2, "In progress": 2, "Done": 2, "Released": 2}
@@ -136,11 +137,16 @@ def validate(build_path, sprint_path, today=None):
     def report(level, path, line, rule, message):
         issues.append(Issue(level, path, line, rule, message))
 
+    def located(row, message):
+        # Imported snapshots keep each item's spreadsheet cell; name it, so a
+        # problem can be fixed in the grid, not only in the snapshot.
+        return f"{message} (grid {row['Source']})" if row["Source"] else message
+
     def err(row, rule, message):
-        report("error", row.path, row.line, rule, message)
+        report("error", row.path, row.line, rule, located(row, message))
 
     def warn(row, rule, message):
-        report("warning", row.path, row.line, rule, message)
+        report("warning", row.path, row.line, rule, located(row, message))
 
     texts = {}
     for path in (build_path, sprint_path):

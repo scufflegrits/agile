@@ -46,7 +46,7 @@ The fixtures are generated, internally consistent, and pass the validator with n
 
 1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there. Include the SOW questions (granularity, due dates, who maintains the mapping), and ask for a redacted Jira CSV export of one team and a few sprints.
 2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
-3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 6).
+3. **Grid importer** (plan step 6): `tools/import-grid.py` is written and tested against the sample grid and a broken grid fixture; snapshots validate with `tools/validate.py --sprint`. Next: run it on the redacted real sample and adjust for what it finds (header names, cell format, sprint dates).
 4. **Review the drafted missing designs** (plan step 5): `prototype/list.html` and `prototype/states.html`. Review 7 found them ready with fixes, now made (the feature list, item buttons, other-build context in the list, "possibly Build 5.2"); review 8 found them ready with three small fixes (the "possible excluded cell" wording in every summary, the feature list's baseline gap beside the preview, row-group headers), now made. The prototype design is complete for phase 1.
 5. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 7).
 6. **Snapshot comparison, move preview, and static export** (plan steps 8–10).
