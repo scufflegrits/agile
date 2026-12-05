@@ -53,11 +53,28 @@ details>summary{cursor:pointer}
 .span-gap{position:absolute;top:10px;height:0;border-top:2px dotted #8A3B08}
 .span-lbl{position:absolute;top:-1px;font-size:12px;font-weight:600;color:#8A3B08;transform:translateX(-50%);background:#FFFFFF;padding:0 4px;white-space:nowrap}
 .yr{position:absolute;top:0;font-size:12px;color:#3F4652;border-left:1px solid #DADDE3;padding-left:4px;height:100%}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
 .flag{font-weight:600;color:#8A3B08}
 .review{font-weight:600;color:#1A1D23}
 .edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
+/* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
+   Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
+.layout{display:flex;gap:24px;padding:20px 24px 24px;max-width:1600px;box-sizing:border-box}
+.side{flex:0 0 240px;display:flex;flex-direction:column;gap:6px}
+.view{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1100px){
+  .layout{flex-direction:column;gap:16px;padding:16px}
+  .side{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
+  .side>label,.side>.grp{grid-column:1/-1}
+  .yr-first{display:none}
+}
+@media (max-width:700px){
+  .sig{grid-template-columns:1fr}
+  .ov{grid-template-columns:96px minmax(0,1fr)}
+  .tl{grid-template-columns:120px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr)) 112px repeat(6,minmax(128px,1fr)) 104px minmax(128px,1fr) 112px}
+  .scroll{scroll-padding:0 24px 0 136px}
+}
 </style>
 <script>
 /* Chromium leaves a partly visible element partly hidden when it gets focus; scroll the whole thing into view (respecting scroll-padding, so it clears the sticky lane). */
@@ -87,51 +104,51 @@ document.addEventListener('focusin', function (e) {
 
 <div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples.</div>
 
-<div style="display: flex; gap: 24px; padding: 20px 24px 24px; max-width: 1600px; box-sizing: border-box">
+<div class="layout">
 
-  <aside style="flex: 0 0 250px; display: flex; flex-direction: column; gap: 10px">
+  <aside class="side">
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Find a feature
       <input type="search" placeholder="Name, ID, team…" style="font: inherit; font-size: 14px; font-weight: 400; padding: 10px 12px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px; box-sizing: border-box">
     </label>
-    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Planning</div>
+    <div class="grp" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Planning</div>
     <button class="pick" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><span class="id">F-103</span> Delivery health dashboard</span><span style="font-size: 12px; color: #3F4652">Insights · Builds 5.1, 7.0, 8.0</span></button>
     <button class="pick" type="button"><span><span class="id">F-104</span> Shared roadmap view</span><span style="font-size: 12px; color: #3F4652">Planning · Builds 5.2, 8.0 · <span class="flag">⚠ 1 cell excluded</span></span></button>
-    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Platform</div>
+    <div class="grp" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Platform</div>
     <button class="pick" type="button"><span><span class="id">F-101</span> Team access controls</span><span style="font-size: 12px; color: #3F4652">Identity · Builds 5.0, 5.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-102</span> Project setup wizard</span><span style="font-size: 12px; color: #3F4652">Onboarding · Builds 5.0, 6.1, 7.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-107</span> Extension policy controls</span><span style="font-size: 12px; color: #3F4652">Extensions · Builds 6.1, 7.1, 8.1</span></button>
-    <div style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Workspace · Remote</div>
+    <div class="grp" style="font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #3F4652; margin-top: 8px">Workspace · Remote</div>
     <button class="pick" type="button"><span><span class="id">F-105</span> Workspace views</span><span style="font-size: 12px; color: #3F4652">Workspace · Builds 6.0, 7.1, 8.1 · <span class="review">◇ 1 to review</span></span></button>
     <button class="pick" type="button"><span><span class="id">F-106</span> Diagnostic workflow</span><span style="font-size: 12px; color: #3F4652">Diagnostics · Builds 6.0, 7.1</span></button>
     <button class="pick" type="button"><span><span class="id">F-108</span> Remote session resilience</span><span style="font-size: 12px; color: #3F4652">Remote · Builds 7.0, 8.0</span></button>
     <button class="pick" type="button"><span><span class="id">F-109</span> Reviewable workspace automation</span><span style="font-size: 12px; color: #3F4652">Automation · Build 8.1</span></button>
   </aside>
 
-  <main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+  <main class="view">
 
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 24px">
       <div>
         <div class="id" style="font-size: 13px">F-103 · Planning project · Insights team</div>
         <h1 style="margin: 2px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em">Delivery health dashboard</h1>
       </div>
-      <p style="margin: 0; font-size: 14px; color: #3F4652">9 work items across 3 builds · 0 unscheduled · S-26.13 to S-29.13</p>
+      <p style="margin: 0; font-size: 14px; color: #3F4652">9 work items across 3 builds · 0 unscheduled · S-26.13 to S-29.13<br>Since the Nov 6 import: <b style="color: #8A3B08">1 change to F-103</b> · <a href="Changes.dc.html">5 across all builds</a></p>
     </div>
 
     <div class="tiles">
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 5.1 <span style="font-weight: 400; color: #3F4652">Planning insights</span></div>
         <div style="margin: 2px 0 4px">Milestone progress, blocker summaries, and risk signals.</div>
-        <div style="color: #3F4652">Target Jun 18, 2027 · Planned<br>4 items, all scheduled by target<br>F-103's last work here: S-27.6, the target sprint (0 before)</div>
+        <div style="color: #3F4652">Target Jun 18, 2027 · Planned<br>4 items, all scheduled by target<br>F-103's last work here: S-27.6, in the target sprint · 0 sprints before target</div>
       </a>
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 7.0 <span style="font-weight: 400; color: #3F4652">Remote development</span></div>
         <div style="margin: 2px 0 4px">Trend history and explainable risk factors.</div>
-        <div style="color: #3F4652">Target Mar 23, 2029 · Proposed<br>4 items, all scheduled by target<br>F-103's last work here: S-29.3, the target sprint (0 before)</div>
+        <div style="color: #3F4652">Target Mar 23, 2029 · Proposed<br>4 items, all scheduled by target<br>F-103's last work here: S-29.3, in the target sprint · 0 sprints before target</div>
       </a>
       <a href="Build.dc.html" class="panel" style="display: block; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #1A1D23; text-decoration: none">
         <div style="font-weight: 700; font-size: 15px">Build 8.0 <span style="font-weight: 400; color: #3F4652">Long-range planning</span></div>
         <div style="margin: 2px 0 4px">Retire stale health indicators.</div>
-        <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>1 item, scheduled by target<br>F-103's last work here: S-29.13, 6 sprints before the target sprint</div>
+        <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>1 item, scheduled by target<br>F-103's last work here: S-29.13 · 6 sprints before target (S-30.5)</div>
       </a>
     </div>
 
@@ -142,7 +159,7 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Moved into the target sprint</span>
-        <span><span class="id">W-017</span>: S-27.5 → S-27.6 since the Nov 6 import, into Build 5.1's target sprint; F-103's slack there went from 1 sprint to 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
+        <span><span class="id">W-017</span>: S-27.5 → S-27.6 since the Nov 6 import, into Build 5.1's target sprint. F-103's sprints before target there: 1 → 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item moved into its build's target sprint or later.</span></span>
       </div>
       <div class="sig">
         <span class="sig-k">Long gaps</span>
@@ -163,12 +180,12 @@ document.addEventListener('focusin', function (e) {
     <section aria-labelledby="scale-title" class="panel" style="padding: 12px 18px">
       <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 8px">
         <h2 id="scale-title" style="margin: 0; font-size: 15px">F-103 to scale</h2>
-        <span class="rule">Each dot is a work item at its true position in time; black ticks are build targets, the blue line is today. The timeline below collapses the gaps.</span>
+        <span class="rule">Dots are items in true time; ticks are targets; blue is today.</span>
       </div>
       <div class="ov" aria-hidden="true">
         <span></span>
-        <div class="ov-track" style="height: 18px; border-left: 0">
-          <span class="yr" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
+        <div class="ov-track" style="height: 18px; border-left: 0; overflow: hidden">
+          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
         </div>
         <span style="padding: 5px 0">Build 5.1</span>
         <div class="ov-track"><span class="dot" style="left: 6.86%"></span><span class="dot" style="left: 14.71%"></span><span class="dot" style="left: 16.67%"></span><span class="dot" style="left: 18.63%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span><span class="span-gap" style="left: 19.61%; width: 33.33%"></span><span class="span-lbl" style="left: 36.27%">17 sprints, no F-103 work</span></div>
@@ -270,8 +287,8 @@ document.addEventListener('focusin', function (e) {
       <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). <a href="#">Show as a list</a> (not drafted yet).</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
     </div>
 
-    <div style="display: flex; gap: 16px">
-      <section aria-label="Selected work item" class="panel" style="flex: 1 1 0; padding: 16px 18px; font-size: 13px; line-height: 1.55">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px">
+      <section aria-label="Selected work item" class="panel" style="flex: 1 1 360px; min-width: 0; padding: 16px 18px; font-size: 13px; line-height: 1.55">
         <div class="id"><span class="st st-plan"></span>W-015 · Planned</div>
         <h2 style="margin: 4px 0 10px; font-size: 17px">Build milestone progress and blocker summaries.</h2>
         <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px">
@@ -283,7 +300,7 @@ document.addEventListener('focusin', function (e) {
         </div>
       </section>
 
-      <section aria-label="Preview a move" class="panel" style="flex: 1 1 0; padding: 16px 18px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">
+      <section aria-label="Preview a move" class="panel" style="flex: 1 1 360px; min-width: 0; padding: 16px 18px; font-size: 13px; line-height: 1.55; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 15px">Preview a move</h2>
         <label style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">Move <span class="id">W-015</span> to
           <select style="font: inherit; padding: 9px 10px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px"><option>S-27.7 · Jun 21 – Jul 16, 2027</option></select>

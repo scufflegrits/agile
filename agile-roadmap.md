@@ -164,7 +164,7 @@ A roadmap view should surface what deserves a look, ahead of individual work ite
 
 - target date and target sprint;
 - "N of N scheduled by target";
-- last scheduled work, and **slack**: how many sprints the sprint holding the last scheduled work comes **before the target sprint**, counted in sprint steps. Worked in the target sprint, slack is 0; one sprint earlier (S-27.5 for an S-27.6 target), 1; S-29.13 for an S-30.5 target, 6 (S-29.13 → S-29.14 → S-30.1 … S-30.5). Always worded "N sprints before the target sprint", never "between", which would undercount by one. The spreadsheet can't say how long work takes, so slack is a schedule fact, not a buffer estimate;
+- last scheduled work, and **slack**: how many sprints the sprint holding the last scheduled work comes **before the target sprint**, counted in sprint steps. Worked in the target sprint, slack is 0; one sprint earlier (S-27.5 for an S-27.6 target), 1; S-29.13 for an S-30.5 target, 6 (S-29.13 → S-29.14 → S-30.1 … S-30.5). On screen it is always worded "N sprints before target" (with "in the target sprint" for 0), and changes as "sprints before target: 1 → 0". The word "slack" stays out of the interface, and "between" is never used, since it would undercount by one. The spreadsheet can't say how long work takes, so slack is a schedule fact, not a buffer estimate;
 - changes since the compared import **to the selected build or feature**, labelled as such ("1 change to Build 5.1"), with the import-wide count beside it ("5 across all builds");
 - delivery outlook: always "unknown" from spreadsheet data.
 
@@ -191,7 +191,7 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 
 ## Visualization direction
 
-- **Desktop only.** The page is for desktop browsers; phone and tablet layouts are out of scope.
+- **Desktop only, zoom included.** The page is for desktop browsers; phone and tablet layouts are out of scope. Browser zoom is in scope (WCAG 1.4.4 and 1.4.10): at 200% and 400% the picker stacks above the view and panels wrap, while the timeline keeps its own sideways scroll. `tools/check-reflow.py` checks this.
 - **Layout:** a horizontal time axis with sprints as columns. The build view is the default.
 - **Contrast:** text meets 4.5:1 against its background, and marks people rely on (bars, card borders, focus outlines) meet 3:1 (WCAG 2.1 AA; see [`wcag-2.1-aa.md`](wcag-2.1-aa.md)).
 - **Overview strip:** all builds to scale, each bar running from first to last scheduled work (gaps possible inside it), with its target. It is collapsed by default on the build view, with a one-line summary of builds that have marks, so the selected build's facts stay above the fold. It needs a text equivalent for screen readers.

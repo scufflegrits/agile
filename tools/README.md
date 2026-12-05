@@ -10,6 +10,7 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
 | `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop width) for a quick visual check. |
 | `check-focus.py` | Tabs through each prototype timeline in headless Chromium and reports any focused card or link that isn't fully visible (outside the scroll area or under the sticky lane). |
+| `check-reflow.py` | Loads each prototype page at the 100%, 200% and 400% browser-zoom widths (1360, 680, 340px) in headless Chromium and reports sideways page scrolling and content spilling out of its box, outside the timeline and scope table. |
 | `inspect-grid.py` | Summarizes a sprint grid CSV: items and builds per row, sprints with more than one build in flight, and cells missing a `<build> \| ` prefix. A quick look-around aid, not the importer. |
 | `check-links.py` | Checks relative links and `#anchors` in the project's Markdown files (skipping `private/`). |
 | `list-dependencies.py` | Prints each work item's dependencies side by side for a manual check that they make sense. |
@@ -29,6 +30,7 @@ python3 tools/make-broken-fixture.py               # then refresh the broken cop
 python3 tools/export-prototype.py                  # rebuild prototype/*.html from prototype/canvas/
 python3 tools/screenshot-prototype.py               # then look at them (needs chromium)
 python3 tools/check-focus.py                       # and check keyboard focus stays visible
+python3 tools/check-reflow.py                      # and check the pages reflow under 200% and 400% zoom
 
 python3 tools/inspect-grid.py                      # summarize the sprint grid
 python3 tools/list-dependencies.py                 # review dependency pairs

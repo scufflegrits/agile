@@ -19,7 +19,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .today{background:#EEF3FC}
 .gap{background:repeating-linear-gradient(135deg,#F1F2F5 0 6px,#E8EAEE 6px 12px)}
 .lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#3F4652;line-height:1.4}
-.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:12px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #C3C8D0;border-radius:6px;padding:7px 8px;cursor:pointer}
+.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:12px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #7A8290;border-radius:6px;padding:7px 8px;cursor:pointer}
 .sel{border:2px solid #1F4FBF;padding:6px 7px;background:#F5F8FF}
 .id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3F4652}
 .st{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;vertical-align:-1px;margin-right:5px;flex:none}
@@ -28,7 +28,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .st-plan{border:1.5px solid #1A1D23}
 .st-prop{border:1.5px dashed #3F4652}
 .tgt{margin-top:8px;font-size:12px;font-weight:600;color:#1A1D23;border-top:2px dashed #1A1D23;padding-top:4px}
-.btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #C3C8D0;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
+.btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #7A8290;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
 .tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#3F4652;text-decoration:none;border-bottom:3px solid transparent}
 .tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
 .badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
@@ -57,14 +57,14 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1600px; box-sizing: border-box">
 
-  <aside style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 8px">
+  <aside style="flex: 1 1 240px; max-width: 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
     <div style="font-size: 13px; font-weight: 600">Imports</div>
     <p style="margin: 0 0 4px; font-size: 12px; color: #3F4652; line-height: 1.5">Each re-import of the spreadsheet is kept as a snapshot. Nothing is written back to the spreadsheet. These three imports are examples.</p>
     <button class="feat" type="button" aria-current="true" style="background: #E8EEFB; border-color: #B9CBF2"><span><b>Dec 4, 2026</b> 10:30 · current</span><span style="font-size: 12px; color: #3F4652">77 items read · 1 cell excluded · 2 problems</span></button>
     <button class="feat" type="button"><span><b>Nov 6, 2026</b> 09:12</span><span style="font-size: 12px; color: #3F4652">77 items · 0 problems</span></button>
     <button class="feat" type="button"><span><b>Oct 9, 2026</b> 14:05</span><span style="font-size: 12px; color: #3F4652">74 items · 1 problem</span></button>
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; margin-top: 12px">Compare current with
-      <select style="font: inherit; font-weight: 400; padding: 9px 10px; border: 1px solid #C3C8D0; border-radius: 6px; min-height: 44px"><option>Nov 6, 2026 import</option></select>
+      <select style="font: inherit; font-weight: 400; padding: 9px 10px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px"><option>Nov 6, 2026 import</option></select>
     </label>
   </aside>
 
@@ -83,7 +83,7 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
       </div>
       <div class="row">
         <span class="kind" style="color: #8A3B08">Moved</span>
-        <span><span class="conseq">One sprint later; now in Build 5.1's target sprint (slack 1 → 0).</span><br><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.<br><span class="ctx">F-103 · Build 5.1 · <b style="color: #1A1D23">S-27.5 → S-27.6</b> · still scheduled by the target (Jun 18, 2027) · <a href="build.html">Open Build 5.1</a></span></span>
+        <span><span class="conseq">One sprint later; now in Build 5.1's target sprint (sprints before target: 1 → 0).</span><br><span class="id">W-017</span> Add risk signals and complete dashboard review fixes.<br><span class="ctx">F-103 · Build 5.1 · <b style="color: #1A1D23">S-27.5 → S-27.6</b> · still scheduled by the target (Jun 18, 2027) · <a href="build.html">Open Build 5.1</a></span></span>
       </div>
       <div class="row">
         <span class="kind" style="color: #1F4FBF">Moved</span>

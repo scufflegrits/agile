@@ -38,9 +38,9 @@ a{color:#1F4FBF}a:hover{color:#163A8F}
 .tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
 .badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
 .panel{background:#FFFFFF;border:1px solid #DADDE3;border-radius:8px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));overflow:hidden}
 .fact{padding:12px 16px;border-left:1px solid #E6E8EC;font-size:13px;line-height:1.45}
-.fact:first-child{border-left:0}
+.facts .fact{border-top:1px solid #E6E8EC;margin:-1px 0 0 -1px}
 .fact .k{font-size:12px;color:#3F4652}.fact .v{font-size:18px;font-weight:700}
 .sig{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
 .sig-k{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#1A1D23}
@@ -61,6 +61,23 @@ details>summary{cursor:pointer}
 .flag{font-weight:600;color:#8A3B08}
 .review{font-weight:600;color:#1A1D23}
 .edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
+/* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
+   Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
+.layout{display:flex;gap:24px;padding:20px 24px 24px;max-width:1600px;box-sizing:border-box}
+.side{flex:0 0 240px;display:flex;flex-direction:column;gap:6px}
+.view{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1100px){
+  .layout{flex-direction:column;gap:16px;padding:16px}
+  .side{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
+  .side>label,.side>.grp{grid-column:1/-1}
+  .yr-first{display:none}
+}
+@media (max-width:700px){
+  .sig{grid-template-columns:1fr}
+  .ov{grid-template-columns:96px minmax(0,1fr)}
+  .tl{grid-template-columns:120px repeat(2,minmax(128px,1fr)) 104px repeat(4,minmax(128px,1fr))}
+  .scroll{scroll-padding:0 24px 0 136px}
+}
 </style>
 <script>
 /* Chromium leaves a partly visible element partly hidden when it gets focus; scroll the whole thing into view (respecting scroll-padding, so it clears the sticky lane). */
@@ -90,9 +107,9 @@ document.addEventListener('focusin', function (e) {
 
 <div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples.</div>
 
-<div style="display: flex; gap: 24px; padding: 20px 24px 24px; max-width: 1600px; box-sizing: border-box">
+<div class="layout">
 
-  <aside style="flex: 0 0 240px; display: flex; flex-direction: column; gap: 6px">
+  <aside class="side">
     <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; margin-bottom: 6px">Find a build
       <input type="search" placeholder="Version or name…" style="font: inherit; font-size: 14px; font-weight: 400; padding: 10px 12px; border: 1px solid #7A8290; border-radius: 6px; min-height: 44px; box-sizing: border-box">
     </label>
@@ -107,7 +124,7 @@ document.addEventListener('focusin', function (e) {
     <button class="pick" type="button"><span><b>Build 8.1</b> Workspace automation</span><span style="font-size: 12px; color: #3F4652">Target Aug 9, 2030 · Proposed · <span class="review">◇ 1 to review</span></span></button>
   </aside>
 
-  <main style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+  <main class="view">
 
     <div>
       <div class="id" style="font-size: 13px">Build 5.1 · Planned · target sprint S-27.6</div>
@@ -119,7 +136,7 @@ document.addEventListener('focusin', function (e) {
       <div class="facts">
         <div class="fact"><div class="k">Target</div><div class="v">Jun 18, 2027</div>End of S-27.6 · 28 weeks away</div>
         <div class="fact"><div class="k">Scheduled by target</div><div class="v">6 of 6 items</div>2 features · 0 unscheduled</div>
-        <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.6</div>The target sprint itself: 0 sprints before the target sprint</div>
+        <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.6</div>In the target sprint · 0 sprints before target</div>
         <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">1 change to Build 5.1</div><span class="flag">W-017 moved into the target sprint</span><br><a href="Changes.dc.html">5 changes across all builds</a></div>
       </div>
       <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
@@ -132,7 +149,7 @@ document.addEventListener('focusin', function (e) {
       </div>
       <div class="sig">
         <span class="sig-k">Moved into the target sprint</span>
-        <span><a href="#w017" class="id" style="color: #1F4FBF">W-017</a> (F-103): S-27.5 → S-27.6. Slack went from 1 sprint to 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item of this build moved into its target sprint or later.</span></span>
+        <span><a href="#w017" class="id" style="color: #1F4FBF">W-017</a> (F-103): S-27.5 → S-27.6. Sprints before target: 1 → 0. <a href="Changes.dc.html">See the change</a><br><span class="rule">Rule: since the compared import, an item of this build moved into its target sprint or later.</span></span>
       </div>
       <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
         <summary>5 checks: no findings</summary>
@@ -151,8 +168,8 @@ document.addEventListener('focusin', function (e) {
       <p class="rule" style="margin: 8px 0 10px">Each bar runs from a build's first to its last scheduled work; there may be gaps inside it. The black tick is the target (always a sprint end); the blue line is today. Select a build name to open it.</p>
       <div class="ov">
         <span></span>
-        <div class="ov-track" style="height: 18px; border-left: 0" aria-hidden="true">
-          <span class="yr" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
+        <div class="ov-track" style="height: 18px; border-left: 0; overflow: hidden" aria-hidden="true">
+          <span class="yr yr-first" style="left: 0%">Oct 2026</span><span class="yr" style="left: 7.84%">2027</span><span class="yr" style="left: 33.33%">2028</span><span class="yr" style="left: 58.82%">2029</span><span class="yr" style="left: 86.27%">2030</span>
         </div>
         <a class="ov-name" href="#" aria-label="Build 5.0: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress">Build 5.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-current="true" style="font-weight: 700" aria-label="Build 5.1: selected; work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned">Build 5.1 ◂</a><div class="ov-track" aria-hidden="true"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>
@@ -246,8 +263,8 @@ document.addEventListener('focusin', function (e) {
           <th scope="col" style="padding: 8px 16px; border-bottom: 1px solid #DADDE3; font-weight: 600">Last scheduled work</th>
         </tr></thead>
         <tbody>
-          <tr><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC"><span class="id">F-101</span> Team access controls</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Identity</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Access change audit history and policy review.</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">2</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">S-27.5 · 1 sprint before the target sprint</td></tr>
-          <tr><td style="padding: 10px 16px"><span class="id">F-103</span> Delivery health dashboard</td><td style="padding: 10px 16px">Insights</td><td style="padding: 10px 16px">Milestone progress, blocker summaries, and risk signals.</td><td style="padding: 10px 16px">4</td><td style="padding: 10px 16px">S-27.6 · the target sprint</td></tr>
+          <tr><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC"><span class="id">F-101</span> Team access controls</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Identity</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">Access change audit history and policy review.</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">2</td><td style="padding: 10px 16px; border-bottom: 1px solid #E6E8EC">S-27.5 · 1 sprint before target</td></tr>
+          <tr><td style="padding: 10px 16px"><span class="id">F-103</span> Delivery health dashboard</td><td style="padding: 10px 16px">Insights</td><td style="padding: 10px 16px">Milestone progress, blocker summaries, and risk signals.</td><td style="padding: 10px 16px">4</td><td style="padding: 10px 16px">S-27.6 · in the target sprint · 0 sprints before target</td></tr>
         </tbody>
       </table>
     </section>
