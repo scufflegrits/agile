@@ -29,7 +29,7 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "prototype"))
-PAGES = ["build.html", "feature.html", "changes.html"]
+PAGES = ["build.html", "feature.html", "changes.html", "list.html", "states.html"]
 SIZES = [("100%", 1360, 900), ("200%", 680, 450), ("400%", 340, 225)]
 
 PROBE = """

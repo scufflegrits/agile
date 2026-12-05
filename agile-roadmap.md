@@ -127,7 +127,7 @@ The grid carries no work item IDs, statuses, or dependencies:
   - `Planned`: future work for a build that is Planned or In progress.
   - `Proposed`: future work for a Proposed build, and all unscheduled work.
 
-`Done` and `In progress` are reserved for a source that actually reports progress, such as the optional Jira corroboration. The views say where each status comes from, and show `Unknown` where nothing supplies one.
+`Done` and `In progress` are reserved for a source that actually reports progress, such as the optional Jira corroboration. The views say where each status comes from, and show `Unknown` where nothing supplies one, for example when the build document gives no build status (Planned or Proposed can't be told). Its mark is a dotted square, with the word "Unknown".
 
 **Sample calendar rule.** Sprints are 4 weeks long and run back to back (Monday start, Friday end of week 4), anchored on 2026-01-05. The label `YY.N` uses the year of the sprint's start date: usually 13 sprints per year, but 14 in 2029. A build's target date is the end date of its final sprint; **this part is confirmed for the real build document** (Dec 4, 2026). Build versions are unrelated to sprint labels. The rest of the rule is a stand-in until the real convention is confirmed.
 
@@ -173,7 +173,7 @@ A roadmap view should surface what deserves a look, ahead of individual work ite
 | Signal | Rule |
 |---|---|
 | Excluded cells | Cells in this import couldn't be read (e.g. a misspelled build) and are missing until fixed. Marked on every build and feature they affect, so nothing looks more complete than it is. |
-| Missing data | A target date or sprint dates are unknown, so date checks for that build can't run. Data completeness, not a forecast. |
+| Missing data | A target date, build status or sprint dates are unknown, so checks that need them can't run. Facts that need them say "Unknown", and items whose status depends on them show status Unknown. Data completeness, not a forecast. |
 | Work after target | Scheduled work ends after its build's target date. |
 | Moved into or past the target sprint | Since the compared import, an item moved into its build's target sprint or later. |
 | Scoped, no work | A feature is scoped in a build but has no scheduled work for it. A neutral "to review" mark, distinct from an exclusion: the slice may be intentionally empty. |
@@ -183,9 +183,9 @@ A roadmap view should surface what deserves a look, ahead of individual work ite
 
 "Last work in the target sprint" (slack 0) is deliberately **not** a signal: in the sample, every build ends that way, so it wouldn't distinguish anything. It is a schedule fact in the summary. A move that *reduces* slack to 0 is a signal (above). On the feature view, slack and last work are stated for that feature within each build ("F-103's last work here"), not for the whole build.
 
-**Where marks appear.** An excluded cell or a "to review" item is marked on the build and feature pickers, and in the affected view it appears as a notice directly under the schedule facts (not drafted yet).
+**Where marks appear.** An excluded cell or a "to review" item is marked on the build and feature pickers, and in the affected view it appears as a notice directly under the schedule facts: orange with ⚠ for an excluded cell, grey with ◇ for a to-review item. The notice names the cell or the feature, says what isn't counted, and links to Validation. On the timeline, an excluded cell keeps a dashed placeholder in its sprint (not an item, not counted), and a scoped feature with no work keeps an empty lane. The facts count only what was read ("4 of 4 items + 1 excluded cell, not counted"). See `prototype/states.html`.
 
-**Checked, not checked.** Each view lists the checks that ran with no findings, collapsed by default. A check that couldn't run because data is missing says "not checked", never "nothing found".
+**Checked, not checked.** Each view lists the checks that ran with no findings, collapsed by default. A check that couldn't run because data is missing says "not checked", never "nothing found", and stays open above the collapsed checks, naming what it needs ("2 not checked · need the target date").
 
 Wording is careful about what the data can say. "6 of 6 scheduled by target" is a schedule fact; the spreadsheet can't tell whether the work will be finished, so the views never say "will make its target".
 
@@ -204,7 +204,7 @@ Wording is careful about what the data can say. "6 of 6 scheduled by target" is 
 - **Long range:** keep near-term detail useful, and show far-future work as lightweight proposed placeholders.
 - **Changes:** lead with the planning consequence ("moved one sprint later; now in the target sprint"), then the detail.
 - **Other builds' work** in the same sprints is context, not a capacity warning, and says so.
-- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details. Each card's accessible name includes its item, feature, build, sprint, and status. The timeline uses table semantics (column headers for sprints, row headers for lanes). Focused cards scroll fully into view, clear of the sticky lane labels (checked by `tools/check-focus.py`). When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
+- **Accessibility:** a keyboard-accessible table/list view with the same dates, signals, and source details, reached by a Timeline/List switch. It lists items by sprint (rows for collapsed gaps, today's sprint and the sprint after the target included), with sprints before target, signals and changes, and the source cell (`prototype/list.html`). Each card's accessible name includes its item, feature, build, sprint, and status. The timeline uses table semantics (column headers for sprints, row headers for lanes). Focused cards scroll fully into view, clear of the sticky lane labels (checked by `tools/check-focus.py`). When dates are missing, use sprint order and say the dates are unknown rather than inventing them.
 - **Legibility:** test early. 50+ sprint columns need zoom levels (build overview, sprint overview, feature detail).
 
 ## Technical approach
@@ -266,7 +266,7 @@ Re-check licenses and maintenance status before adopting any of these.
 2. **Update the real spreadsheet** as described under Changes to the real spreadsheet, near-term first. Get a redacted sample (even 20 rows) to confirm the grid shape, cell format, and how sprint dates are recorded.
 3. **Confirm the vocabulary and calendar:** sprint labels and dates, build version naming, and where the management build document keeps target dates and statuses.
 4. **Explore SOW traceability with management** (see Exploration: SOW traceability). Confirm section granularity, whether contract dates matter, and who would maintain the mapping, before adding it to scope.
-5. **Finish the three designs the prototype sign-off asked for** (review 6), before building the views:
+5. **Finish the three designs the prototype sign-off asked for** (review 6), before building the views. Drafted in `prototype/list.html` and `prototype/states.html`, awaiting review 7:
    - the keyboard-accessible table/list view, with the same dates, signals and source details as the timeline;
    - the Unknown status and "not checked" states, so missing inputs never look like a clean schedule or a completed check;
    - the in-view notice for an excluded cell or a "to review" item, under the schedule facts.

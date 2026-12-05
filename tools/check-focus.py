@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Check that keyboard focus keeps prototype timeline cards fully visible.
 
-For each standalone prototype page with a sideways-scrolling timeline
-(prototype/build.html, feature.html), loads a temporary copy in headless
+For each standalone prototype page with sideways-scrolling regions
+(prototype/build.html, feature.html, list.html, states.html), loads a temporary copy in headless
 Chromium with a small script that focuses every focusable element inside the
-timeline in Tab order, forward then backward, and records whether the element
+scrolling region (timelines and the list) in Tab order, forward then backward, and records whether the element
 is fully visible: inside the scroll region and, unless it is part of the sticky
 lane label, clear of it.
 Prints any element that isn't, and exits 1 if there are any.
@@ -23,33 +23,36 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "prototype"))
-PAGES = ["build.html", "feature.html"]
+PAGES = ["build.html", "feature.html", "list.html", "states.html"]
 WIDTH, HEIGHT = 1360, 1000
 
 PROBE = """
 <script>
 window.addEventListener('load', () => {
-  const region = document.querySelector('.scroll');
-  const lane = region.querySelector('.lane');
-  const items = [...region.querySelectorAll('button, a[href], [tabindex="0"]')]
-    .filter(el => el !== region);
   const bad = [];
-  const check = (el, pass) => {
-    el.focus();
-    const r = el.getBoundingClientRect(), g = region.getBoundingClientRect();
-    // Elements in the sticky lane itself only need to be inside the region.
-    const laneRight = el.closest('.lane') ? g.left : lane.getBoundingClientRect().right;
-    if (r.left < laneRight - 0.5 || r.right > g.right + 0.5) {
-      bad.push({pass, label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 60),
-                left: Math.round(r.left), right: Math.round(r.right),
-                visibleFrom: Math.round(laneRight), visibleTo: Math.round(g.right)});
-    }
-  };
-  items.forEach(el => check(el, 'forward'));
-  [...items].reverse().forEach(el => check(el, 'backward'));
+  let checked = 0;
+  for (const region of document.querySelectorAll('.scroll')) {
+    const lane = region.querySelector('.lane');
+    const items = [...region.querySelectorAll('button, a[href], [tabindex="0"]')]
+      .filter(el => el !== region);
+    checked += items.length;
+    const check = (el, pass) => {
+      el.focus();
+      const r = el.getBoundingClientRect(), g = region.getBoundingClientRect();
+      // Elements in the sticky lane itself (or regions with no lane) only need to be inside the region.
+      const laneRight = (!lane || el.closest('.lane')) ? g.left : lane.getBoundingClientRect().right;
+      if (r.left < laneRight - 0.5 || r.right > g.right + 0.5) {
+        bad.push({pass, label: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 60),
+                  left: Math.round(r.left), right: Math.round(r.right),
+                  visibleFrom: Math.round(laneRight), visibleTo: Math.round(g.right)});
+      }
+    };
+    items.forEach(el => check(el, 'forward'));
+    [...items].reverse().forEach(el => check(el, 'backward'));
+  }
   const out = document.createElement('pre');
   out.id = 'focus-result';
-  out.textContent = JSON.stringify({checked: items.length, bad});
+  out.textContent = JSON.stringify({checked, bad});
   document.body.appendChild(out);
 });
 </script>

@@ -47,7 +47,7 @@ The fixtures are generated, internally consistent, and pass the validator with n
 1. **Ask management and the Jira admin** the questions in `research-jira.md`, and record the answers there. Include the SOW questions (granularity, due dates, who maintains the mapping), and ask for a redacted Jira CSV export of one team and a few sprints.
 2. **Real spreadsheet:** add the Feature ID column (near-term first) and share a redacted sample, to confirm the grid shape, the cell format, and where sprint dates live.
 3. **Grid importer:** CSV to snapshot, with validation reported by sprint column and feature row. Add a broken grid fixture and tests (plan step 6).
-4. **Finish the signed-off prototype's missing designs** (plan step 5): the table/list view, the Unknown and "not checked" states, and the in-view notices.
+4. **Review the drafted missing designs** (plan step 5): `prototype/list.html` and `prototype/states.html`. The review prompt is `private/prompt07.md`.
 5. **Read-only views:** the local server, feature view, build view, table/list view, and validation report (plan step 7).
 6. **Snapshot comparison, move preview, and static export** (plan steps 8–10).
 7. **Pilot** with real data, then decide on phase 2.

@@ -9,7 +9,7 @@ Helper scripts for the Agile Roadmap Explorer fixtures. They need only Python 3 
 | `make-broken-fixture.py` | Builds `fixtures/broken/` by applying deliberate mistakes to the valid fixtures. Each mistake is listed with the rule it should trigger. |
 | `export-prototype.py` | Turns the prototype's canvas sources (`prototype/canvas/`) into standalone pages (`prototype/*.html`). |
 | `screenshot-prototype.py` | Screenshots the standalone prototype pages with headless Chromium (desktop width) for a quick visual check. |
-| `check-focus.py` | Tabs through each prototype timeline in headless Chromium and reports any focused card or link that isn't fully visible (outside the scroll area or under the sticky lane). |
+| `check-focus.py` | Tabs through every sideways-scrolling region of the prototype pages (the timelines and the list) in headless Chromium and reports any focused card or link that isn't fully visible (outside the scroll area or under the sticky lane). |
 | `check-reflow.py` | Loads each prototype page at the 100%, 200% and 400% browser-zoom widths (1360, 680, 340px) in headless Chromium and reports sideways page scrolling and content spilling out of its box, outside the timeline and scope table. In the to-scale strips it also reports clipped year labels and gap labels that cover a marker. |
 | `inspect-grid.py` | Summarizes a sprint grid CSV: items and builds per row, sprints with more than one build in flight, and cells missing a `<build> \| ` prefix. A quick look-around aid, not the importer. |
 | `check-links.py` | Checks relative links and `#anchors` in the project's Markdown files (skipping `private/`). |

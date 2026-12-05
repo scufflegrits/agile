@@ -60,6 +60,10 @@ details>summary{cursor:pointer}
 .pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
 .flag{font-weight:600;color:#8A3B08}
 .review{font-weight:600;color:#1A1D23}
+.switch{display:inline-flex;border:1px solid #7A8290;border-radius:6px;overflow:hidden}
+.switch a{display:inline-flex;align-items:center;padding:6px 14px;min-height:24px;font-size:13px;color:#1A1D23;text-decoration:none}
+.switch a+a{border-left:1px solid #7A8290}
+.switch a[aria-current]{background:#1F4FBF;color:#FFFFFF;font-weight:600}
 .edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
 /* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
    Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
@@ -109,7 +113,7 @@ document.addEventListener('focusin', function (e) {
   <a class="tab" href="Changes.dc.html#validation">Validation <span class="badge">2</span></a>
 </nav>
 
-<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples.</div>
+<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples. <a href="States.dc.html">See how views mark them</a>.</div>
 
 <div class="layout">
 
@@ -177,13 +181,13 @@ document.addEventListener('focusin', function (e) {
         </div>
         <a class="ov-name" href="#" aria-label="Build 5.0: work Oct 2026 to Mar 2027; target Mar 26, 2027; In progress">Build 5.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 0%; width: 13.73%"></span><span class="tick" style="left: 13.73%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-current="true" style="font-weight: 700" aria-label="Build 5.1: selected; work Dec 2026 to Jun 2027; target Jun 18, 2027; Planned">Build 5.1 ◂</a><div class="ov-track" aria-hidden="true"><span class="bar bar-sel" style="left: 5.88%; width: 13.73%"></span><span class="tick" style="left: 19.61%"></span><span class="now" style="left: 5.88%"></span></div>
-        <a class="ov-name" href="#" aria-label="Build 5.2: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import">Build 5.2 <span class="flag">⚠</span></a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="States.dc.html#excluded" aria-label="Build 5.2: work Mar to Oct 2027; target Oct 8, 2027; Planned; 1 cell excluded from this import">Build 5.2 <span class="flag">⚠</span></a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 13.73%; width: 13.73%"></span><span class="tick" style="left: 27.45%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 6.0: work Jul 2027 to Mar 2028; target Mar 24, 2028; Planned">Build 6.0</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 21.57%; width: 17.65%"></span><span class="tick" style="left: 39.22%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 6.1: work Mar to Sep 2028; target Sep 8, 2028; Planned">Build 6.1</a><div class="ov-track" aria-hidden="true"><span class="bar" style="left: 39.22%; width: 11.76%"></span><span class="tick" style="left: 50.98%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 7.0: work May 2028 to Mar 2029; target Mar 23, 2029; Proposed">Build 7.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 43.14%; width: 21.57%"></span><span class="tick" style="left: 64.71%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 7.1: work Mar to Sep 2029; target Sep 7, 2029; Proposed">Build 7.1</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 64.71%; width: 11.76%"></span><span class="tick" style="left: 76.47%"></span><span class="now" style="left: 5.88%"></span></div>
         <a class="ov-name" href="#" aria-label="Build 8.0: work Sep 2029 to Jun 2030; target Jun 14, 2030; Proposed">Build 8.0</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 76.47%; width: 19.61%"></span><span class="tick" style="left: 96.08%"></span><span class="now" style="left: 5.88%"></span></div>
-        <a class="ov-name" href="#" aria-label="Build 8.1: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review">Build 8.1 ◇</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
+        <a class="ov-name" href="States.dc.html#review" aria-label="Build 8.1: work Apr 2029 to Aug 2030; target Aug 9, 2030; Proposed; 1 item to review">Build 8.1 ◇</a><div class="ov-track" aria-hidden="true"><span class="bar bar-prop" style="left: 66.67%; width: 33.33%"></span><span class="tick" style="left: 99.6%"></span><span class="now" style="left: 5.88%"></span></div>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 12px; color: #3F4652" aria-hidden="true">
         <span><span style="display: inline-block; width: 18px; height: 10px; background: #7389B3; border: 1px solid #5D6B85; border-radius: 2px; vertical-align: -1px; margin-right: 5px"></span>Planned or in progress</span>
@@ -196,6 +200,7 @@ document.addEventListener('focusin', function (e) {
     </details>
 
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 12px; color: #3F4652">
+      <nav class="switch" aria-label="Show Build 5.1's work as"><a href="Build.dc.html" aria-current="page">Timeline</a><a href="List.dc.html">List</a></nav>
       <span><span class="st st-past"></span>Past</span>
       <span><span class="st st-cur"></span>Current sprint</span>
       <span><span class="st st-plan"></span>Planned</span>
@@ -253,7 +258,7 @@ document.addEventListener('focusin', function (e) {
           </div>
         </div>
       </div>
-      <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). <a href="#">Show as a list</a> (not drafted yet).</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
+      <div class="edge"><span>Scroll sideways (Shift + mouse wheel, or focus the timeline and use the arrow keys). Or switch to the <a href="List.dc.html">list</a>.</span><span aria-hidden="true" style="font-weight: 600; white-space: nowrap">More sprints →</span></div>
     </div>
 
     <section id="scope" aria-label="Scope in this build" class="panel" style="overflow-x: auto">

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marks and missing data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F4FBF}a:hover{color:#163A8F}
+:focus-visible{outline:3px solid #1F4FBF;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tl{display:grid;grid-template-columns:var(--lane,200px) repeat(var(--n),minmax(140px,1fr))}
+.r{display:contents}
+.scroll{overflow-x:auto;scroll-padding:0 24px 0 216px}
+.c,.hd{scroll-margin:0 16px}
+.fin{border-right:3px dashed #1A1D23}
+.hd{padding:8px 10px;border-bottom:1px solid #DADDE3;font-size:12px;line-height:1.35;color:#3F4652;background:#FFFFFF}
+.c{min-height:104px;padding:8px;border-left:1px solid #E6E8EC;border-bottom:1px solid #E6E8EC;box-sizing:border-box}
+.today{background:#EEF3FC}
+.gap{background:repeating-linear-gradient(135deg,#F4F5F7 0 6px,#ECEEF1 6px 12px)}
+.gap-hd{font-weight:600;color:#1A1D23}
+.after{background:#FBFBFC}
+.lane{padding:10px 12px;border-bottom:1px solid #E6E8EC;background:#FFFFFF;position:sticky;left:0;z-index:1;font-size:12px;color:#3F4652;line-height:1.4}
+.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:left;font:inherit;font-size:13px;line-height:1.35;color:#1A1D23;background:#FFFFFF;border:1px solid #7A8290;border-radius:6px;padding:7px 8px;cursor:pointer}
+.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#3F4652}
+.st{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;vertical-align:-2px;margin-right:5px;flex:none}
+.st-past{background:#1A1D23}
+.st-cur{background:linear-gradient(90deg,#1A1D23 50%,transparent 50%);border:2px solid #1A1D23}
+.st-plan{border:2px solid #1A1D23}
+.st-prop{border:2px dashed #3F4652}
+.btn{font:inherit;font-size:13px;padding:10px 14px;border-radius:6px;border:1px solid #7A8290;background:#FFFFFF;color:#1A1D23;cursor:pointer;min-height:44px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:12px 14px;font-size:14px;color:#3F4652;text-decoration:none;border-bottom:3px solid transparent}
+.tab-on{color:#1A1D23;border-bottom-color:#1F4FBF;font-weight:600}
+.badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:#FBEDE3;color:#8A3B08}
+.panel{background:#FFFFFF;border:1px solid #DADDE3;border-radius:8px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));overflow:hidden}
+.fact{padding:12px 16px;border-left:1px solid #E6E8EC;font-size:13px;line-height:1.45}
+.facts .fact{border-top:1px solid #E6E8EC;margin:-1px 0 0 -1px}
+.fact .k{font-size:12px;color:#3F4652}.fact .v{font-size:18px;font-weight:700}
+.sig{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;padding:12px 18px;border-top:1px solid #E6E8EC;font-size:13px;line-height:1.5}
+.sig-k{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#1A1D23}
+.rule{font-size:12px;color:#3F4652}
+details>summary{cursor:pointer}
+.ov{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:0 12px;font-size:12px}
+.ov-name{font-size:12px;padding:3px 6px;margin-left:-6px;color:#1A1D23;white-space:nowrap;text-decoration:none;border-radius:4px}
+.ov-name:hover{text-decoration:underline}
+.ov-name[aria-current]{background:#E8EEFB;font-weight:700}
+.ov-track{position:relative;height:20px;border-left:1px solid #E6E8EC}
+.bar{position:absolute;top:4px;height:12px;border-radius:3px;background:#7389B3;border:1px solid #5D6B85;box-sizing:border-box}
+.bar-prop{background:repeating-linear-gradient(135deg,#FFFFFF 0 4px,#7389B3 4px 8px)}
+.bar-sel{background:#1F4FBF;border-color:#163A8F}
+.tick{position:absolute;top:0;height:20px;border-left:2px solid #1A1D23}
+.now{position:absolute;top:0;height:100%;border-left:2px solid #1F4FBF}
+.yr{position:absolute;top:0;font-size:12px;color:#3F4652;border-left:1px solid #DADDE3;padding-left:4px;height:100%}
+.pick{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;font-size:13px;padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:#1A1D23;min-height:44px}
+.flag{font-weight:600;color:#8A3B08}
+.review{font-weight:600;color:#1A1D23}
+.switch{display:inline-flex;border:1px solid #7A8290;border-radius:6px;overflow:hidden}
+.switch a{display:inline-flex;align-items:center;padding:6px 14px;min-height:24px;font-size:13px;color:#1A1D23;text-decoration:none}
+.switch a+a{border-left:1px solid #7A8290}
+.switch a[aria-current]{background:#1F4FBF;color:#FFFFFF;font-weight:600}
+.notice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:12px 16px;font-size:13px;line-height:1.5;border-top:1px solid #E6E8EC}
+.notice-x{background:#FDF3EC;box-shadow:inset 4px 0 0 #8A3B08}
+.notice-r{background:#F4F5F7;box-shadow:inset 4px 0 0 #3F4652}
+.notice .ic{font-size:15px;font-weight:700;line-height:1.3}
+.xcell{display:flex;flex-direction:column;gap:4px;font-size:12px;line-height:1.4;color:#1A1D23;background:#FFFFFF;border:2px dashed #8A3B08;border-radius:6px;padding:6px 8px}
+.st-unk{border:2px dotted #1A1D23;border-radius:2px}
+.ex{display:flex;flex-direction:column;gap:12px;padding-top:8px;scroll-margin-top:16px}
+.ex-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-top:20px;border-top:2px solid #DADDE3}
+.ex-hd h2{margin:0;font-size:18px}
+.ex-note{margin:0;font-size:13px;line-height:1.5;color:#3F4652;max-width:820px}
+.mini-h{font-size:20px;font-weight:700;margin:2px 0 0}
+.tile{display:block;padding:12px 14px;font-size:13px;line-height:1.5;color:#1A1D23;text-decoration:none}
+.unsched{background:#F6F7F9}
+.edge{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#3F4652;margin-top:6px}
+/* Browser zoom shrinks the CSS viewport (200% at 1360px is about 680px; 400% about 340px).
+   Desktop only, but zoom must still work: stack the picker above the view and let panels wrap. */
+.layout{display:flex;gap:24px;padding:20px 24px 24px;max-width:1600px;box-sizing:border-box}
+.side{flex:0 0 240px;display:flex;flex-direction:column;gap:6px}
+.view{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1100px){
+  .layout{flex-direction:column;gap:16px;padding:16px}
+  .side{flex:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
+  .side>label,.side>.grp{grid-column:1/-1}
+  .yr-first{display:none}
+}
+@media (max-width:700px){
+  .sig{grid-template-columns:1fr}
+  .ov{grid-template-columns:96px minmax(0,1fr)}
+  .tl{--lane:120px}
+  .scroll{scroll-padding:0 24px 0 136px}
+}
+/* 400% zoom only (about 340px): label every other year and shorten gap labels, so nothing is clipped or covers a marker. */
+@media (max-width:500px){
+  .yr-minor{color:transparent}
+}
+</style>
+<script>
+/* Chromium leaves a partly visible element partly hidden when it gets focus; scroll the whole thing into view (respecting scroll-padding, so it clears the sticky lane). */
+document.addEventListener('focusin', function (e) {
+  var region = e.target.closest && e.target.closest('.scroll');
+  if (region && e.target !== region && !e.target.closest('.lane')) e.target.scrollIntoView({block: 'nearest', inline: 'nearest'});
+});
+</script>
+</helmet>
+
+<div style="min-height: 100%; background: #F6F7F9; font-family: Inter, system-ui, sans-serif; color: #1A1D23">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
+  <strong style="font-size: 16px; font-weight: 700">Roadmap Explorer</strong>
+  <span style="font-size: 13px; color: #3F4652; padding: 6px 10px; border: 1px solid #DADDE3; border-radius: 6px">Snapshot: <b style="color: #1A1D23">sprint-grid.csv</b> · imported Dec 4, 2026, 10:30 · read-only</span>
+  <span style="flex: 1 1 0"></span>
+  <button class="btn" type="button">Re-import spreadsheet</button>
+  <button class="btn" type="button">Export static page</button>
+</header>
+
+<nav aria-label="Views" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 0 24px; background: #FFFFFF; border-bottom: 1px solid #DADDE3">
+  <a class="tab" href="Build.dc.html">Build</a>
+  <a class="tab" href="Main.dc.html">Feature</a>
+  <a class="tab" href="Changes.dc.html">Changes <span class="badge" style="background: #E8EEFB; color: #1F4FBF">5</span></a>
+  <a class="tab" href="Changes.dc.html#validation">Validation <span class="badge">2</span></a>
+</nav>
+
+<div role="note" style="padding: 8px 24px; background: #FFF8E6; border-bottom: 1px solid #E8D9A8; font-size: 13px; line-height: 1.5; color: #1A1D23"><b>Prototype with sample data.</b> Nothing here is live. The changes, the problems, the marks they cause (“1 cell excluded”, “1 to review”) and the tab badge counts are invented examples. This page shows how views mark them.</div>
+
+<div class="layout" style="display: block">
+  <main class="view" style="max-width: 1240px">
+
+    <div>
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -.01em">Marks and missing data</h1>
+      <p class="ex-note" style="margin-top: 6px">How the build and feature views look when an import is incomplete or needs a review. Each example shows the top of the affected view, then an excerpt of its timeline. Examples 1 to 3 use the invented problems listed on the <a href="Changes.dc.html#validation">Validation</a> screen; example 4 is invented for this page only.</p>
+      <ol style="margin: 10px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.8">
+        <li><a href="#excluded">Build 5.2: a cell excluded from the import</a> <span class="flag">⚠</span></li>
+        <li><a href="#excluded-feature">F-104: the same excluded cell, on the feature view</a> <span class="flag">⚠</span></li>
+        <li><a href="#review">Build 8.1: a scoped feature with no work, to review</a> ◇</li>
+        <li><a href="#unknown">Build 6.1: target date and status missing, so “Unknown” and “not checked”</a></li>
+      </ol>
+    </div>
+
+    <section id="excluded" class="ex" aria-labelledby="ex1">
+      <div class="ex-hd"><h2 id="ex1">1 · Build 5.2: a cell excluded from the import</h2><span class="flag">⚠ 1 cell excluded</span></div>
+      <p class="ex-note">The notice sits directly under the schedule facts, because those facts are incomplete. It names the cell, says what was left out of the counts, and links to the problem. The timeline keeps a dashed placeholder where the cell sits, so the gap in the plan isn't hidden; the placeholder is not an item and isn't counted.</p>
+      <div>
+        <div class="id" style="font-size: 13px">Build 5.2 · Planned · target sprint S-27.10</div>
+        <div class="mini-h">Build 5.2 · Roadmap sharing</div>
+      </div>
+    <section aria-label="Build 5.2 at a glance" class="panel">
+        <div class="facts">
+          <div class="fact"><div class="k">Target</div><div class="v">Oct 8, 2027</div>End of S-27.10 · 44 weeks away</div>
+          <div class="fact"><div class="k">Scheduled by target</div><div class="v">4 of 4 items</div>1 feature · 0 unscheduled<br><span class="flag">+ 1 excluded cell, not counted</span></div>
+          <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-27.10</div>In the target sprint · 0 sprints before target</div>
+          <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">2 changes to Build 5.2</div>W-075 moved earlier; W-019 reworded<br><a href="Changes.dc.html">5 changes across all builds</a></div>
+        </div>
+        <div class="notice notice-x">
+          <span class="ic flag" aria-hidden="true">⚠</span>
+          <span><b>1 cell excluded from this import, so Build 5.2 may have more work than shown.</b> Row 5 (F-104), column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> The build name isn't recognised, so this work is not counted in the facts above or in the checks. Fix the cell in the spreadsheet and re-import. <a href="Changes.dc.html#validation">See it in Validation</a></span>
+        </div>
+      <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
+      </section>
+    <section aria-labelledby="sig1" class="panel">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 18px 8px">
+        <h3 id="sig1" style="margin: 0; font-size: 15px">Plan signals · 1</h3>
+        <span class="rule">Most important first, each with the rule that raised it.</span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Excluded cells</span>
+        <span>1 F-104 cell, in S-27.9; details in the notice above.<br><span class="rule">Rule: cells in this import that couldn't be read are missing from the view until fixed.</span></span>
+      </div>
+      <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
+        <summary>4 checks: no findings, on the 4 items that could be read</summary>
+        <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
+          <li>No work scheduled after the target.</li>
+          <li>Every feature scoped in Build 5.2 has scheduled work.</li>
+          <li>No unscheduled work for Build 5.2.</li>
+          <li>The target date and all sprint dates are known.</li>
+        </ul>
+      </details>
+    </section>
+    <div>
+      <div class="scroll panel" role="region" aria-label="Build 5.2 work by feature and sprint, S-27.7 to S-27.11. Scroll sideways for later sprints." tabindex="0">
+        <div class="tl" role="table" aria-label="Build 5.2 work by feature and sprint, S-27.7 to S-27.11" style="--n: 5">
+          <div class="r" role="row">
+            <div class="hd lane" role="columnheader" style="font-weight: 600; color: #1A1D23">Feature lane</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.7</b><br>Jun 21 – Jul 16</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.8</b><br>Jul 19 – Aug 13</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-27.9</b><br>Aug 16 – Sep 10</div>
+            <div class="hd fin" role="columnheader"><b style="color: #1A1D23">S-27.10</b> · target sprint<br>Sep 13 – Oct 8<br><b style="color: #1A1D23">Target Oct 8 ▸</b></div>
+            <div class="hd after" role="columnheader"><b style="color: #1A1D23">S-27.11</b> · after target<br>Oct 11 – Nov 5</div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-104</a> Shared roadmap view<br>Planning team</div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-018, F-104, Build 5.2, S-27.7, Planned: Sketch a read-only roadmap view and validate stakeholder needs."><span class="id"><span class="st st-plan"></span>W-018 · Planned</span>Sketch a read-only roadmap view and validate stakeholder needs.</button></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-019, F-104, Build 5.2, S-27.8, Planned: Render build and sprint milestones from linked planning data."><span class="id"><span class="st st-plan"></span>W-019 · Planned</span>Render build and sprint milestones from linked planning data.</button></div>
+            <div class="c" role="cell"><div class="xcell"><span class="flag">⚠ Excluded cell · not counted</span><span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span><span>Row 5, S-27.9. <a href="Changes.dc.html#validation">See it in Validation</a></span></div></div>
+            <div class="c fin" role="cell"><button class="card" type="button" aria-label="W-021, F-104, Build 5.2, S-27.10, the target sprint, Planned: Add keyboard navigation, empty states, and accessibility review fixes."><span class="id"><span class="st st-plan"></span>W-021 · Planned</span>Add keyboard navigation, empty states, and accessibility review fixes.</button></div>
+            <div class="c after" role="cell"><span style="font-size: 12px; color: #3F4652">Nothing scheduled after target</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="edge"><span>Excerpt from S-27.7; W-075 in S-27.4 is on the full view, before a collapsed gap.</span></div>
+    </div>
+    </section>
+
+    <section id="excluded-feature" class="ex" aria-labelledby="ex2">
+      <div class="ex-hd"><h2 id="ex2">2 · F-104: the same excluded cell, on the feature view</h2><span class="flag">⚠ 1 cell excluded</span></div>
+      <p class="ex-note">The feature view puts the notice under the build tiles, its schedule facts, and marks the affected tile. The timeline placeholder is the same as in example 1.</p>
+      <div>
+        <div class="id" style="font-size: 13px">F-104 · Planning project · Planning team</div>
+        <div class="mini-h">F-104 · Shared roadmap view</div>
+        <p style="margin: 4px 0 0; font-size: 13px; color: #3F4652">Since the Nov 6 import: 2 changes to F-104 · <a href="Changes.dc.html">5 across all builds</a></p>
+      </div>
+      <section aria-label="F-104's builds" class="panel" style="overflow: hidden">
+        <div class="tiles" style="padding: 12px">
+          <a href="#excluded" class="panel tile" style="border-color: #8A3B08">
+            <div style="font-weight: 700; font-size: 15px">Build 5.2 <span style="font-weight: 400; color: #3F4652">Roadmap sharing</span></div>
+            <div style="margin: 2px 0 4px">Read-only roadmap with filters, details, and share mode.</div>
+            <div style="color: #3F4652">Target Oct 8, 2027 · Planned<br>4 items, all scheduled by target <span class="flag">+ 1 excluded cell</span><br>F-104's last work here: S-27.10, in the target sprint · 0 sprints before target</div>
+          </a>
+          <a href="Build.dc.html" class="panel tile">
+            <div style="font-weight: 700; font-size: 15px">Build 8.0 <span style="font-weight: 400; color: #3F4652">Long-range planning</span></div>
+            <div style="margin: 2px 0 4px">Dependency links, change-impact preview, and source references.</div>
+            <div style="color: #3F4652">Target Jun 14, 2030 · Proposed<br>5 items: 4 scheduled by target, 1 unscheduled<br>F-104's last work here: S-30.5, in the target sprint · 0 sprints before target</div>
+          </a>
+        </div>
+        <div class="notice notice-x">
+          <span class="ic flag" aria-hidden="true">⚠</span>
+          <span><b>1 cell excluded from this import, so F-104's Build 5.2 work may be more than shown.</b> Row 5, column S-27.9: <span class="id">“Buld 5.2 | Add feature filters, detail panels, and a read-only share mode.”</span> Not counted in the Build 5.2 tile or the checks until the cell is fixed. <a href="Changes.dc.html#validation">See it in Validation</a></span>
+        </div>
+      </section>
+    </section>
+
+    <section id="review" class="ex" aria-labelledby="ex3">
+      <div class="ex-hd"><h2 id="ex3">3 · Build 8.1: a scoped feature with no work, to review</h2><span class="review">◇ 1 to review</span></div>
+      <p class="ex-note">A neutral notice, grey rather than orange: nothing was skipped, and the slice may be empty on purpose. The feature keeps an empty lane on the timeline, so the missing work is visible where it would be. In the sample CSV, F-105 does have one Build 8.1 item (W-065); this example leaves it out.</p>
+      <div>
+        <div class="id" style="font-size: 13px">Build 8.1 · Proposed · target sprint S-30.7</div>
+        <div class="mini-h">Build 8.1 · Workspace automation</div>
+      </div>
+    <section aria-label="Build 8.1 at a glance" class="panel">
+        <div class="facts">
+          <div class="fact"><div class="k">Target</div><div class="v">Aug 9, 2030</div>End of S-30.7 · 3 years 8 months away</div>
+          <div class="fact"><div class="k">Scheduled by target</div><div class="v">7 of 8 items</div>3 features scoped, <span class="review">1 with no work</span> · 1 unscheduled</div>
+          <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-30.7</div>In the target sprint · 0 sprints before target</div>
+          <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">0 changes to Build 8.1</div><a href="Changes.dc.html">5 changes across all builds</a></div>
+        </div>
+        <div class="notice notice-r">
+          <span class="ic" aria-hidden="true">◇</span>
+          <span><b>1 to review: F-105 Workspace views is scoped in Build 8.1, but this import has no scheduled work for it.</b> The build document gives its scope as “Team-level workspace view templates.” Review the scope or the schedule: add the work, or confirm the slice is meant to stay empty for now. Not an exclusion: no cell was skipped, so the facts above are complete for what is scheduled. <a href="Changes.dc.html#validation">See it in Validation</a></span>
+        </div>
+      <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
+      </section>
+    <section aria-labelledby="sig3" class="panel">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 18px 8px">
+        <h3 id="sig3" style="margin: 0; font-size: 15px">Plan signals · 3</h3>
+        <span class="rule">Most important first, each with the rule that raised it.</span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Scoped, no work</span>
+        <span><a href="Main.dc.html">F-105</a>; details in the notice above.<br><span class="rule">Rule: a feature scoped in the build has no scheduled work for it. Marked “to review”, not as a problem.</span></span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Unscheduled</span>
+        <span><span class="id">W-073</span> (F-109): Review automation usage signals with privacy reviewers. No sprint yet.<br><span class="rule">Rule: work for this build with no sprint.</span></span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Long gap</span>
+        <span><a href="Main.dc.html"><b>10 sprints</b></a> with no F-109 work, S-29.6 to S-30.1, between its first and second Build 8.1 items.<br><span class="rule">Rule: 6 or more sprints in a row with no work for a feature, between two of its scheduled items.</span></span>
+      </div>
+      <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
+        <summary>3 checks: no findings</summary>
+        <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
+          <li>No cells for Build 8.1 were excluded from this import.</li>
+          <li>No work scheduled after the target.</li>
+          <li>The target date and all sprint dates are known.</li>
+        </ul>
+      </details>
+    </section>
+    <div>
+      <div class="scroll panel" role="region" aria-label="Build 8.1 work by feature and sprint, S-30.4 to S-30.7, and unscheduled work. Scroll sideways for later sprints." tabindex="0">
+        <div class="tl" role="table" aria-label="Build 8.1 work by feature and sprint, S-30.4 to S-30.7, and unscheduled work" style="--n: 5">
+          <div class="r" role="row">
+            <div class="hd lane" role="columnheader" style="font-weight: 600; color: #1A1D23">Feature lane</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-30.4</b><br>Apr 22 – May 17</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-30.5</b><br>May 20 – Jun 14</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-30.6</b><br>Jun 17 – Jul 12</div>
+            <div class="hd fin" role="columnheader"><b style="color: #1A1D23">S-30.7</b> · target sprint<br>Jul 15 – Aug 9<br><b style="color: #1A1D23">Target Aug 9 ▸</b></div>
+            <div class="hd unsched" role="columnheader"><b style="color: #1A1D23">Unscheduled</b><br>No sprint yet</div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-105</a> Workspace views<br>Workspace team<br><span class="review">◇ Scoped, no scheduled work</span></div>
+            <div class="c" role="cell"><span style="font-size: 12px; color: #3F4652">No F-105 work</span></div>
+            <div class="c" role="cell"><span style="font-size: 12px; color: #3F4652">No F-105 work</span></div>
+            <div class="c" role="cell"><span style="font-size: 12px; color: #3F4652">No F-105 work</span></div>
+            <div class="c fin" role="cell"><span style="font-size: 12px; color: #3F4652">No F-105 work</span></div>
+            <div class="c unsched" role="cell"><span style="font-size: 12px; color: #3F4652">No F-105 work</span></div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-107</a> Extension policy controls<br>Extensions team</div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-067, F-107, Build 8.1, S-30.5, Proposed: Add policy change history and extension update controls."><span class="id"><span class="st st-prop"></span>W-067 · Proposed</span>Add policy change history and extension update controls.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c fin" role="cell"><button class="card" type="button" aria-label="W-070, F-107, Build 8.1, S-30.7, the target sprint, Proposed: Complete extension lifecycle release readiness fixes."><span class="id"><span class="st st-prop"></span>W-070 · Proposed</span>Complete extension lifecycle release readiness fixes.</button></div>
+            <div class="c unsched" role="cell"></div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-109</a> Reviewable workspace automation<br>Automation team</div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-064, F-109, Build 8.1, S-30.4, Proposed: Add preview, approval, and undo for suggested workspace changes."><span class="id"><span class="st st-prop"></span>W-064 · Proposed</span>Add preview, approval, and undo for suggested workspace changes.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-068, F-109, Build 8.1, S-30.6, Proposed: Pilot automation suggestions with selected teams."><span class="id"><span class="st st-prop"></span>W-068 · Proposed</span>Pilot automation suggestions with selected teams.</button></div>
+            <div class="c fin" role="cell"><button class="card" type="button" aria-label="W-069, F-109, Build 8.1, S-30.7, the target sprint, Proposed: Evaluate the automation pilot and define follow-up scope."><span class="id"><span class="st st-prop"></span>W-069 · Proposed</span>Evaluate the automation pilot and define follow-up scope.</button></div>
+            <div class="c unsched" role="cell"><button class="card" type="button" aria-label="W-073, F-109, Build 8.1, unscheduled, Proposed: Review automation usage signals with privacy reviewers."><span class="id"><span class="st st-prop"></span>W-073 · Proposed</span>Review automation usage signals with privacy reviewers.</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="edge"><span>Excerpt from S-30.4; earlier Build 8.1 work (W-078, W-062) and F-109's 10-sprint gap are on the full view.</span></div>
+    </div>
+    </section>
+
+    <section id="unknown" class="ex" aria-labelledby="ex4">
+      <div class="ex-hd"><h2 id="ex4">4 · Build 6.1: target date and status missing</h2><span style="font-size: 13px; color: #3F4652">Invented for this page: in the sample data Build 6.1 has both</span></div>
+      <p class="ex-note">If the build document's row for Build 6.1 had no target date and no status, facts that need them say “Unknown” instead of a number, checks that need them say “not checked” and stay open rather than collapsed, and items show status Unknown, since Planned or Proposed comes from the build's status. The picker would read “Build 6.1 · Target unknown · Status unknown”. Missing sprint dates work the same way: columns keep sprint order and their headers say “dates unknown”.</p>
+      <div>
+        <div class="id" style="font-size: 13px">Build 6.1 · status unknown · target sprint unknown</div>
+        <div class="mini-h">Build 6.1 · Team configuration</div>
+      </div>
+    <section aria-label="Build 6.1 at a glance" class="panel">
+        <div class="facts">
+          <div class="fact"><div class="k">Target</div><div class="v">Unknown</div>Not in the build document</div>
+          <div class="fact"><div class="k">Scheduled by target</div><div class="v">Unknown</div>8 items scheduled, S-28.4 to S-28.9; no target to compare</div>
+          <div class="fact"><div class="k">Last scheduled work</div><div class="v">S-28.9</div>Sprints before target: unknown</div>
+          <div class="fact"><div class="k">Since the Nov 6 import</div><div class="v">0 changes to Build 6.1</div><a href="Changes.dc.html">5 changes across all builds</a></div>
+        </div>
+      <div style="padding: 8px 16px; border-top: 1px solid #E6E8EC; font-size: 12px; color: #3F4652">Schedule facts from the imported spreadsheet and the build document; changes compare two imports. Neither records progress, so the <b style="color: #1A1D23">delivery outlook is unknown</b> here.</div>
+      </section>
+    <section aria-labelledby="sig4" class="panel">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding: 12px 18px 8px">
+        <h3 id="sig4" style="margin: 0; font-size: 15px">Plan signals · 1</h3>
+        <span class="rule">Most important first, each with the rule that raised it.</span>
+      </div>
+      <div class="sig">
+        <span class="sig-k">Missing data</span>
+        <span>Build 6.1 has no target date or status in the build document, so 2 checks couldn't run and its 8 items show status Unknown. Add both to the build document and re-import.<br><span class="rule">Rule: a target date, build status or sprint dates are unknown, so checks that need them can't run. Data completeness, not a forecast.</span></span>
+      </div>
+      <div style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #1A1D23">
+        <b>2 not checked</b> <span class="rule">· need the target date</span>
+        <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
+          <li>Work scheduled after the target: not checked.</li>
+          <li>Moves into the target sprint since the Nov 6 import: not checked.</li>
+        </ul>
+      </div>
+      <details style="border-top: 1px solid #E6E8EC; padding: 10px 18px; font-size: 13px; color: #3F4652">
+        <summary>3 checks: no findings</summary>
+        <ul style="margin: 6px 0 0; padding-left: 18px; line-height: 1.6">
+          <li>No cells for Build 6.1 were excluded from this import.</li>
+          <li>Every feature scoped in Build 6.1 has scheduled work.</li>
+          <li>No unscheduled work for Build 6.1.</li>
+        </ul>
+      </details>
+    </section>
+    <div>
+      <div class="scroll panel" role="region" aria-label="Build 6.1 work by feature and sprint, S-28.4 to S-28.9; target unknown. Scroll sideways for later sprints." tabindex="0">
+        <div class="tl" role="table" aria-label="Build 6.1 work by feature and sprint, S-28.4 to S-28.9; target unknown" style="--n: 6">
+          <div class="r" role="row">
+            <div class="hd lane" role="columnheader" style="font-weight: 600; color: #1A1D23">Feature lane</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.4</b><br>Mar 27 – Apr 21</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.5</b><br>Apr 24 – May 19</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.6</b><br>May 22 – Jun 16</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.7</b><br>Jun 19 – Jul 14</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.8</b><br>Jul 17 – Aug 11</div>
+            <div class="hd" role="columnheader"><b style="color: #1A1D23">S-28.9</b><br>Aug 14 – Sep 8</div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-102</a> Project setup wizard<br>Onboarding team</div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-031, F-102, Build 6.1, S-28.4, Status unknown: Support reusable project setup profiles."><span class="id"><span class="st st-unk"></span>W-031 · Unknown</span>Support reusable project setup profiles.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-034, F-102, Build 6.1, S-28.6, Status unknown: Add guided extension recommendations during project setup."><span class="id"><span class="st st-unk"></span>W-034 · Unknown</span>Add guided extension recommendations during project setup.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-036, F-102, Build 6.1, S-28.8, Status unknown: Export and validate reusable setup profiles."><span class="id"><span class="st st-unk"></span>W-036 · Unknown</span>Export and validate reusable setup profiles.</button></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-037, F-102, Build 6.1, S-28.9, Status unknown: Complete setup profile release readiness fixes."><span class="id"><span class="st st-unk"></span>W-037 · Unknown</span>Complete setup profile release readiness fixes.</button></div>
+          </div>
+          <div class="r" role="row">
+            <div class="lane" role="rowheader"><a href="Main.dc.html" style="font-weight: 700; font-size: 13px">F-107</a> Extension policy controls<br>Extensions team</div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-032, F-107, Build 6.1, S-28.4, Status unknown: Design extension policy controls and trust indicators."><span class="id"><span class="st st-unk"></span>W-032 · Unknown</span>Design extension policy controls and trust indicators.</button></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-033, F-107, Build 6.1, S-28.5, Status unknown: Implement the extension allowlist and policy reporting prototype."><span class="id"><span class="st st-unk"></span>W-033 · Unknown</span>Implement the extension allowlist and policy reporting prototype.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-035, F-107, Build 6.1, S-28.7, Status unknown: Review the extension policy prototype with administrators."><span class="id"><span class="st st-unk"></span>W-035 · Unknown</span>Review the extension policy prototype with administrators.</button></div>
+            <div class="c" role="cell"></div>
+            <div class="c" role="cell"><button class="card" type="button" aria-label="W-038, F-107, Build 6.1, S-28.9, Status unknown: Complete extension policy release readiness fixes."><span class="id"><span class="st st-unk"></span>W-038 · Unknown</span>Complete extension policy release readiness fixes.</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="edge"><span><span class="st st-unk"></span>Status unknown: the build document gives no build status. No target line: the target date is unknown.</span></div>
+    </div>
+    </section>
+
+  </main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":3800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

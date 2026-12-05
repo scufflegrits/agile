@@ -2,7 +2,7 @@
 """Export the page prototype's canvas screens as standalone HTML pages.
 
 Reads prototype/canvas/*.dc.html (the design canvas sources) and writes
-prototype/feature.html, build.html and changes.html. These open directly in
+prototype/feature.html, build.html, changes.html, list.html and states.html. These open directly in
 any browser, with no canvas runtime. Rerun after updating the canvas sources.
 
 Usage: python3 tools/export-prototype.py
@@ -13,7 +13,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO = os.path.normpath(os.path.join(HERE, "..", "prototype"))
-SCREENS = {"Main.dc.html": "feature.html", "Build.dc.html": "build.html", "Changes.dc.html": "changes.html"}
+SCREENS = {"Main.dc.html": "feature.html", "Build.dc.html": "build.html", "Changes.dc.html": "changes.html",
+           "List.dc.html": "list.html", "States.dc.html": "states.html"}
 
 
 def export(source):
